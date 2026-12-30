@@ -26,4 +26,7 @@ The alumnus's talk and company visit also offered a clearer picture of a technol
 
 ## Event photos
 
-Photos are available in the [album accompanying Greenwich Vietnam Student Life's recap](https://www.facebook.com/share/p/1ZGbvVKKXX/).
+<figure style="max-width:540px;margin:1.5rem auto;text-align:center">
+  <img src="../../images/event1-aws.png" alt="Group photo during the AWS office visit" loading="lazy" style="display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center;margin:0 auto">
+  <figcaption>Group photo during the AWS office visit</figcaption>
+</figure>

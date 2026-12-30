@@ -26,4 +26,7 @@ Phần chia sẻ của cựu sinh viên và hoạt động tham quan cũng giúp
 
 ## Hình ảnh sự kiện
 
-Hình ảnh được đăng trong [album kèm bài tổng kết của Greenwich Vietnam Student Life](https://www.facebook.com/share/p/1ZGbvVKKXX/).
+<figure style="max-width:540px;margin:1.5rem auto;text-align:center">
+  <img src="../../../images/event1-aws.png" alt="Ảnh nhóm trong chuyến tham quan văn phòng AWS" loading="lazy" style="display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center;margin:0 auto">
+  <figcaption>Ảnh nhóm trong chuyến tham quan văn phòng AWS</figcaption>
+</figure>
