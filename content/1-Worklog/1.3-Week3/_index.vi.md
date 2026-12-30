@@ -21,3 +21,8 @@ Mục tiêu đặt ra cho hàm suy luận: nhận một ảnh chưa thấy lúc 
 ### Kết quả
 
 Đã có khung yêu cầu để trao đổi với Trí trước khi triển khai baseline. Đây là nội dung chuẩn bị được dựng lại theo [Phân công nhóm](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/team.md) và [Tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md); không có run hoặc commit cá nhân trong tuần 3 để ghi nhận một kết quả đã hoàn thành.
+
+### Tài liệu học tập từ AWS
+
+- [Labeling job output data](https://docs.aws.amazon.com/sagemaker/latest/dg/sms-data-output.html) — Theo dõi cách một dòng manifest liên kết ảnh gốc với kết quả gán nhãn. Với AI4MARS, kiểm tra thêm pixel mang giá trị 255 trước khi tính chỉ số.
+- [Video AWS · Get Started with Amazon SageMaker Ground Truth](https://www.youtube.com/watch?v=_FPI6KjDlCI)

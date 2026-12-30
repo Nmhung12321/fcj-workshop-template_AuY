@@ -21,3 +21,7 @@ Từ kết quả baseline, các lựa chọn được xem xét gồm TinyUNet, D
 ### Kết quả
 
 Đã có checklist cho việc huấn luyện và so sánh mô hình. Bảng kết quả của nhóm được đưa vào [Tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md) và [notebook so sánh](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/notebooks/06_compare_models.ipynb) về sau; không gán ngày chạy chính xác cho từng mô hình khi repo không ghi nhật ký cá nhân theo ngày.
+
+### Tài liệu học tập từ AWS
+
+- [Tuning a Semantic Segmentation Model](https://docs.aws.amazon.com/sagemaker/latest/dg/semantic-segmentation-tuning.html) — Xem cách chọn mIoU trên tập validation làm mục tiêu khi điều chỉnh siêu tham số. Giữ nguyên tập test để đánh giá cuối cùng.

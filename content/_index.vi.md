@@ -1,40 +1,25 @@
 ---
 title: "Báo cáo thực tập"
-date: 2024-01-01
+date: 2026-10-23
 weight: 1
 chapter: false
 ---
 
 # Báo cáo thực tập
-### Thông tin sinh viên:
-&emsp; **Họ và tên:** Nguyễn Văn A
+### Nguyễn Mạnh Hùng
 
-&emsp; **Số điện thoại:** 0989888999
+Greenwich Việt Nam · Công nghệ thông tin · First Cloud AI Journey
 
-&emsp; **Email:** Anguyenvan@gmail.com
+Trong dự án **MarsTriage AI**, phần việc Computer Vision và Machine Learning tập trung vào phân vùng địa hình từ ảnh rover, đánh giá mô hình và xác định những vùng dự đoán cần kiểm tra lại.
 
-&emsp; **Trường:** Đại học Sư phạm Kỹ thuật TP.HCM
-
-&emsp; **Ngành:** Công nghệ thông tin
-
-&emsp; **Lớp:** AWS082025
-
-&emsp; **Công ty thực tập:** Công ty TNHH Amazon Web Services Viet Nam
-
-&emsp; **Vị trí thực tập:** Workforce Bootcamp - First Cloud AI Journey
-
-&emsp; **Thời gian thực tập:** Từ ngày 12/08/2025 đến ngày 12/11/2025
-
-![Ảnh đại diện của bạn](/images/avatar.png)
-
-
+**Thời gian ghi nhật ký** từ 23/10 đến 25/12/2026.
 
 ### Nội dung báo cáo
 
-1.  [Worklog](1-Worklog/)
-2.  [Proposal](2-Proposal/)
-3.  [Các bài blogs đã đăng](3-BlogsPosted/)
-4.  [Các events đã tham gia](4-EventParticipated/)
-5.  [Workshop](5-Workshop/)
-6.  [Tự đánh giá](6-Self-evaluation/)
-7.  [Chia sẻ, đóng góp ý kiến](7-Feedback/)
+1.  [Worklog](1-worklog/)
+2.  [Proposal](2-proposal/)
+3.  [Các bài blog đã đăng](3-blogsposted/)
+4.  [Các sự kiện đã tham gia](4-eventparticipated/)
+5.  [Workshop](5-workshop/)
+6.  [Tự đánh giá](6-self-evaluation/)
+7.  [Chia sẻ, đóng góp ý kiến](7-feedback/)

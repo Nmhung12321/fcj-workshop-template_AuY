@@ -19,3 +19,8 @@ Giai đoạn này bắt đầu bằng việc tìm hiểu đề tài MARSTRIAGE-A
 ### Kết quả
 
 Đã xác định được hướng làm việc cho vai trò Computer Vision và các đầu mối phối hợp: Trí về dữ liệu, chỉ số đánh giá; Long và Khoa về giao diện suy luận, triển khai. Đây là phần tổng hợp định hướng từ [Phân công nhóm](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/team.md), không phải nhật ký chấm công theo ngày.
+
+### Tài liệu học tập từ AWS
+
+- [What is Computer Vision?](https://aws.amazon.com/what-is/computer-vision/) — Phân biệt việc gán nhãn cho cả ảnh với việc xác định loại địa hình ở từng pixel trên ảnh rover.
+- [Video AWS · Build, Train, and Deploy Machine Learning Models using Amazon SageMaker](https://www.youtube.com/watch?v=Z6Y9VIc6nkk)

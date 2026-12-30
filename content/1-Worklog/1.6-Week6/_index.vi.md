@@ -21,3 +21,7 @@ Trọng tâm là thử một kiến trúc mạnh hơn SmallUNet, theo dõi chỉ
 ### Kết quả
 
 Đã có checkpoint và lịch sử huấn luyện DeepLabV3 MobileNetV3 trên máy cá nhân, được lưu ngoài Git. Bước tiếp theo là chạy suy luận trên ảnh chưa dùng để train, kiểm tra mask/xác suất đầu ra và đo thời gian CPU trước khi bàn giao cho nhóm. Bảng mô hình chung của dự án nằm ở [Tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md).
+
+### Tài liệu học tập từ AWS
+
+- [Amazon CloudWatch Metrics for Monitoring and Analyzing Training Jobs](https://docs.aws.amazon.com/sagemaker/latest/dg/training-metrics.html) — Tìm hiểu cách trích chỉ số từ log huấn luyện. Dùng lịch sử DeepLabV3 để xác định những giá trị cần theo dõi theo epoch, như loss và mIoU.

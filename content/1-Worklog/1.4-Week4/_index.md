@@ -21,3 +21,7 @@ A local SmallUNet run used 256×256 inputs, seed 42 and ten epochs. `runs/baseli
 ### Result
 
 The result was a local baseline to exercise the training/validation loop. This figure belongs to a separate subset and is not the team’s 63.68% TinyUNet result. References: [Tài liệu AI4MARS](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/data/README.md) and the [11 November loader commit](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/ba490880390752e7060b55bbfac5c921c3481aab).
+
+### AWS learning materials
+
+- [Resources for using PyTorch with Amazon SageMaker AI](https://docs.aws.amazon.com/sagemaker/latest/dg/pytorch.html) — Compare the structure of a PyTorch training script with the local SmallUNet run, from loading data to saving a checkpoint.

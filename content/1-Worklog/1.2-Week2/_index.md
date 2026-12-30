@@ -21,3 +21,7 @@ For deployment, inference was expected to run on CPU and return both a mask and 
 ### Result
 
 A data and metric checklist was formed for the first experiment. The specific AI4MARS conventions were checked against [Tài liệu AI4MARS](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/data/README.md) later in the project; there is no experiment result to report for this week.
+
+### AWS learning materials
+
+- [Semantic Segmentation Algorithm](https://docs.aws.amazon.com/sagemaker/latest/dg/semantic-segmentation.html) — Compare the segmentation mask format with the four AI4MARS terrain classes.

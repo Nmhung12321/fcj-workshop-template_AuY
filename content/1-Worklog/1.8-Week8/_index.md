@@ -21,3 +21,7 @@ The review covered temperature scaling and entropy scoring for difficult images.
 ### Result
 
 The CV components needed for E1 handoff were identified: model, per-class metrics, calibration, entropy and failure cases. These are team results; no independent test of the combined calibration and human-review workflow is reported. Sources: [Model card E1](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/services/research_v1/inference/bundle/MODEL_CARD.md), [Tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md), the [calibration notebook](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/notebooks/21_uncertainty_calibration.ipynb) and [failure-case notebook](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/notebooks/23_failure_case_analysis.ipynb).
+
+### AWS learning materials
+
+- [Introducing Fortuna: A library for uncertainty quantification](https://aws.amazon.com/blogs/machine-learning/introducing-fortuna-a-library-for-uncertainty-quantification/) — Explore why a confident prediction can still be wrong. Relate calibration to the E1 decision to keep using raw entropy for review prioritization.

@@ -21,3 +21,7 @@ Trọng tâm là rà soát cách đóng gói mô hình E1 và hợp đồng đ�
 ### Kết quả
 
 Đã có danh sách kiểm tra để bàn giao mô hình cho Long/Khoa. Repo có đặc tả 13 đầu ra, nhưng chưa có bằng chứng đầy đủ về worker E1 chạy với trọng số riêng trên AWS hoặc benchmark tải thật. Nguồn: [Model card E1](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/services/research_v1/inference/bundle/MODEL_CARD.md), [Hợp đồng đầu ra E1](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/services/research_v1/inference/bundle/README.md) và [commit đóng gói 17/12](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/375e0fa7fc2147201a22c3ac693ea35934b98a05).
+
+### Tài liệu học tập từ AWS
+
+- [Model Registry Models, Model Versions, and Model Groups](https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry-models.html) — Xem cách quản lý nhiều phiên bản của một mô hình. Đối chiếu phiên bản E1 với checkpoint, cấu hình tiền xử lý và tài liệu bàn giao.

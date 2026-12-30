@@ -21,3 +21,7 @@ The AWS execution checklist covered: correct private weights, valid input image,
 ### Result
 
 A model handoff checklist was prepared for Long and Khoa. The repository specifies 13 outputs, but it does not establish a full AWS run with the private E1 weights or a real load benchmark. Sources: [Model card E1](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/services/research_v1/inference/bundle/MODEL_CARD.md), [Hợp đồng đầu ra E1](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/services/research_v1/inference/bundle/README.md) and the [17 December packaging commit](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/375e0fa7fc2147201a22c3ac693ea35934b98a05).
+
+### AWS learning materials
+
+- [Model Registry Models, Model Versions, and Model Groups](https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry-models.html) — Study how model versions are grouped. Match the E1 version to its checkpoint, preprocessing settings and handoff notes.

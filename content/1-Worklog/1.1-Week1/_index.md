@@ -19,3 +19,8 @@ At this introductory stage, the work covered pixel-level segmentation and mask-b
 ### Result
 
 The Computer Vision scope and its interfaces with Trí for data and metrics, and with Long and Khoa for inference and deployment, were established. This is a retrospective orientation based on [Phân công nhóm](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/team.md), not a daily attendance record.
+
+### AWS learning materials
+
+- [What is Computer Vision?](https://aws.amazon.com/what-is/computer-vision/) — Compare assigning one label to a rover image with predicting terrain at each pixel.
+- [AWS video · Build, Train, and Deploy Machine Learning Models using Amazon SageMaker](https://www.youtube.com/watch?v=Z6Y9VIc6nkk)

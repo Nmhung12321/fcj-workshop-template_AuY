@@ -30,3 +30,7 @@ Nội dung được tổng hợp lại theo các giai đoạn học tập, vai t
 - [Phân công nhóm](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/team.md)
 - [Tài liệu AI4MARS](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/data/README.md)
 - [Tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md)
+
+### Tài liệu học tập từ AWS
+
+Mỗi tuần có thêm tài liệu AWS để tự học theo công việc Computer Vision. Tuần 1 và 3 có video hướng dẫn. Các ví dụ SageMaker dùng để tham khảo quy trình. Hai lần huấn luyện SmallUNet và DeepLabV3 được thực hiện trên máy cá nhân.

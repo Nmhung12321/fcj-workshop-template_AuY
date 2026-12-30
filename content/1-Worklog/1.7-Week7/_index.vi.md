@@ -21,3 +21,7 @@ Với phần suy luận, đã kiểm tra ý nghĩa của mask ID, ảnh overlay,
 ### Kết quả
 
 Nhóm có bản tích hợp E0 được đưa lên Git ngày 30/11. Phần Computer Vision tập trung vào chất lượng mô hình và hợp đồng đầu ra, còn hạ tầng AWS và giao diện thuộc phần việc của Long/Khoa. Minh chứng: [Tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md), [notebook so sánh](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/notebooks/06_compare_models.ipynb) và [commit E0](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/37d01566a6c90ab70e6598415fbea9839dc07951).
+
+### Tài liệu học tập từ AWS
+
+- [Custom Inference Code with Hosting Services](https://docs.aws.amazon.com/sagemaker/latest/dg/your-algorithms-inference-code.html) — Tìm hiểu cách container nhận yêu cầu suy luận và trả kết quả. Đối chiếu với cách E0 nhận ảnh, xuất mask và ghi thông tin phiên bản.

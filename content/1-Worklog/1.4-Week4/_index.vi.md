@@ -21,3 +21,7 @@ Trên máy cá nhân, đã chạy thử SmallUNet với ảnh 256×256, seed 42 
 ### Kết quả
 
 Đã có baseline local để kiểm tra vòng train/validation. Con số này thuộc một tập con riêng, không phải kết quả TinyUNet 63,68% trong bảng so sánh của nhóm. Nguồn đối chiếu: [Tài liệu AI4MARS](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/data/README.md) và [commit loader 11/11](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/ba490880390752e7060b55bbfac5c921c3481aab).
+
+### Tài liệu học tập từ AWS
+
+- [Resources for using PyTorch with Amazon SageMaker AI](https://docs.aws.amazon.com/sagemaker/latest/dg/pytorch.html) — Đối chiếu cách tổ chức mã huấn luyện PyTorch với lần chạy SmallUNet trên máy, từ đọc dữ liệu đến lưu checkpoint.

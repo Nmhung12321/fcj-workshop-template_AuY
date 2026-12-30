@@ -21,3 +21,7 @@ Nội dung tuần này tổng hợp phần việc Computer Vision đã thực hi
 ### Kết quả
 
 Tính đến 24/12, đã có bản Worklog nêu rõ quá trình từ chuẩn bị dữ liệu, baseline, DeepLabV3 local đến E0/E1 và độ bất định, kèm nguồn cho các con số quan trọng. Phần mô hình E1 vẫn cần kiểm chứng ở môi trường triển khai mục tiêu. Nguồn tổng hợp: [Tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md) và [Model card E1](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/services/research_v1/inference/bundle/MODEL_CARD.md).
+
+### Tài liệu học tập từ AWS
+
+- [Inference Recommender – Recommendation results](https://docs.aws.amazon.com/sagemaker/latest/dg/inference-recommender-interpret-results.html) — Đọc kết quả đo độ trễ và mức sử dụng tài nguyên để chuẩn bị benchmark. Tách thời gian chạy mô hình khỏi thời gian tải ảnh và lưu kết quả.

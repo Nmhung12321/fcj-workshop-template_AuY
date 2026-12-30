@@ -21,3 +21,7 @@ Remaining coordination was recorded: Trí to confirm splits, labels and metrics;
 ### Result
 
 As of 24 December, a worklog is available covering data preparation, the baseline, local DeepLabV3, E0/E1 and uncertainty, with references for key figures. The E1 model still needs verification in the target deployment environment. Sources: [Tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md) and [Model card E1](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/services/research_v1/inference/bundle/MODEL_CARD.md).
+
+### AWS learning materials
+
+- [Inference Recommender – Recommendation results](https://docs.aws.amazon.com/sagemaker/latest/dg/inference-recommender-interpret-results.html) — Review latency and resource measurements when planning a benchmark. Separate model runtime from image transfer and result storage.

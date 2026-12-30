@@ -1,0 +1,4 @@
+<div class="progress">
+  {{- /* Keep the heading anchor when Hugo includes a second link in the title. */ -}}
+  <div class="wrapper">{{ replaceRE `<a href="[34]\.[1-3]-(Blog|Event)[1-3]/">([^<]*)</a>` "$2" .TableOfContents | safeHTML }}</div>
+</div>

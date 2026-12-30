@@ -21,3 +21,7 @@ Building on the baseline, candidates included TinyUNet, DeepLabV3+ and SegFormer
 ### Result
 
 A checklist was available for training and model comparison. The team’s results were documented later in [Tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md) and the [comparison notebook](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/notebooks/06_compare_models.ipynb); the repository does not establish a personal run date for each model this week.
+
+### AWS learning materials
+
+- [Tuning a Semantic Segmentation Model](https://docs.aws.amazon.com/sagemaker/latest/dg/semantic-segmentation-tuning.html) — Review how to use validation mIoU as the tuning objective while reserving the test set for final evaluation.

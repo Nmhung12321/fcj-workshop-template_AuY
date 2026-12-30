@@ -1,0 +1,5 @@
+{{- $url := .Destination -}}
+{{- if findRE "^[34]\\.[1-3]-(Blog|Event)[1-3]/$" $url -}}
+  {{- $url = lower $url -}}
+{{- end -}}
+<a href="{{ $url }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>

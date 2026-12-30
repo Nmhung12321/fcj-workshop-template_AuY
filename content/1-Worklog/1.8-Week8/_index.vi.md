@@ -21,3 +21,7 @@ Trọng tâm là tìm hiểu phần Computer Vision của bản nghiên cứu E1
 ### Kết quả
 
 Đã nắm được các thành phần CV cần bàn giao cho E1: model, chỉ số theo lớp, hiệu chuẩn, entropy và lỗi điển hình. Kết quả này là minh chứng của nhóm, chưa có phép thử độc lập cho toàn bộ quy trình hiệu chuẩn + người đánh giá. Nguồn: [Model card E1](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/services/research_v1/inference/bundle/MODEL_CARD.md), [Tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md), [notebook hiệu chuẩn](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/notebooks/21_uncertainty_calibration.ipynb) và [notebook lỗi điển hình](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/notebooks/23_failure_case_analysis.ipynb).
+
+### Tài liệu học tập từ AWS
+
+- [Introducing Fortuna: A library for uncertainty quantification](https://aws.amazon.com/blogs/machine-learning/introducing-fortuna-a-library-for-uncertainty-quantification/) — Tìm hiểu vì sao mô hình vẫn có thể dự đoán sai với độ tin cậy cao. Liên hệ với việc E1 hiệu chuẩn xác suất nhưng vẫn dùng entropy gốc để ưu tiên ảnh cần kiểm tra.

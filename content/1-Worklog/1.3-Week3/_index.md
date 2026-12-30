@@ -21,3 +21,8 @@ For inference, the target interface was defined to accept an unseen image and re
 ### Result
 
 A requirements outline was available to discuss with Trí before a baseline run. This preparation is reconstructed from [Phân công nhóm](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/team.md) and [Tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md); no personal run or commit establishes a completed experiment in Week 3.
+
+### AWS learning materials
+
+- [Labeling job output data](https://docs.aws.amazon.com/sagemaker/latest/dg/sms-data-output.html) — Trace how a manifest record links an image to its labels. For AI4MARS, also check which pixels have the ignore value 255 before scoring.
+- [AWS video · Get Started with Amazon SageMaker Ground Truth](https://www.youtube.com/watch?v=_FPI6KjDlCI)

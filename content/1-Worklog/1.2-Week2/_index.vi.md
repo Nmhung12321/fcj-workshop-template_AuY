@@ -21,3 +21,7 @@ Từ góc độ triển khai, cần ghi nhận rằng mô hình cần chạy suy
 ### Kết quả
 
 Đã có danh sách kiểm tra dữ liệu và chỉ số cần thống nhất trước khi train. Các quy ước cụ thể của nguồn AI4MARS được đối chiếu với [Tài liệu AI4MARS](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/data/README.md) ở giai đoạn dự án sau đó; tuần này chưa có kết quả thí nghiệm để báo cáo.
+
+### Tài liệu học tập từ AWS
+
+- [Semantic Segmentation Algorithm](https://docs.aws.amazon.com/sagemaker/latest/dg/semantic-segmentation.html) — Đối chiếu cách biểu diễn vùng phân đoạn trong mask với bốn lớp địa hình của AI4MARS.
