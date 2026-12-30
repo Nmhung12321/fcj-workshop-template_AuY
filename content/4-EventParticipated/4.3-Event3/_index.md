@@ -28,3 +28,10 @@ The final section focused on three engineering capabilities: **systems thinking,
 For the Computer Vision work in **MarsTriage AI**, coding agents may help implement the data loader, training loop or inference code, but their output still needs to be checked against the data contract and terrain segmentation requirements. Label validation, train/validation/test separation, mIoU and per-class IoU, inference checks on unseen images, and checkpoint versioning make the result verifiable. The test set should remain reserved for final evaluation rather than hyperparameter selection.
 
 The workshop also reinforced the need for a clear handoff to the backend and AWS team: output schema, model configuration, run instructions, known limitations and troubleshooting notes. Engineering value lies not only in writing code, but also in defining the right goal, identifying what has not yet been proved and taking responsibility for the deployed result.
+
+## Event photo
+
+<figure style="max-width:800px;margin:1.5rem auto;text-align:center">
+  <img src="../../images/event3-software-factory.png" alt="Group photo at the “From Coding Agents towards the Software Factory” workshop at AWS" width="2560" height="1920" loading="lazy" style="display:block;width:100%;height:auto;margin:0 auto">
+  <figcaption>Group photo at the “From Coding Agents towards the Software Factory” workshop at AWS</figcaption>
+</figure>

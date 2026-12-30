@@ -28,3 +28,10 @@ Phần cuối nhấn mạnh ba năng lực của kỹ sư: **tư duy hệ thốn
 Đối với phần Computer Vision của **MarsTriage AI**, coding agent có thể hỗ trợ viết loader, vòng huấn luyện hoặc mã suy luận, nhưng kết quả vẫn cần được đối chiếu với hợp đồng dữ liệu và bài toán phân vùng địa hình. Việc kiểm tra nhãn, tách train/validation/test, đo mIoU và IoU từng lớp, kiểm thử đầu ra inference trên ảnh chưa thấy, cũng như ghi lại phiên bản checkpoint là các bước giúp kết quả có thể kiểm chứng. Test set cần được giữ cho đánh giá cuối cùng, không dùng để chọn hyperparameter.
 
 Workshop cũng củng cố nhu cầu bàn giao rõ ràng cho nhóm backend và AWS: schema đầu ra, cấu hình model, cách chạy, giới hạn đã biết và tài liệu xử lý lỗi. Giá trị của kỹ sư không chỉ nằm ở số dòng code được viết, mà ở khả năng xác định đúng mục tiêu, phát hiện điểm chưa được chứng minh và chịu trách nhiệm với kết quả triển khai.
+
+## Hình ảnh sự kiện
+
+<figure style="max-width:800px;margin:1.5rem auto;text-align:center">
+  <img src="../../../images/event3-software-factory.png" alt="Ảnh nhóm tại workshop “From Coding Agents towards the Software Factory” ở AWS" width="2560" height="1920" loading="lazy" style="display:block;width:100%;height:auto;margin:0 auto">
+  <figcaption>Ảnh nhóm tại workshop “From Coding Agents towards the Software Factory” ở AWS</figcaption>
+</figure>
