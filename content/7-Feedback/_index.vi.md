@@ -1,44 +1,24 @@
 ---
 title: "Chia sẻ, đóng góp ý kiến"
-date: 2024-01-01
 weight: 7
 chapter: false
 pre: " <b> 7. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
->Tại đây bạn có thể tự do đóng góp ý kiến cá nhân về những trải nghiệm khi tham gia chương trình First Cloud AI Journey, giúp team FCAJ cải thiện những vấn đề còn thiếu sót dựa trên các hạng mục sau:
+## Trải nghiệm với dự án MarsTriage AI
 
-### Đánh giá chung
+Khi bắt đầu phụ trách phần Computer Vision, một trong những thắc mắc đầu tiên là có cần tự gán nhãn lại ảnh sao Hỏa hay không. Đến khi mở từng cặp ảnh và mask của AI4MARS, vấn đề trở nên cụ thể hơn. Dữ liệu đã có nhãn, nhưng vẫn cần kiểm tra ảnh có khớp với mask hay không và hiểu vì sao một số vùng mang giá trị 255. Nếu tính cả những vùng chưa được gán nhãn này, kết quả đánh giá sẽ thiếu chính xác.
 
-**1. Môi trường làm việc**  
-Môi trường làm việc rất thân thiện và cởi mở. Các thành viên trong FCAJ luôn sẵn sàng hỗ trợ khi mình gặp khó khăn, kể cả ngoài giờ làm việc. Không gian làm việc gọn gàng, thoải mái, giúp mình tập trung tốt hơn. Tuy nhiên, mình nghĩ có thể bổ sung thêm một số buổi giao lưu hoặc team bonding để mọi người hiểu nhau hơn.
+Phần hữu ích nhất của dự án là có thể kiểm tra lại một con số bằng chính ảnh đã chạy thử. Trong [lần thử với một ảnh validation ở tuần 11](../1-worklog/1.11-week11/), độ chính xác theo pixel đạt 99,37% nhưng mIoU chỉ đạt 49,69%. Khi xem từng lớp, Soil đạt IoU 99,37% còn Big Rock là 0%. Từ ví dụ này, câu hỏi khi xem kết quả đã cụ thể hơn. Mô hình nhận diện tốt vùng nào, bỏ sót vùng nào và có bao nhiêu pixel thực sự được dùng để đánh giá?
 
-**2. Sự hỗ trợ của mentor / team admin**  
-Mentor hướng dẫn rất chi tiết, giải thích rõ ràng khi mình chưa hiểu và luôn khuyến khích mình đặt câu hỏi. Team admin hỗ trợ các thủ tục, tài liệu và tạo điều kiện để mình làm việc thuận lợi. Mình đánh giá cao việc mentor cho phép mình thử và tự xử lý vấn đề thay vì chỉ đưa đáp án.
+## Khó khăn trong quá trình thực hành
 
-**3. Sự phù hợp giữa công việc và chuyên ngành học**  
-Công việc mình được giao phù hợp với kiến thức mình đã học ở trường, đồng thời mở rộng thêm những mảng mới mà mình chưa từng được tiếp cận. Nhờ vậy, mình vừa củng cố kiến thức nền tảng, vừa học thêm kỹ năng thực tế.
+Khi chạy trên MacBook Air M1 bằng VS Code, có lúc các bài kiểm thử trong Terminal đã chạy được nhưng notebook lại báo thiếu PyTorch ngay ở bước đầu tiên. Việc kiểm tra môi trường Python mà từng cửa sổ đang sử dụng là một bước nhỏ nhưng rất dễ bỏ qua khi mới bắt đầu.
 
-**4. Cơ hội học hỏi & phát triển kỹ năng**  
-Trong quá trình thực tập, mình học được nhiều kỹ năng mới như sử dụng công cụ quản lý dự án, kỹ năng làm việc nhóm, và cả cách giao tiếp chuyên nghiệp trong môi trường công ty. Mentor cũng chia sẻ nhiều kinh nghiệm thực tế giúp mình định hướng tốt hơn cho sự nghiệp.
+Một khó khăn khác là theo dõi quá trình huấn luyện. Ban đầu, màn hình liên tục in loss và phần trăm tiến độ nhưng chưa có mIoU. Thanh tiến độ tính cho cả lượt huấn luyện, còn mIoU validation chỉ có sau khi mô hình chạy xong phần đánh giá của từng epoch. Khi hiểu được thời điểm xuất hiện của từng chỉ số, việc đọc lịch sử huấn luyện và chọn checkpoint dễ hơn nhiều.
 
-**5. Văn hóa & tinh thần đồng đội**  
-Văn hóa công ty rất tích cực: mọi người tôn trọng lẫn nhau, làm việc nghiêm túc nhưng vẫn vui vẻ. Khi có dự án gấp, mọi người cùng nhau cố gắng, hỗ trợ không phân biệt vị trí. Điều này giúp mình cảm thấy mình là một phần của tập thể, dù chỉ là thực tập sinh.
+## Góp ý cho chương trình First Cloud AI Journey
 
-**6. Chính sách / phúc lợi cho thực tập sinh**  
-Công ty có hỗ trợ phụ cấp thực tập và tạo điều kiện về thời gian linh hoạt khi cần thiết. Ngoài ra, việc được tham gia các buổi đào tạo nội bộ là một điểm cộng lớn.
-
-
-### Một số câu hỏi khác
-- Điều bạn **hài lòng nhất** trong thời gian thực tập?  
-- Điều bạn nghĩ công ty **cần cải thiện** cho các thực tập sinh sau?  
-- Nếu giới thiệu cho bạn bè, bạn có **khuyên họ thực tập ở đây không**? Vì sao?  
-
-
-### Đề xuất & mong muốn
-- Bạn có đề xuất gì để cải thiện trải nghiệm trong kỳ thực tập?  
-- Bạn có muốn tiếp tục chương trình này trong tương lai?
-- Góp ý khác (tự do chia sẻ):
+- **Có một bài thực hành ngắn trước khi chạy trên toàn bộ dữ liệu.** Chỉ cần vài cặp ảnh và mask để kiểm tra môi trường, chạy một epoch, mở tệp kết quả và thử lại với checkpoint vừa lưu. Cách này giúp người mới phát hiện lỗi sớm trên máy cá nhân.
+- **Dành thời gian để các thành viên cùng đọc một kết quả.** Với MarsTriage AI, có thể dùng chung một ảnh để đối chiếu nhãn gốc, mask dự đoán và vùng có độ bất định cao. Qua đó, người phụ trách dữ liệu, mô hình và giao diện có thể thống nhất cách hiển thị những vùng chưa có nhãn.
+- **Bổ sung một buổi thực hành đưa mô hình từ máy cá nhân lên AWS.** Nội dung mong muốn là dùng cùng một ảnh và checkpoint, đối chiếu kết quả ở hai môi trường rồi đo thời gian suy luận và bộ nhớ CPU. Đây cũng là phần còn cần kiểm chứng trong phạm vi công việc cá nhân.

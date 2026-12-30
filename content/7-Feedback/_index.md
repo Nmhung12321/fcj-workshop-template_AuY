@@ -1,47 +1,24 @@
 ---
 title: "Sharing and Feedback"
-date: 2024-01-01
 weight: 7
 chapter: false
 pre: " <b> 7. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
+## Working on MarsTriage AI
 
-> Here, you can freely share your personal opinions about your experience participating in the First Cloud AI Journey program. This will help the FCAJ team improve any shortcomings based on the following aspects:
+One of the first questions in the Computer Vision role was whether the Mars images needed to be labelled again. Opening the AI4MARS image and mask pairs made the task clearer. The labels were already available, but each image still needed to match its mask. Pixels marked 255 represented unlabelled areas and had to be excluded from evaluation.
 
-### Overall Evaluation
+The most useful part of the project was being able to check a metric against the image that produced it. In [a single validation example from Week 11](../1-worklog/1.11-week11/), pixel accuracy reached 99.37% while mIoU was only 49.69%. Soil IoU was 99.37% and Big Rock IoU was zero. That example changed the questions worth asking when reading a result. Which surfaces did the model recognise, what did it miss, and how many pixels actually counted towards the score?
 
-**1. Working Environment**  
-The working environment is very friendly and open. FCAJ members are always willing to help whenever I encounter difficulties, even outside working hours. The workspace is tidy and comfortable, helping me focus better. However, I think it would be nice to have more social gatherings or team bonding activities to strengthen relationships.
+## Practical challenges
 
-**2. Support from Mentor / Team Admin**  
-The mentor provides very detailed guidance, explains clearly when I don’t understand, and always encourages me to ask questions. The admin team supports administrative tasks, provides necessary documents, and creates favorable conditions for me to work effectively. I especially appreciate that the mentor allows me to try and solve problems myself instead of just giving the answer.
+On a MacBook Air M1 running VS Code, the tests ran in the terminal while the first notebook cell reported that PyTorch was missing. Checking which Python environment the terminal and notebook use is a small step that is easy to overlook when getting started.
 
-**3. Relevance of Work to Academic Major**  
-The tasks I was assigned align well with the knowledge I learned at university, while also introducing me to new areas I had never encountered before. This allowed me to both strengthen my foundational knowledge and gain practical skills.
+Training progress was also difficult to interpret at first. The log kept printing loss and progress percentages, but there was no mIoU yet. The progress bar covered the entire run, while validation mIoU became available only after the validation stage of each epoch. Understanding when each metric appeared made it easier to read the training history and choose a checkpoint.
 
-**4. Learning & Skill Development Opportunities**  
-During the internship, I learned many new skills such as using project management tools, teamwork skills, and professional communication in a corporate environment. The mentor also shared valuable real-world experiences that helped me better plan my career path.
+## Suggestions for First Cloud AI Journey
 
-**5. Company Culture & Team Spirit**  
-The company culture is very positive: everyone respects each other, works seriously but still keeps things enjoyable. When there are urgent projects, everyone works together and supports one another regardless of their position. This made me feel like a real part of the team, even as an intern.
-
-**6. Internship Policies / Benefits**  
-The company provides an internship allowance and offers flexible working hours when needed. In addition, having the opportunity to join internal training sessions is a big plus.
-
----
-
-### Additional Questions
-- What did you find **most satisfying** during your internship?  
-- What do you think the company **should improve** for future interns?  
-- If recommending to a friend, would you **suggest they intern here**? Why or why not?  
-
----
-
-### Suggestions & Expectations
-- Do you have any suggestions to improve the internship experience?  
-- Would you like to continue this program in the future?  
-- Any other comments (free sharing):
+- **Start with a short exercise on a few image and mask pairs.** Check the environment, run one epoch, inspect the results file and reload the saved checkpoint. This would help participants catch setup issues before committing to a full training run.
+- **Have the team review one prediction together.** For MarsTriage AI, the data, model and interface teams could compare the reference mask, predicted mask and high-uncertainty regions on the same image. This would help everyone agree on how to display unlabelled regions.
+- **Include a practical session on moving a local model to AWS.** Use the same image and checkpoint in both environments, compare the outputs and measure CPU inference time and memory usage. This comparison remains an outstanding part of the individual Computer Vision work.
