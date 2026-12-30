@@ -8,29 +8,16 @@ pre: " <b> 1.6. </b> "
 
 **Thời gian:** 23/11/2026 – 27/11/2026
 
-### Mục tiêu tuần 6:
+### Mục tiêu
 
-- Hiểu suy luận bằng container và xử lý tác vụ bất đồng bộ.
-- Tìm hiểu cách các dịch vụ AWS phối hợp xử lý tác vụ suy luận mà không chặn ứng dụng khách.
+Trọng tâm là thử một kiến trúc mạnh hơn SmallUNet, theo dõi chỉ số validation trong suốt quá trình train và lưu lại checkpoint tốt nhất.
 
-### Công việc cần thực hiện trong tuần:
+### Nội dung công việc
 
-| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
-| :---: | :--- | :---: | :---: | :--- |
-| 2 | **Container image và ECR:** <br>&emsp; - Tìm hiểu container image và vai trò của ECR trong lưu trữ image | 23/11/2026 | 23/11/2026 | [Video 1](https://youtu.be/7HKot-brXFE) <br> [Video 2](https://youtu.be/JIbIYCM48to) |
-| 3 | **ECS Fargate và EC2:** <br>&emsp; - So sánh phương án triển khai worker suy luận trên CPU bằng ECS Fargate và EC2 | 24/11/2026 | 24/11/2026 | [Video 1](https://youtu.be/7HKot-brXFE) <br> [Video 3](https://youtu.be/OGYEXGy8ca4) |
-| 4 | **Hàng đợi SQS và cơ chế thử lại:** <br>&emsp; - Tìm hiểu hàng đợi SQS, visibility timeout, cơ chế thử lại và dead-letter queue | 25/11/2026 | 25/11/2026 | [Video 1](https://youtu.be/7HKot-brXFE) <br> [Video 3](https://youtu.be/OGYEXGy8ca4) |
-| 5 | **Luồng tác vụ bất đồng bộ:** <br>&emsp; - Mô tả luồng tác vụ dự kiến từ tải ảnh lên, chuyển tác vụ vào hàng đợi đến xử lý trên ECS và lưu kết quả vào S3 | 26/11/2026 | 26/11/2026 | [Kho mã nguồn dự án](https://github.com/LUONGDUCTHINH/marstriage-ai) |
-| 6 | **Terraform và phạm vi IAM:** <br>&emsp; - Ôn tập tổ chức cấu hình Terraform và phân tách vai trò IAM cho tài nguyên lưu trữ, hàng đợi và điện toán | 27/11/2026 | 27/11/2026 | [Video 4](https://youtu.be/7xngnjfIlK4) <br> [Kho mã nguồn khóa học Terraform](https://github.com/sidpalas/devops-directive-terraform-course) |
+Đã chạy DeepLabV3 MobileNetV3 trên dữ liệu AI4MARS có nhãn với ảnh đầu vào 256×256, seed 42 và 10 epoch. Lịch sử local `runs/deeplabv3-mobilenetv3-20261125-093327-3119d7/history.json` ghi best validation mIoU **0,7069** ở epoch 10. Trong quá trình theo dõi, đã quan sát train/validation loss, mIoU, Dice, pixel accuracy và IoU của từng lớp, nhất là Big Rock vì lớp này chiếm ít pixel.
 
-### Kết quả đạt được tuần 6:
+Đã giữ checkpoint tốt nhất theo validation. Đồng thời kiểm tra provenance của run để tránh so sánh trực tiếp với SmallUNet local: hai mô hình dùng manifest khác nhau, nên mức tăng từ 0,4891 lên 0,7069 không thể diễn giải thành cải thiện thuần do kiến trúc.
 
-- Hiểu mối quan hệ giữa kho container image, tác vụ ECS và suy luận trên CPU.
-- Mô tả vòng đời tác vụ bất đồng bộ dự kiến và các vấn đề cần xem xét khi xử lý lỗi.
-- Có nền tảng để phân tích cột mốc tích hợp E0 trong tuần tiếp theo.
+### Kết quả
 
-### Video học tập
-
-**AWS Explained: The Most Important AWS Services To Know (Be A Better Dev)** — Điện toán, container và phối hợp ứng dụng.
-
-{{< youtube OGYEXGy8ca4 >}}
+Đã có checkpoint và lịch sử huấn luyện DeepLabV3 MobileNetV3 trên máy cá nhân, được lưu ngoài Git. Bước tiếp theo là chạy suy luận trên ảnh chưa dùng để train, kiểm tra mask/xác suất đầu ra và đo thời gian CPU trước khi bàn giao cho nhóm. Bảng mô hình chung của dự án nằm ở [Tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md).

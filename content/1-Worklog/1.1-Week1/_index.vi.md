@@ -8,30 +8,14 @@ pre: " <b> 1.1. </b> "
 
 **Thời gian:** 23/10/2026
 
-**Trạng thái:** Tuần khởi đầu chưa trọn vẹn (chỉ có thứ Sáu).
+### Mục tiêu
 
-### Mục tiêu tuần 1:
+Giai đoạn này bắt đầu bằng việc tìm hiểu đề tài MARSTRIAGE-AI và xác định phần việc cá nhân trong nhóm: xây dựng mô hình phân đoạn địa hình từ ảnh rover, chuẩn bị đầu ra suy luận và hỗ trợ đánh giá độ bất định.
 
-- Hiểu mục đích cơ bản của điện toán đám mây và lộ trình học AWS.
-- Xác định các nhóm dịch vụ cần tìm hiểu trong kỳ thực tập.
+### Nội dung công việc
 
-### Công việc cần thực hiện trong tuần:
+Ở giai đoạn khởi đầu, công việc tập trung vào bài toán phân đoạn theo pixel và cách biểu diễn kết quả bằng mask. Đồng thời ghi lại những vấn đề cần làm rõ trước khi viết mô hình, gồm nguồn ảnh, số lớp địa hình, nhãn trong mask và cách nhóm sẽ đánh giá kết quả. Vì đây là tuần đầu chỉ có một ngày trong lịch của template, chưa gắn hoạt động huấn luyện hay kết quả đo mô hình vào tuần này.
 
-| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
-| :---: | :--- | :---: | :---: | :--- |
-| 6 | **Kiến thức nền tảng đám mây:** <br>&emsp; - Bắt đầu tìm hiểu kiến thức nền tảng về điện toán đám mây và các nhóm dịch vụ AWS <br>&emsp; - xác định mục tiêu học tập cho những tuần tiếp theo | 23/10/2026 | 23/10/2026 | [Video 1](https://youtu.be/7HKot-brXFE) <br> [Video 2](https://youtu.be/JIbIYCM48to) |
+### Kết quả
 
-### Kết quả đạt được tuần 1:
-
-- Có hiểu biết ban đầu về dịch vụ đám mây và sự khác biệt so với hạ tầng tại chỗ truyền thống.
-- Xác định điện toán, lưu trữ, cơ sở dữ liệu và mạng là các nội dung cần tìm hiểu tiếp theo.
-
-### Video học tập
-
-**AWS Certified Cloud Practitioner Certification Course 2026 (freeCodeCamp.org)** — Giới thiệu và các khái niệm đám mây.
-
-{{< youtube 7HKot-brXFE >}}
-
-**Top 50+ AWS Services Explained in 10 Minutes (Fireship)** — Tổng quan ngắn về các nhóm dịch vụ AWS.
-
-{{< youtube JIbIYCM48to >}}
+Đã xác định được hướng làm việc cho vai trò Computer Vision và các đầu mối phối hợp: Trí về dữ liệu, chỉ số đánh giá; Long và Khoa về giao diện suy luận, triển khai. Đây là phần tổng hợp định hướng từ [Phân công nhóm](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/team.md), không phải nhật ký chấm công theo ngày.

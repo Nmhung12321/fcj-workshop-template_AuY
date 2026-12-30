@@ -8,29 +8,16 @@ pre: " <b> 1.2. </b> "
 
 **Thời gian:** 26/10/2026 – 30/10/2026
 
-### Mục tiêu tuần 2:
+### Mục tiêu
 
-- Hiểu cơ sở hạ tầng toàn cầu của AWS và quản lý danh tính, quyền truy cập.
-- Liên hệ bảo mật đám mây và quản lý chi phí với ứng dụng sau này.
+Trọng tâm là chuẩn bị kiến thức cần thiết để đọc dữ liệu ảnh và đánh giá một mô hình phân đoạn bốn lớp.
 
-### Công việc cần thực hiện trong tuần:
+### Nội dung công việc
 
-| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
-| :---: | :--- | :---: | :---: | :--- |
-| 2 | **Mô hình triển khai đám mây:** <br>&emsp; - Tìm hiểu các mô hình triển khai đám mây và lợi ích như khả năng mở rộng, cấp phát tài nguyên theo nhu cầu | 26/10/2026 | 26/10/2026 | [Video 1](https://youtu.be/7HKot-brXFE) |
-| 3 | **Hạ tầng toàn cầu và công cụ AWS:** <br>&emsp; - Tìm hiểu Region, Availability Zone và vai trò của AWS Management Console, CLI | 27/10/2026 | 27/10/2026 | [Video 1](https://youtu.be/7HKot-brXFE) |
-| 4 | **IAM và quyền tối thiểu:** <br>&emsp; - Tìm hiểu danh tính, chính sách, vai trò IAM và nguyên tắc cấp quyền tối thiểu | 28/10/2026 | 28/10/2026 | [Video 1](https://youtu.be/7HKot-brXFE) <br> [Video 3](https://youtu.be/OGYEXGy8ca4) |
-| 5 | **Mạng và bảo mật AWS:** <br>&emsp; - Khảo sát VPC, subnet và security group <br>&emsp; - phân biệt kiểm soát mạng với kiểm soát danh tính | 29/10/2026 | 29/10/2026 | [Video 1](https://youtu.be/7HKot-brXFE) <br> [Video 3](https://youtu.be/OGYEXGy8ca4) |
-| 6 | **Trách nhiệm và chi phí đám mây:** <br>&emsp; - Ôn tập mô hình trách nhiệm chia sẻ, quản lý ngân sách và các yêu cầu bảo mật tiềm năng của dự án AI | 30/10/2026 | 30/10/2026 | [Video 1](https://youtu.be/7HKot-brXFE) |
+Nội dung tìm hiểu gồm sự khác nhau giữa ảnh đầu vào và mask nhãn. Với mỗi cặp ảnh–mask, cần kiểm tra kích thước có khớp, mask chứa những giá trị nào và pixel chưa gán nhãn phải được xử lý ra sao. Đồng thời xem lại các chỉ số IoU từng lớp, mIoU và pixel accuracy để sau này theo dõi mô hình mà không chỉ nhìn vào loss.
 
-### Kết quả đạt được tuần 2:
+Từ góc độ triển khai, cần ghi nhận rằng mô hình cần chạy suy luận trên CPU và trả về cả mask lẫn điểm số theo pixel. Đầu ra này sẽ giúp nhóm tính độ bất định và chuyển các ảnh khó cho người đánh giá.
 
-- Hiểu cách tổ chức hạ tầng AWS và cách IAM bảo vệ quyền truy cập tài nguyên.
-- Xác định các ranh giới mạng và biện pháp kiểm soát chi phí cần cân nhắc trước khi triển khai.
-- Xây dựng nền tảng để lựa chọn dịch vụ đám mây cho dự án.
+### Kết quả
 
-### Video học tập
-
-**AWS Certified Cloud Practitioner Certification Course 2026 (freeCodeCamp.org)** — Hạ tầng toàn cầu, danh tính, mạng và trách nhiệm.
-
-{{< youtube 7HKot-brXFE >}}
+Đã có danh sách kiểm tra dữ liệu và chỉ số cần thống nhất trước khi train. Các quy ước cụ thể của nguồn AI4MARS được đối chiếu với [Tài liệu AI4MARS](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/data/README.md) ở giai đoạn dự án sau đó; tuần này chưa có kết quả thí nghiệm để báo cáo.

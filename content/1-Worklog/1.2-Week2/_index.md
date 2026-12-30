@@ -8,30 +8,16 @@ pre: " <b> 1.2. </b> "
 
 **Period:** 26/10/2026 – 30/10/2026
 
+### Objective
 
-### Week 2 Objectives:
+The week focused on preparing the concepts needed to inspect image data and evaluate a four-class segmentation model.
 
-- Understand AWS global infrastructure, identity and access management.
-- Relate cloud security and cost awareness to a future application.
+### Work carried out
 
-### Tasks to be carried out this week:
+The work covered the distinction between input images and label masks. For each image–mask pair, the checks covered dimensions, mask values and the treatment of unlabeled pixels. The review also covered per-class IoU, mIoU and pixel accuracy so model progress would be assessed beyond loss alone.
 
-| Day | Task | Start Date | Completion Date | Reference Material |
-| :---: | :--- | :---: | :---: | :--- |
-| 2 | **Cloud deployment models:** <br>&emsp; - Study cloud deployment models and benefits, including scalability and on-demand resources | 26/10/2026 | 26/10/2026 | [Video 1](https://youtu.be/7HKot-brXFE) |
-| 3 | **AWS global infrastructure and tools:** <br>&emsp; - Explore Regions, Availability Zones and the role of the AWS Management Console and CLI | 27/10/2026 | 27/10/2026 | [Video 1](https://youtu.be/7HKot-brXFE) |
-| 4 | **IAM and least privilege:** <br>&emsp; - Study IAM identities, policies, roles and the principle of least privilege | 28/10/2026 | 28/10/2026 | [Video 1](https://youtu.be/7HKot-brXFE) <br> [Video 3](https://youtu.be/OGYEXGy8ca4) |
-| 5 | **AWS networking and security:** <br>&emsp; - Examine VPCs, subnets and security groups <br>&emsp; - distinguish networking from identity controls | 29/10/2026 | 29/10/2026 | [Video 1](https://youtu.be/7HKot-brXFE) <br> [Video 3](https://youtu.be/OGYEXGy8ca4) |
-| 6 | **Cloud responsibility and costs:** <br>&emsp; - Review the Shared Responsibility Model, budget awareness and potential AI project security requirements | 30/10/2026 | 30/10/2026 | [Video 1](https://youtu.be/7HKot-brXFE) |
+For deployment, inference was expected to run on CPU and return both a mask and per-pixel scores. These outputs would support uncertainty scoring and human review of difficult images.
 
-### Week 2 Achievements:
+### Result
 
-- Understood how AWS infrastructure is organized and how IAM protects resource access.
-- Identified network boundaries and cost controls that should be considered before deployment.
-- Established a foundation for choosing cloud services in the project.
-
-### Learning video
-
-**AWS Certified Cloud Practitioner Certification Course 2026 (freeCodeCamp.org)** — Global infrastructure, identity, networking and responsibility.
-
-{{< youtube 7HKot-brXFE >}}
+A data and metric checklist was formed for the first experiment. The specific AI4MARS conventions were checked against [Tài liệu AI4MARS](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/data/README.md) later in the project; there is no experiment result to report for this week.

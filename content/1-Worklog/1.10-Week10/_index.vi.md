@@ -8,31 +8,16 @@ pre: " <b> 1.10. </b> "
 
 **Thời gian:** 21/12/2026 – 25/12/2026
 
-**Trạng thái:** Tuần hiện tại — công việc và kết quả dự kiến, chưa xác nhận hoàn thành.
+### Mục tiêu
 
-### Mục tiêu tuần 10:
+Nội dung tuần này tổng hợp phần việc Computer Vision đã thực hiện và các kết quả nghiên cứu để hoàn thiện Worklog, đồng thời xác định những việc còn cần kiểm chứng trước khi bàn giao.
 
-- Tổng hợp kiến thức AWS và Terraform thành một workshop thực hành.
-- Rà soát các giới hạn của dự án, giả định chi phí và các bước tiếp theo.
+### Nội dung công việc
 
-### Công việc cần thực hiện trong tuần:
+Đã đối chiếu hai run local cá nhân với bảng so sánh trong repo, tách rõ kết quả trên tập con, tập full và `test_min3`. Đã xem lại model card E1, quy tắc chọn checkpoint theo validation, chỉ số hiệu chuẩn và đầu ra suy luận để phần báo cáo không nhầm kết quả của nhóm với một phép đo mới. Ngày 24/12, đã biên soạn lại Worklog 10 tuần bằng tiếng Việt và tiếng Anh theo vai trò cá nhân.
 
-| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
-| :---: | :--- | :---: | :---: | :--- |
-| 2 | **Rà soát cột mốc E0 và E1:** <br>&emsp; - Rà soát trạng thái hiện tại của dự án và tổng hợp các cột mốc E0, E1 đã được ghi nhận | 21/12/2026 | Dự kiến: 21/12/2026 | [Kho mã nguồn dự án](https://github.com/LUONGDUCTHINH/marstriage-ai) <br> [Tài nguyên AWS tách biệt và backend E1](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/876c02ae9c8be1fd4168db3d7af66fe5e917dca4) <br> [Đóng gói Lambda và CI bảo mật E1](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/375e0fa7fc2147201a22c3ac693ea35934b98a05) |
-| 3 | **Định giá AWS và thời gian tác vụ:** <br>&emsp; - Ôn tập cách tính giá, quản lý ngân sách AWS và phân biệt thời gian suy luận với thời gian tồn tại tác vụ được tính phí | 22/12/2026 | Dự kiến: 22/12/2026 | [Video 1](https://youtu.be/7HKot-brXFE) <br> [Kho mã nguồn dự án](https://github.com/LUONGDUCTHINH/marstriage-ai) |
-| 4 | **Tài liệu workshop FCJ:** <br>&emsp; - Chuẩn bị workshop FCJ ngắn gọn về quy trình AWS E0 và phần mở rộng đánh giá E1 có điều kiện triển khai | 23/12/2026 | Dự kiến: 23/12/2026 | [Kho mã nguồn dự án](https://github.com/LUONGDUCTHINH/marstriage-ai) |
-| 5 | **Điều kiện workshop và dọn dẹp:** <br>&emsp; - Rà soát điều kiện tiên quyết, các bước thực hành, đầu ra dự kiến và hướng dẫn dọn dẹp tài nguyên an toàn | 24/12/2026 | Dự kiến: 24/12/2026 | [Video 4](https://youtu.be/7xngnjfIlK4) <br> [Kho mã nguồn dự án](https://github.com/LUONGDUCTHINH/marstriage-ai) |
-| 6 | **Rà soát nhật ký và minh chứng:** <br>&emsp; - Hoàn thiện điều hướng nhật ký công việc, xem xét minh chứng dự án, giới hạn bản phát hành và các công việc còn lại | 25/12/2026 | Dự kiến: 25/12/2026 | [Kho mã nguồn dự án](https://github.com/LUONGDUCTHINH/marstriage-ai) |
+Đã ghi lại các phần cần phối hợp tiếp: Trí xác nhận split, nhãn và chỉ số; Long/Khoa xác nhận schema, đóng gói và môi trường chạy; nhóm xác minh quyền phân phối dữ liệu/model và thử nghiệm thực tế trên AWS. Những việc dự kiến trao đổi ngày 25/12 chưa được ghi là hoàn thành.
 
-### Kết quả đạt được tuần 10 (dự kiến):
+### Kết quả
 
-- Dự kiến: hoàn thành nội dung dự án và workshop nhất quán, liên hệ kiến thức AWS với ứng dụng.
-- Dự kiến: tài liệu mô tả rõ quy trình E0, điều kiện phát hành E1 và công việc kiểm chứng còn lại.
-- Dự kiến: hoàn tất rà soát minh chứng và danh sách các bước tiếp theo của nhóm.
-
-### Video học tập
-
-**AWS Certified Cloud Practitioner Certification Course 2026 (freeCodeCamp.org)** — Thanh toán, định giá và ôn tập Well-Architected.
-
-{{< youtube 7HKot-brXFE >}}
+Tính đến 24/12, đã có bản Worklog nêu rõ quá trình từ chuẩn bị dữ liệu, baseline, DeepLabV3 local đến E0/E1 và độ bất định, kèm nguồn cho các con số quan trọng. Phần mô hình E1 vẫn cần kiểm chứng ở môi trường triển khai mục tiêu. Nguồn tổng hợp: [Tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md) và [Model card E1](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/services/research_v1/inference/bundle/MODEL_CARD.md).

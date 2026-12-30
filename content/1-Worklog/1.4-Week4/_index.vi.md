@@ -8,29 +8,16 @@ pre: " <b> 1.4. </b> "
 
 **Thời gian:** 09/11/2026 – 13/11/2026
 
-### Mục tiêu tuần 4:
+### Mục tiêu
 
-- Xác định phạm vi dự án và hiểu mục tiêu nghiên cứu.
-- Liên hệ khả năng tái lập dữ liệu và tổ chức kho mã nguồn với việc triển khai đám mây sau này.
+Công việc chuyển từ bước chuẩn bị sang kiểm tra dữ liệu AI4MARS và chạy thử một mô hình phân đoạn cơ bản.
 
-### Công việc cần thực hiện trong tuần:
+### Nội dung công việc
 
-| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
-| :---: | :--- | :---: | :---: | :--- |
-| 2 | **State và cấu hình Terraform:** <br>&emsp; - Ôn tập state, variable và output trong Terraform <br>&emsp; - xem xét cách tách cấu hình phát triển khỏi mã nguồn | 09/11/2026 | 09/11/2026 | [Video 4](https://youtu.be/7xngnjfIlK4) |
-| 3 | **Phạm vi và kiến trúc dự án:** <br>&emsp; - Lập kế hoạch dự án xoay quanh phân đoạn địa hình, độ bất định và đánh giá của con người <br>&emsp; - thảo luận trách nhiệm của từng dịch vụ | 10/11/2026 | 10/11/2026 | [Video 1](https://youtu.be/7HKot-brXFE) <br> [Kho mã nguồn dự án](https://github.com/LUONGDUCTHINH/marstriage-ai) |
-| 4 | **Nền tảng dự án và AI4MARS:** <br>&emsp; - Xem xét các commit ngày 11/11 về khởi tạo dự án và trình nạp dữ liệu AI4MARS được cố định phiên bản | 11/11/2026 | 11/11/2026 | [Khởi tạo dự án](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/69ead1b7dcf894f88905be07dfef9cfc7c76af81) <br> [Trình nạp AI4MARS cố định phiên bản](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/ba490880390752e7060b55bbfac5c921c3481aab) |
-| 5 | **Lớp địa hình và dữ liệu:** <br>&emsp; - Tìm hiểu bốn lớp địa hình, ảnh đầu vào và tầm quan trọng của việc sử dụng phiên bản dữ liệu nhất quán | 12/11/2026 | 12/11/2026 | [Trình nạp AI4MARS cố định phiên bản](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/ba490880390752e7060b55bbfac5c921c3481aab) <br> [Kho mã nguồn dự án](https://github.com/LUONGDUCTHINH/marstriage-ai) |
-| 6 | **Kho mã nguồn và yêu cầu:** <br>&emsp; - Xem xét cấu trúc kho mã nguồn, xác định các yêu cầu ban đầu về hạ tầng, mô hình và API | 13/11/2026 | 13/11/2026 | [Video 3](https://youtu.be/OGYEXGy8ca4) <br> [Kho mã nguồn dự án](https://github.com/LUONGDUCTHINH/marstriage-ai) |
+Đã đối chiếu dữ liệu với bốn lớp Soil, Bedrock, Sand và Big Rock, tương ứng các ID 0–3; giá trị 255 là pixel chưa có nhãn và cần bỏ qua khi tính loss, metric. Tài liệu dự án cũng ghi nhận có ảnh giải mã ở chế độ grayscale `L`, vì vậy loader phải dựa vào dữ liệu thực tế thay vì giả định mọi ảnh đều RGB. Đã trao đổi với Trí về việc giữ nguyên split và kiểm tra ảnh–mask trước khi train.
 
-### Kết quả đạt được tuần 4:
+Trên máy cá nhân, đã chạy thử SmallUNet với ảnh 256×256, seed 42 trong 10 epoch. File `runs/baseline-unet/history.json` lưu best validation mIoU **0,4891** ở epoch 9 trên tập con. Đã lưu checkpoint tốt nhất theo validation; dữ liệu và trọng số được giữ ngoài Git.
 
-- Nhóm đã khởi tạo dự án trên GitHub và bổ sung trình nạp dữ liệu AI4MARS được cố định phiên bản vào ngày 11/11.
-- Hiểu sự khác biệt giữa ảnh đầu vào, mặt nạ phân đoạn và siêu dữ liệu mô hình.
-- Liên hệ khả năng tái lập và quản lý cấu hình với kiến trúc đám mây đề xuất.
+### Kết quả
 
-### Video học tập
-
-**Complete Terraform Course — From Beginner to Pro (DevOps Directive)** — State, variable và output.
-
-{{< youtube 7xngnjfIlK4 >}}
+Đã có baseline local để kiểm tra vòng train/validation. Con số này thuộc một tập con riêng, không phải kết quả TinyUNet 63,68% trong bảng so sánh của nhóm. Nguồn đối chiếu: [Tài liệu AI4MARS](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/data/README.md) và [commit loader 11/11](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/ba490880390752e7060b55bbfac5c921c3481aab).

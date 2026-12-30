@@ -8,29 +8,16 @@ pre: " <b> 1.3. </b> "
 
 **Thời gian:** 02/11/2026 – 06/11/2026
 
-### Mục tiêu tuần 3:
+### Mục tiêu
 
-- So sánh các dịch vụ điện toán, lưu trữ và cơ sở dữ liệu đám mây.
-- Hiểu cách Infrastructure as Code (IaC) giúp tổ chức ứng dụng đám mây.
+Trọng tâm là chuẩn bị cách tổ chức thí nghiệm để khi bắt đầu train, kết quả có thể kiểm chứng và bàn giao cho Trí.
 
-### Công việc cần thực hiện trong tuần:
+### Nội dung công việc
 
-| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
-| :---: | :--- | :---: | :---: | :--- |
-| 2 | **Dịch vụ điện toán AWS:** <br>&emsp; - So sánh EC2, Lambda, ECS và Fargate, tập trung vào sự khác biệt giữa máy ảo, hàm và container | 02/11/2026 | 02/11/2026 | [Video 1](https://youtu.be/7HKot-brXFE) <br> [Video 2](https://youtu.be/JIbIYCM48to) <br> [Video 3](https://youtu.be/OGYEXGy8ca4) |
-| 3 | **Dịch vụ lưu trữ AWS:** <br>&emsp; - Tìm hiểu lưu trữ đối tượng S3, so sánh với EBS và EFS <br>&emsp; - xem xét nhu cầu lưu trữ ảnh | 03/11/2026 | 03/11/2026 | [Video 1](https://youtu.be/7HKot-brXFE) <br> [Video 3](https://youtu.be/OGYEXGy8ca4) |
-| 4 | **Dịch vụ cơ sở dữ liệu AWS:** <br>&emsp; - So sánh cơ sở dữ liệu quan hệ và DynamoDB <br>&emsp; - phân biệt siêu dữ liệu tác vụ với tệp ảnh | 04/11/2026 | 04/11/2026 | [Video 1](https://youtu.be/7HKot-brXFE) <br> [Video 3](https://youtu.be/OGYEXGy8ca4) |
-| 5 | **Kiến thức cơ bản Terraform:** <br>&emsp; - Tìm hiểu khái niệm Terraform, provider, resource và cấu hình HCL | 05/11/2026 | 05/11/2026 | [Video 4](https://youtu.be/7xngnjfIlK4) <br> [Kho mã nguồn khóa học Terraform](https://github.com/sidpalas/devops-directive-terraform-course) |
-| 6 | **Quy trình Terraform:** <br>&emsp; - Ôn tập quy trình khởi tạo, kiểm tra cấu hình, lập kế hoạch và áp dụng <br>&emsp; - phác thảo kiến trúc đám mây dự kiến | 06/11/2026 | 06/11/2026 | [Video 4](https://youtu.be/7xngnjfIlK4) <br> [Kho mã nguồn khóa học Terraform](https://github.com/sidpalas/devops-directive-terraform-course) |
+Đã phác thảo hợp đồng dữ liệu gồm thứ tự class ID, nhãn ignore, định dạng ảnh–mask và manifest cho train/validation/test. Ảnh có thể được nội suy khi đổi kích thước, nhưng mask phải dùng nearest-neighbor để không tạo ra ID lớp mới. Đồng thời đưa ra yêu cầu cố định seed, lưu cấu hình cùng checkpoint và chỉ dựa vào validation để chọn mô hình.
 
-### Kết quả đạt được tuần 3:
+Mục tiêu đặt ra cho hàm suy luận: nhận một ảnh chưa thấy lúc train, trả mask có đúng kích thước và logits hoặc xác suất từng pixel. Giao diện này sẽ được dùng tiếp cho phần độ bất định của dự án.
 
-- Xác định S3 và DynamoDB là các lựa chọn phù hợp cho tệp ảnh và siêu dữ liệu tác vụ.
-- Hiểu vì sao ECS Fargate có thể chạy khối lượng công việc dạng container mà không cần trực tiếp quản lý máy EC2.
-- Nắm được quy trình Terraform cơ bản và tầm quan trọng của việc xem xét thay đổi trước khi áp dụng.
+### Kết quả
 
-### Video học tập
-
-**Complete Terraform Course — From Beginner to Pro (DevOps Directive)** — Giới thiệu, thiết lập và kiến thức cơ bản về Terraform.
-
-{{< youtube 7xngnjfIlK4 >}}
+Đã có khung yêu cầu để trao đổi với Trí trước khi triển khai baseline. Đây là nội dung chuẩn bị được dựng lại theo [Phân công nhóm](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/team.md) và [Tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md); không có run hoặc commit cá nhân trong tuần 3 để ghi nhận một kết quả đã hoàn thành.

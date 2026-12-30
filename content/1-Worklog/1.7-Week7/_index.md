@@ -8,30 +8,16 @@ pre: " <b> 1.7. </b> "
 
 **Period:** 30/11/2026 – 04/12/2026
 
+### Objective
 
-### Week 7 Objectives:
+The focus was aligning segmentation results with the E0 inference interface as the team integrated the model into the AWS and web workflow.
 
-- Understand the implemented E0 end-to-end workflow.
-- Trace the roles of authentication, API, storage, queue and inference services.
+### Work carried out
 
-### Tasks to be carried out this week:
+The team comparison was reviewed: validation mIoU of 63.68% for TinyUNet, 80.56% for DeepLabV3+ and 83.04% for SegFormer-B0 E0. Per-class IoU was considered, particularly Big Rock, rather than relying on aggregate mIoU alone. These project figures come from a different research workflow than the local runs in Weeks 4 and 6.
 
-| Day | Task | Start Date | Completion Date | Reference Material |
-| :---: | :--- | :---: | :---: | :--- |
-| 2 | **E0 integration review:** <br>&emsp; - Review the 30 November E0 integration commit covering models, AWS infrastructure and the web demo | 30/11/2026 | 30/11/2026 | [E0 AWS and web demo integration](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/37d01566a6c90ab70e6598415fbea9839dc07951) |
-| 3 | **Authentication and API:** <br>&emsp; - Study Cognito identity, API Gateway and Lambda <br>&emsp; - relate these services to authenticated job requests | 01/12/2026 | 01/12/2026 | [Video 1](https://youtu.be/7HKot-brXFE) <br> [Video 3](https://youtu.be/OGYEXGy8ca4) <br> [E0 AWS and web demo integration](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/37d01566a6c90ab70e6598415fbea9839dc07951) |
-| 4 | **S3 upload and verification:** <br>&emsp; - Review presigned S3 upload, checksum verification and job state tracking | 02/12/2026 | 02/12/2026 | [E0 AWS and web demo integration](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/37d01566a6c90ab70e6598415fbea9839dc07951) |
-| 5 | **Queue, worker and results:** <br>&emsp; - Trace dispatcher, SQS and ECS Fargate processing and the seven E0 result artifacts | 03/12/2026 | 03/12/2026 | [E0 AWS and web demo integration](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/37d01566a6c90ab70e6598415fbea9839dc07951) |
-| 6 | **Browser display and latency:** <br>&emsp; - Review the browser result display and distinguish end-to-end latency from warm model execution time | 04/12/2026 | 04/12/2026 | [E0 AWS and web demo integration](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/37d01566a6c90ab70e6598415fbea9839dc07951) <br> [Project repository](https://github.com/LUONGDUCTHINH/marstriage-ai) |
+For inference, the meanings of mask IDs, overlays, entropy and `result.json` were checked among the seven E0 outputs. Model version, image size and uncertainty data needed to be aligned with Long and Khoa so the backend and UI would interpret results correctly. Warm model execution time was separated from whole-job latency.
 
-### Week 7 Achievements:
+### Result
 
-- The team integrated the earlier E0 model, AWS infrastructure and browser demo in the 30 November commit.
-- Understood the asynchronous workflow from authenticated submission to verified result retrieval.
-- Recognized that the seven E0 files and component benchmarks do not establish production throughput or E1 deployment readiness.
-
-### Learning video
-
-**AWS Explained: The Most Important AWS Services To Know (Be A Better Dev)** — API and compute service integration.
-
-{{< youtube OGYEXGy8ca4 >}}
+The team committed the E0 integration on 30 November. The CV focus was model quality and output semantics; Long and Khoa owned AWS infrastructure and UI. Evidence: [Tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md), the [comparison notebook](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/notebooks/06_compare_models.ipynb) and the [E0 commit](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/37d01566a6c90ab70e6598415fbea9839dc07951).

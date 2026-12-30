@@ -8,29 +8,16 @@ pre: " <b> 1.8. </b> "
 
 **Thời gian:** 07/12/2026 – 11/12/2026
 
-### Mục tiêu tuần 8:
+### Mục tiêu
 
-- Hiểu quá trình chuyển từ E0 sang E1 và các đầu ra bổ sung về độ bất định.
-- Xem xét quy trình bảo mật và kiểm chứng container tại môi trường cục bộ.
+Trọng tâm là tìm hiểu phần Computer Vision của bản nghiên cứu E1: đánh giá SegFormer-B0, hiệu chuẩn xác suất và chọn ảnh cần người đánh giá dựa trên độ bất định.
 
-### Công việc cần thực hiện trong tuần:
+### Nội dung công việc
 
-| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
-| :---: | :--- | :---: | :---: | :--- |
-| 2 | **Thiết kế nghiên cứu E1:** <br>&emsp; - Xem xét thiết kế nghiên cứu E1: phân đoạn, hiệu chuẩn độ tin cậy, độ bất định và đánh giá của con người | 07/12/2026 | 07/12/2026 | [Kho mã nguồn dự án](https://github.com/LUONGDUCTHINH/marstriage-ai) |
-| 3 | **Bản nghiên cứu và tăng cường bảo mật:** <br>&emsp; - Xem xét các commit ngày 08/12 về bản ứng viên nghiên cứu, hỗ trợ Linux ARM64 và tăng cường bảo mật thư viện phụ thuộc | 08/12/2026 | 08/12/2026 | [Bản ứng viên nghiên cứu E1](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/f45bf717e0c53c05d2f419512eb8e395c938b2a7) <br> [Môi trường chạy Linux ARM64](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/968293b06518cce6480cf0f7d19f1838e666309d) <br> [Tăng cường bảo mật container](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/79c3c82cb67181d3b85a53e0bde4ed9b861264a3) |
-| 4 | **Các tệp đầu ra E1:** <br>&emsp; - Tìm hiểu mười ba tệp đầu ra E1 <br>&emsp; - phân biệt độ bất định với rủi ro vật lý của địa hình | 09/12/2026 | 09/12/2026 | [Bản ứng viên nghiên cứu E1](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/f45bf717e0c53c05d2f419512eb8e395c938b2a7) <br> [Kho mã nguồn dự án](https://github.com/LUONGDUCTHINH/marstriage-ai) |
-| 5 | **API đánh giá và kiểm toán:** <br>&emsp; - Xem xét API đánh giá giới hạn theo chủ sở hữu, mặt nạ hiệu chỉnh và lịch sử kiểm toán | 10/12/2026 | 10/12/2026 | [Bản ứng viên nghiên cứu E1](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/f45bf717e0c53c05d2f419512eb8e395c938b2a7) |
-| 6 | **Kiểm chứng cục bộ và Terraform:** <br>&emsp; - Tìm hiểu kiểm thử Terraform và quy trình phát triển <br>&emsp; - xem xét các minh chứng bảo mật và tích hợp cục bộ | 11/12/2026 | 11/12/2026 | [Video 4](https://youtu.be/7xngnjfIlK4) <br> [Tăng cường bảo mật container](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/79c3c82cb67181d3b85a53e0bde4ed9b861264a3) |
+Đã đọc model card của SegFormer-B0 E1, đầu vào 256×256. Tài liệu nhóm ghi validation mIoU **83,11%** và `test_min3` mIoU **76,97%**. Việc chọn checkpoint dựa trên validation; test được giữ để đánh giá sau cùng. Cần chú ý rằng E1 không cải thiện khả năng tổng quát hóa trên test so với E0 dù validation nhỉnh hơn, nên không dùng một con số mIoU để khẳng định mô hình tốt ở mọi trường hợp.
 
-### Kết quả đạt được tuần 8:
+Đã xem phần hiệu chuẩn bằng temperature scaling và điểm entropy để ưu tiên ảnh khó. Trong đánh giá phát triển, ECE giảm từ 2,55% xuống 0,57%, nhưng quy tắc yêu cầu review vẫn dùng entropy gốc chưa hiệu chuẩn. Đồng thời xem các trường hợp dự đoán sai nhưng có độ tin cậy cao và giới hạn của lớp Big Rock. Điểm `terrain_concern` là chỉ báo minh họa, không phải đánh giá an toàn di chuyển.
 
-- Nhóm đã tích hợp bản ứng viên nghiên cứu E1 và tăng cường bảo mật môi trường chạy ARM64 vào ngày 08/12.
-- Hiểu sự khác biệt giữa bảy đầu ra E0 và mười ba đầu ra E1, bao gồm mục đích của hiệu chuẩn.
-- Nhận thức rằng tăng cường bảo mật và kết quả kiểm thử cục bộ không đồng nghĩa với việc được phê duyệt triển khai đám mây.
+### Kết quả
 
-### Video học tập
-
-**Complete Terraform Course — From Beginner to Pro (DevOps Directive)** — Kiểm thử và quy trình cộng tác về hạ tầng.
-
-{{< youtube 7xngnjfIlK4 >}}
+Đã nắm được các thành phần CV cần bàn giao cho E1: model, chỉ số theo lớp, hiệu chuẩn, entropy và lỗi điển hình. Kết quả này là minh chứng của nhóm, chưa có phép thử độc lập cho toàn bộ quy trình hiệu chuẩn + người đánh giá. Nguồn: [Model card E1](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/services/research_v1/inference/bundle/MODEL_CARD.md), [Tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md), [notebook hiệu chuẩn](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/notebooks/21_uncertainty_calibration.ipynb) và [notebook lỗi điển hình](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/notebooks/23_failure_case_analysis.ipynb).

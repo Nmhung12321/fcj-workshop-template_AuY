@@ -1,40 +1,40 @@
 ---
 title: "Tự đánh giá"
-date: 2024-01-01
 weight: 6
 chapter: false
 pre: " <b> 6. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
+# Tự đánh giá theo vai trò Computer Vision
 
-Trong suốt thời gian thực tập tại **[Tên công ty/tổ chức]** từ **[ngày bắt đầu]** đến **[ngày kết thúc]**, tôi đã có cơ hội học hỏi, rèn luyện và áp dụng kiến thức đã được trang bị tại trường vào môi trường làm việc thực tế.  
-Tôi đã tham gia **[mô tả ngắn gọn dự án hoặc công việc chính]**, qua đó cải thiện kỹ năng **[liệt kê kỹ năng: lập trình, phân tích, viết báo cáo, giao tiếp…]**.  
+Trong giai đoạn được ghi trong Worklog (23/10–25/12/2026), phần việc của Hùng trong **MARSTRIAGE-AI** tập trung vào dữ liệu ảnh AI4MARS, mô hình phân vùng địa hình, đánh giá chất lượng và đầu ra suy luận phục vụ tính độ bất định. Công việc cần phối hợp với Trí về dữ liệu và phương pháp đánh giá, với Long và Khoa về hợp đồng đầu ra và môi trường triển khai.
 
-Về tác phong, tôi luôn cố gắng hoàn thành tốt nhiệm vụ, tuân thủ nội quy, và tích cực trao đổi với đồng nghiệp để nâng cao hiệu quả công việc.
+## Kết quả đạt được
 
-Để phản ánh một cách khách quan quá trình thực tập, tôi xin tự đánh giá bản thân dựa trên các tiêu chí dưới đây:
+Đã nắm được quy ước bốn lớp Soil, Bedrock, Sand, Big Rock với ID 0–3 và nhãn `255` cần bỏ qua khi tính loss, metric. Phần chuẩn bị dữ liệu chú trọng việc kiểm tra cặp ảnh–mask, giữ đúng manifest train/validation/test và áp dụng phép biến đổi đồng bộ cho ảnh và mask. Đây là nền tảng để kết quả huấn luyện có thể kiểm chứng, thay vì chỉ dựa vào một ảnh mẫu hoặc một chỉ số tổng hợp.
 
+Trên máy cá nhân, đã chạy baseline SmallUNet và DeepLabV3 MobileNetV3, theo dõi loss cùng mIoU, IoU từng lớp và lưu checkpoint tốt nhất theo validation. Worklog ghi best validation mIoU lần lượt **0,4891** trên tập con SmallUNet và **0,7069** cho run DeepLabV3. Hai run dùng manifest khác nhau, nên không xem chênh lệch này là bằng chứng riêng về ưu thế của kiến trúc. Dữ liệu huấn luyện, lịch sử run và trọng số được giữ ngoài Git.
 
-| STT | Tiêu chí                            | Mô tả                                                                                            | Tốt | Khá | Trung bình |
-| --- | ----------------------------------- | ------------------------------------------------------------------------------------------------ | --- | --- | ---------- |
-| 1   | **Kiến thức và kỹ năng chuyên môn** | Hiểu biết về ngành, áp dụng kiến thức vào thực tế, kỹ năng sử dụng công cụ, chất lượng công việc | ✅   | ☐   | ☐          |
-| 2   | **Khả năng học hỏi**                | Tiếp thu kiến thức mới, học hỏi nhanh                                                            | ☐   | ✅   | ☐          |
-| 3   | **Chủ động**                        | Tự tìm hiểu, nhận nhiệm vụ mà không chờ chỉ dẫn                                                  | ✅   | ☐   | ☐          |
-| 4   | **Tinh thần trách nhiệm**           | Hoàn thành công việc đúng hạn, đảm bảo chất lượng                                                | ✅   | ☐   | ☐          |
-| 5   | **Kỷ luật**                         | Tuân thủ giờ giấc, nội quy, quy trình làm việc                                                   | ☐   | ☐   | ✅          |
-| 6   | **Tính cầu tiến**                   | Sẵn sàng nhận feedback và cải thiện bản thân                                                     | ☐   | ✅   | ☐          |
-| 7   | **Giao tiếp**                       | Trình bày ý tưởng, báo cáo công việc rõ ràng                                                     | ☐   | ✅   | ☐          |
-| 8   | **Hợp tác nhóm**                    | Làm việc hiệu quả với đồng nghiệp, tham gia nhóm                                                 | ✅   | ☐   | ☐          |
-| 9   | **Ứng xử chuyên nghiệp**            | Tôn trọng đồng nghiệp, đối tác, môi trường làm việc                                              | ✅   | ☐   | ☐          |
-| 10  | **Tư duy giải quyết vấn đề**        | Nhận diện vấn đề, đề xuất giải pháp, sáng tạo                                                    | ☐   | ✅   | ☐          |
-| 11  | **Đóng góp vào dự án/tổ chức**      | Hiệu quả công việc, sáng kiến cải tiến, ghi nhận từ team                                         | ✅   | ☐   | ☐          |
-| 12  | **Tổng thể**                        | Đánh giá chung về toàn bộ quá trình thực tập                                                     | ✅   | ☐   | ☐          |
+Đã rà soát kết quả nghiên cứu chung của nhóm về E0/E1, gồm mask, xác suất/entropy, hiệu chuẩn và thông tin phiên bản model để chuẩn bị bàn giao cho backend và AWS. Các chỉ số SegFormer-B0 E1 trong tài liệu là **kết quả của nhóm**, không phải phép đo độc lập của cá nhân.
 
-### Cần cải thiện
+## Mức độ hoàn thành theo vai trò
 
-* Nâng cao tính kỹ luật, chấp hành nghiêm chỉnh nội quy của công ty hoặc bất kỳ trong một tổ chức nào
-* Cải thiện trong cách tư duy giải quyết vấn đề
-* Học cách giao tiếp tốt hơn trong giao tiếp hằng ngày và trong công việc, xử lý tình huống
+| Nội dung | Tự đánh giá | Căn cứ |
+| --- | --- | --- |
+| Hiểu dữ liệu và quy ước nhãn | Tốt | Xác định class mapping, ignore label và kiểm tra ảnh–mask trước khi train. |
+| Huấn luyện và theo dõi mô hình | Khá | Có hai run local, checkpoint chọn theo validation; so sánh công bằng trên cùng manifest còn cần hoàn thiện. |
+| Đánh giá và diễn giải kết quả | Khá | Theo dõi mIoU, IoU từng lớp và phân biệt kết quả cá nhân với kết quả nhóm, validation với test. |
+| Hợp đồng suy luận và phối hợp nhóm | Khá | Đã rà soát đầu ra E0/E1 và yêu cầu bàn giao; chưa xác minh đầy đủ trên môi trường AWS mục tiêu. |
+| Mức độ hoàn thành chung | Khá | Hoàn thành phần chuẩn bị và thí nghiệm local, còn các bước kiểm chứng trước triển khai. |
+
+## Hạn chế và hướng cải thiện
+
+Kết quả local chưa đủ để kết luận mô hình nào tốt hơn khi hai run không dùng cùng manifest. Cần chạy so sánh trên cùng split, kiểm tra lỗi điển hình và chú ý lớp Big Rock vốn khó dự đoán hơn. Tập test cần tiếp tục được giữ riêng cho đánh giá cuối cùng, không dùng để chọn hyperparameter.
+
+Phần inference cần được kiểm tra thêm trên ảnh chưa thấy trong train, bao gồm kích thước mask, điểm số từng pixel và khả năng xử lý đầu vào lỗi. Benchmark thời gian, bộ nhớ CPU và tính tương thích với gói E1 trên môi trường triển khai mục tiêu vẫn là việc cần phối hợp với Long/Khoa. Đồng thời cần trao đổi sớm hơn với Trí về split và metric, ghi rõ version, seed, cấu hình và giới hạn của mỗi run để việc bàn giao không phụ thuộc vào giải thích miệng.
+
+## Kết luận
+
+Giai đoạn này giúp hình thành quy trình làm việc có căn cứ cho phần Computer Vision: hiểu dữ liệu trước khi train, chọn checkpoint bằng validation và báo cáo trung thực phạm vi của từng kết quả. Mức tự đánh giá chung là **Khá**. Bước tiếp theo là biến các thí nghiệm local và hợp đồng đầu ra thành kết quả inference, benchmark và tích hợp có thể lặp lại trong môi trường chạy thực tế.
+
+**Tài liệu đối chiếu:** [Worklog](../1-worklog/), [phân công nhóm](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/team.md) và [tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md).

@@ -8,30 +8,16 @@ pre: " <b> 1.4. </b> "
 
 **Period:** 09/11/2026 – 13/11/2026
 
+### Objective
 
-### Week 4 Objectives:
+The work moved from preparation to inspecting AI4MARS data and running a basic segmentation model.
 
-- Establish the project scope and understand its research objectives.
-- Relate reproducible data and repository organization to later cloud deployment.
+### Work carried out
 
-### Tasks to be carried out this week:
+The four classes were checked: Soil, Bedrock, Sand and Big Rock (IDs 0–3); value 255 marks unlabeled pixels to ignore in loss and metrics. Project documentation also records images decoded in grayscale `L`, so the loader needs to follow the actual data rather than assume RGB. Coordination with Trí covered preserving splits and checking image–mask pairs before training.
 
-| Day | Task | Start Date | Completion Date | Reference Material |
-| :---: | :--- | :---: | :---: | :--- |
-| 2 | **Terraform state and configuration:** <br>&emsp; - Review Terraform state, variables and outputs <br>&emsp; - consider how to separate development configuration from source code | 09/11/2026 | 09/11/2026 | [Video 4](https://youtu.be/7xngnjfIlK4) |
-| 3 | **Project scope and architecture:** <br>&emsp; - Plan the project around terrain segmentation, uncertainty and human review <br>&emsp; - discuss service responsibilities | 10/11/2026 | 10/11/2026 | [Video 1](https://youtu.be/7HKot-brXFE) <br> [Project repository](https://github.com/LUONGDUCTHINH/marstriage-ai) |
-| 4 | **Project foundation and AI4MARS:** <br>&emsp; - Review the initial project foundation and pinned AI4MARS data loader committed on 11 November | 11/11/2026 | 11/11/2026 | [Project foundation](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/69ead1b7dcf894f88905be07dfef9cfc7c76af81) <br> [Pinned AI4MARS loader](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/ba490880390752e7060b55bbfac5c921c3481aab) |
-| 5 | **Terrain classes and data:** <br>&emsp; - Study the four terrain categories, input imagery and the importance of consistent dataset versions | 12/11/2026 | 12/11/2026 | [Pinned AI4MARS loader](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/ba490880390752e7060b55bbfac5c921c3481aab) <br> [Project repository](https://github.com/LUONGDUCTHINH/marstriage-ai) |
-| 6 | **Repository and requirements:** <br>&emsp; - Review the repository layout and identify initial infrastructure, model and API requirements | 13/11/2026 | 13/11/2026 | [Video 3](https://youtu.be/OGYEXGy8ca4) <br> [Project repository](https://github.com/LUONGDUCTHINH/marstriage-ai) |
+A local SmallUNet run used 256×256 inputs, seed 42 and ten epochs. `runs/baseline-unet/history.json` records a best validation mIoU of **0.4891** at epoch 9 on a subset. The best checkpoint was selected using validation; data and weights were kept outside Git.
 
-### Week 4 Achievements:
+### Result
 
-- The team established the GitHub project foundation and added the pinned AI4MARS loader on 11 November.
-- Understood the distinction between input imagery, segmentation masks and model metadata.
-- Connected reproducibility and configuration management with the proposed cloud architecture.
-
-### Learning video
-
-**Complete Terraform Course — From Beginner to Pro (DevOps Directive)** — State, variables and outputs.
-
-{{< youtube 7xngnjfIlK4 >}}
+The result was a local baseline to exercise the training/validation loop. This figure belongs to a separate subset and is not the team’s 63.68% TinyUNet result. References: [Tài liệu AI4MARS](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/data/README.md) and the [11 November loader commit](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/ba490880390752e7060b55bbfac5c921c3481aab).

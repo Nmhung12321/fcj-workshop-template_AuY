@@ -8,30 +8,16 @@ pre: " <b> 1.5. </b> "
 
 **Period:** 16/11/2026 – 20/11/2026
 
+### Objective
 
-### Week 5 Objectives:
+The focus was preparing experiments on labeled data and considering stronger candidates beyond the initial baseline.
 
-- Understand how model inference influences AWS infrastructure requirements.
-- Develop familiarity with secure storage, runtime configuration and service integration.
+### Work carried out
 
-### Tasks to be carried out this week:
+The review covered class mapping, ignore value 255, image dimensions and augmentation that must stay synchronized between images and masks. Before full training, the workflow required labeled samples (`has_labels=True`), a stable manifest and no test-variant images mixed into training or validation. The metric list included: train loss, validation loss, mIoU, per-class IoU, Dice, pixel accuracy and learning rate.
 
-| Day | Task | Start Date | Completion Date | Reference Material |
-| :---: | :--- | :---: | :---: | :--- |
-| 2 | **Segmentation and preprocessing:** <br>&emsp; - Review the project’s segmentation goal and the four terrain classes <br>&emsp; - consider why preprocessing must be consistent | 16/11/2026 | 16/11/2026 | [Project repository](https://github.com/LUONGDUCTHINH/marstriage-ai) |
-| 3 | **Model runtime requirements:** <br>&emsp; - Study the difference between model training and inference <br>&emsp; - identify CPU, memory and artifact requirements | 17/11/2026 | 17/11/2026 | [Video 1](https://youtu.be/7HKot-brXFE) <br> [Project repository](https://github.com/LUONGDUCTHINH/marstriage-ai) |
-| 4 | **Secure S3 storage:** <br>&emsp; - Explore secure S3 storage for inputs, model versions and prediction results | 18/11/2026 | 18/11/2026 | [Video 3](https://youtu.be/OGYEXGy8ca4) |
-| 5 | **DynamoDB job state:** <br>&emsp; - Review DynamoDB job-state concepts, versioning and the separation of binary artifacts from metadata | 19/11/2026 | 19/11/2026 | [Video 1](https://youtu.be/7HKot-brXFE) <br> [Video 3](https://youtu.be/OGYEXGy8ca4) |
-| 6 | **Terraform resource design:** <br>&emsp; - Study Terraform configuration organization, resource dependencies and outputs <br>&emsp; - relate them to proposed AWS resources | 20/11/2026 | 20/11/2026 | [Video 4](https://youtu.be/7xngnjfIlK4) <br> [Terraform course repository](https://github.com/sidpalas/devops-directive-terraform-course) |
+Building on the baseline, candidates included TinyUNet, DeepLabV3+ and SegFormer-B0. A useful comparison needs compatible splits, preprocessing and checkpoints selected on validation. Otherwise, a higher score may only reflect a different experiment setup.
 
-### Week 5 Achievements:
+### Result
 
-- Connected model inference needs with cloud compute and storage requirements.
-- Understood why job state and large image artifacts are stored separately.
-- Developed a proposed infrastructure design to support the team’s next integration milestone.
-
-### Learning video
-
-**AWS Explained: The Most Important AWS Services To Know (Be A Better Dev)** — Storage, databases and application architecture.
-
-{{< youtube OGYEXGy8ca4 >}}
+A checklist was available for training and model comparison. The team’s results were documented later in [Tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md) and the [comparison notebook](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/notebooks/06_compare_models.ipynb); the repository does not establish a personal run date for each model this week.

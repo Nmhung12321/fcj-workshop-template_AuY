@@ -8,29 +8,16 @@ pre: " <b> 1.7. </b> "
 
 **Thời gian:** 30/11/2026 – 04/12/2026
 
-### Mục tiêu tuần 7:
+### Mục tiêu
 
-- Hiểu quy trình E0 từ đầu đến cuối đã được triển khai.
-- Theo dõi vai trò của các dịch vụ xác thực, API, lưu trữ, hàng đợi và suy luận.
+Trọng tâm là đối chiếu kết quả phân đoạn với giao diện suy luận E0 khi nhóm tích hợp mô hình vào luồng xử lý AWS và web.
 
-### Công việc cần thực hiện trong tuần:
+### Nội dung công việc
 
-| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
-| :---: | :--- | :---: | :---: | :--- |
-| 2 | **Rà soát tích hợp E0:** <br>&emsp; - Xem xét commit tích hợp E0 ngày 30/11 bao gồm mô hình, hạ tầng AWS và bản demo web | 30/11/2026 | 30/11/2026 | [Tích hợp AWS E0 và demo web](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/37d01566a6c90ab70e6598415fbea9839dc07951) |
-| 3 | **Xác thực và API:** <br>&emsp; - Tìm hiểu Cognito, API Gateway và Lambda <br>&emsp; - liên hệ với các yêu cầu tác vụ đã xác thực | 01/12/2026 | 01/12/2026 | [Video 1](https://youtu.be/7HKot-brXFE) <br> [Video 3](https://youtu.be/OGYEXGy8ca4) <br> [Tích hợp AWS E0 và demo web](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/37d01566a6c90ab70e6598415fbea9839dc07951) |
-| 4 | **Tải lên S3 và xác minh:** <br>&emsp; - Xem xét quy trình tải ảnh lên S3 bằng URL ký trước, xác minh checksum và theo dõi trạng thái tác vụ | 02/12/2026 | 02/12/2026 | [Tích hợp AWS E0 và demo web](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/37d01566a6c90ab70e6598415fbea9839dc07951) |
-| 5 | **Hàng đợi, worker và kết quả:** <br>&emsp; - Theo dõi quá trình xử lý qua dispatcher, SQS, ECS Fargate và bảy tệp kết quả E0 | 03/12/2026 | 03/12/2026 | [Tích hợp AWS E0 và demo web](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/37d01566a6c90ab70e6598415fbea9839dc07951) |
-| 6 | **Hiển thị trình duyệt và độ trễ:** <br>&emsp; - Xem xét cách hiển thị kết quả trên trình duyệt <br>&emsp; - phân biệt độ trễ toàn quy trình với thời gian chạy mô hình khi đã khởi động | 04/12/2026 | 04/12/2026 | [Tích hợp AWS E0 và demo web](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/37d01566a6c90ab70e6598415fbea9839dc07951) <br> [Kho mã nguồn dự án](https://github.com/LUONGDUCTHINH/marstriage-ai) |
+Đã xem lại bảng so sánh của nhóm: TinyUNet đạt validation mIoU 63,68%, DeepLabV3+ 80,56% và SegFormer-B0 E0 83,04%. Cần chú ý IoU từng lớp, nhất là Big Rock, thay vì chỉ nhìn mIoU chung. Các con số trong bảng này là kết quả của quy trình nghiên cứu chung, khác với hai run local cá nhân ở tuần 4 và 6.
 
-### Kết quả đạt được tuần 7:
+Với phần suy luận, đã kiểm tra ý nghĩa của mask ID, ảnh overlay, entropy và `result.json` trong bộ bảy đầu ra E0. Cần thống nhất với Long và Khoa cách truyền phiên bản mô hình, kích thước ảnh và dữ liệu độ bất định để backend và giao diện không hiểu sai kết quả. Đồng thời tách thời gian model chạy khi đã khởi động khỏi độ trễ toàn bộ job.
 
-- Nhóm đã tích hợp mô hình E0, hạ tầng AWS và bản demo trên trình duyệt trong commit ngày 30/11.
-- Hiểu quy trình bất đồng bộ từ gửi yêu cầu đã xác thực đến truy xuất kết quả đã được kiểm chứng.
-- Nhận thức rằng bảy tệp E0 và số liệu đo từng thành phần không đủ chứng minh thông lượng thực tế hoặc mức độ sẵn sàng triển khai E1.
+### Kết quả
 
-### Video học tập
-
-**AWS Explained: The Most Important AWS Services To Know (Be A Better Dev)** — Tích hợp API và dịch vụ điện toán.
-
-{{< youtube OGYEXGy8ca4 >}}
+Nhóm có bản tích hợp E0 được đưa lên Git ngày 30/11. Phần Computer Vision tập trung vào chất lượng mô hình và hợp đồng đầu ra, còn hạ tầng AWS và giao diện thuộc phần việc của Long/Khoa. Minh chứng: [Tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md), [notebook so sánh](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/notebooks/06_compare_models.ipynb) và [commit E0](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/37d01566a6c90ab70e6598415fbea9839dc07951).

@@ -6,30 +6,27 @@ chapter: false
 pre: " <b> 1. </b> "
 ---
 
-This worklog covers my AWS and Terraform learning alongside the team's MARSTRIAGE-AI project, from 23 October to 25 December 2026. The first week contains only Friday, 23 October; Weeks 2–10 follow Monday–Friday workweeks. The learning sequence moves from cloud fundamentals to cloud architecture, asynchronous inference, security validation and project documentation.
+**Hùng** is responsible for Computer Vision and Machine Learning in MARSTRIAGE-AI. The role covers AI4MARS images, four-class segmentation, model evaluation, inference outputs and uncertainty methods. This worklog follows the ten weeks in the FCJ template, from 23 October to 25 December 2026.
 
-The daily allocation is reconstructed from the learning resources and documented team milestones, rather than an independently recorded attendance log. Individual task dates should be confirmed against personal notes. Week 10 is an ongoing plan as of 21 December.
+The narrative was reconstructed from the learning stages, the assigned CV role, project results and local artifacts. Weeks 1–3 describe orientation rather than a daily attendance record. Local runs in Weeks 4 and 6 remain in Git-ignored `runs/`; the E0/E1 model results in the repository are team research outcomes. The report keeps validation, test and different manifests distinct when reporting figures. The 25 December part of Week 10 remains planned.
 
-### Weekly worklogs
+### Weekly worklog
 
 | Week | Period | Focus |
 | --- | --- | --- |
-| 1 | 23/10/2026 | [Introduction to AWS and Cloud Computing](1.1-week1/) |
-| 2 | 26/10/2026 – 30/10/2026 | [AWS Fundamentals and Security](1.2-week2/) |
-| 3 | 02/11/2026 – 06/11/2026 | [Core AWS Services and Terraform Basics](1.3-week3/) |
-| 4 | 09/11/2026 – 13/11/2026 | [Project Foundation and AI4MARS](1.4-week4/) |
-| 5 | 16/11/2026 – 20/11/2026 | [Cloud Architecture and Model Requirements](1.5-week5/) |
-| 6 | 23/11/2026 – 27/11/2026 | [Containers and Asynchronous Inference](1.6-week6/) |
-| 7 | 30/11/2026 – 04/12/2026 | [E0 AWS Pipeline and Web Integration](1.7-week7/) |
-| 8 | 07/12/2026 – 11/12/2026 | [E1 Research Release and Container Hardening](1.8-week8/) |
-| 9 | 14/12/2026 – 18/12/2026 | [E1 Infrastructure Validation and Security CI](1.9-week9/) |
-| 10 | 21/12/2026 – 25/12/2026 | [Cost Review and Workshop Documentation](1.10-week10/) |
+| 1 | 23/10/2026 | [Project and CV role orientation](1.1-week1/) |
+| 2 | 26/10/2026 – 30/10/2026 | [Image data and segmentation metrics](1.2-week2/) |
+| 3 | 02/11/2026 – 06/11/2026 | [Data contract and baseline plan](1.3-week3/) |
+| 4 | 09/11/2026 – 13/11/2026 | [AI4MARS and local SmallUNet](1.4-week4/) |
+| 5 | 16/11/2026 – 20/11/2026 | [Training preparation and model comparison](1.5-week5/) |
+| 6 | 23/11/2026 – 27/11/2026 | [Local DeepLabV3 MobileNetV3](1.6-week6/) |
+| 7 | 30/11/2026 – 04/12/2026 | [E0 inference output integration](1.7-week7/) |
+| 8 | 07/12/2026 – 11/12/2026 | [SegFormer-B0 E1 and uncertainty](1.8-week8/) |
+| 9 | 14/12/2026 – 18/12/2026 | [E1 model packaging and handoff](1.9-week9/) |
+| 10 | 21/12/2026 – 25/12/2026 | [Worklog and remaining checks](1.10-week10/) |
 
-### Learning references
+### References
 
-- [AWS Certified Cloud Practitioner Certification Course 2026 (freeCodeCamp.org)](https://youtu.be/7HKot-brXFE)
-- [Top 50+ AWS Services Explained in 10 Minutes (Fireship)](https://youtu.be/JIbIYCM48to)
-- [AWS Explained: The Most Important AWS Services To Know (Be A Better Dev)](https://youtu.be/OGYEXGy8ca4)
-- [Complete Terraform Course — From Beginner to Pro (DevOps Directive)](https://youtu.be/7xngnjfIlK4)
-- [MARSTRIAGE-AI project](https://github.com/LUONGDUCTHINH/marstriage-ai)
-- [Project commit history](https://github.com/LUONGDUCTHINH/marstriage-ai/commits/main/)
+- [Phân công nhóm](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/team.md)
+- [Tài liệu AI4MARS](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/data/README.md)
+- [Tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md)

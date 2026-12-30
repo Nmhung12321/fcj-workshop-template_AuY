@@ -22,25 +22,34 @@ pre: " <b> 4. </b> "
 > * Việc liệt kê này giúp thể hiện rõ sự tham gia thực tế của bạn, cũng như các kỹ năng mềm và kinh nghiệm bạn đã tích lũy qua từng sự kiện.
 
 
-Trong quá trình thực tập, em đã tham gia 2 events, với mỗi event là một trải nghiệm đáng nhớ với những kiến thức mới, hay và bổ ích, cùng với đó là nhứng món quà và những khoảnh khắc rất tuyệt vời.
+Các sự kiện dưới đây bổ sung góc nhìn về môi trường công nghệ, cách phát triển phần mềm và việc áp dụng kiến thức vào dự án.
 
 ### [Event 1](4.1-Event1/)
-&emsp;**Tên sự kiện:** GenAI-powered App-DB Modernization workshop
+&emsp;**Tên sự kiện:** Workshop & Company Visit tại AWS
 
-&emsp;**Thời gian:** 09:00 ngày 13/08/2025
+&emsp;**Thời gian:** Ngày 26/10/2026
 
-&emsp;**Địa điểm:** Tầng 26, tòa nhà Bitexco, số 02 đường Hải Triều, phường Sài Gòn, thành phố Hồ Chí Minh
+&emsp;**Địa điểm:** Văn phòng AWS tại TP. Hồ Chí Minh (bài đăng không nêu địa chỉ cụ thể)
 
 &emsp;**Vai trò trong sự kiện:** Người tham dự 
 
 
 
 ### [Event 2](4.2-Event2/)
-&emsp;**Tên sự kiện:** GenAI-powered App-DB Modernization workshop
+&emsp;**Tên sự kiện:** Cloud Mastery tại AWS
 
-&emsp;**Thời gian:** 09:00 ngày 13/08/2025
+&emsp;**Thời gian:** Buổi sáng thứ Bảy (bài đăng chưa nêu ngày cụ thể)
 
-&emsp;**Địa điểm:** Tầng 26, tòa nhà Bitexco, số 02 đường Hải Triều, phường Sài Gòn, thành phố Hồ Chí Minh
+&emsp;**Địa điểm:** Văn phòng AWS tại TP. Hồ Chí Minh (chưa có địa chỉ chi tiết)
 
 &emsp;**Vai trò trong sự kiện:** Người tham dự 
 
+
+### [Event 3](4.3-Event3/)
+&emsp;**Tên sự kiện:** From Coding Agents towards the Software Factory
+
+&emsp;**Thời gian:** Buổi sáng, kéo dài 3 giờ (recap chưa nêu ngày cụ thể)
+
+&emsp;**Địa điểm:** Chưa được cung cấp trong recap
+
+&emsp;**Vai trò trong sự kiện:** Người tham dự
