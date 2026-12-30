@@ -26,4 +26,7 @@ For the Computer Vision role in **MarsTriage AI**, the closest connection is mov
 
 ## Event photos
 
-The group photo, presentation and Quiz activity are shown in the [original AWS Study Group VN post](https://www.facebook.com/share/p/1DbUnWG75M/). The post is in a private group, so readers need access to view it.
+<figure style="max-width:800px;margin:1.5rem auto;text-align:center">
+  <img src="../../images/event2-cloud-mastery.png" alt="Group photo at Cloud Mastery at AWS" width="2048" height="1536" loading="lazy" style="display:block;width:100%;height:auto;margin:0 auto">
+  <figcaption>Group photo at Cloud Mastery at AWS</figcaption>
+</figure>

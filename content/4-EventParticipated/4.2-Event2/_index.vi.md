@@ -23,4 +23,7 @@ Với vai trò Computer Vision trong **MarsTriage AI**, phần liên hệ gần 
 
 ## Hình ảnh sự kiện
 
-Ảnh toàn cảnh, phần trình bày và hoạt động Quiz có trong [bài đăng gốc của AWS Study Group VN](https://www.facebook.com/share/p/1DbUnWG75M/). Bài đăng thuộc nhóm riêng tư nên người xem cần có quyền truy cập nhóm.
+<figure style="max-width:800px;margin:1.5rem auto;text-align:center">
+  <img src="../../../images/event2-cloud-mastery.png" alt="Ảnh nhóm tại sự kiện Cloud Mastery ở AWS" width="2048" height="1536" loading="lazy" style="display:block;width:100%;height:auto;margin:0 auto">
+  <figcaption>Ảnh nhóm tại sự kiện Cloud Mastery ở AWS</figcaption>
+</figure>
