@@ -18,6 +18,12 @@ Nội dung tìm hiểu gồm sự khác nhau giữa ảnh đầu vào và mask n
 
 Từ góc độ triển khai, cần ghi nhận rằng mô hình cần chạy suy luận trên CPU và trả về cả mask lẫn điểm số theo pixel. Đầu ra này sẽ giúp nhóm tính độ bất định và chuyển các ảnh khó cho người đánh giá.
 
+### Đọc ma trận nhầm lẫn
+
+Trong ma trận của dự án, hàng là nhãn gốc và cột là dự đoán. Để tìm những tảng đá bị bỏ sót, cần đọc hàng Big Rock và xem các pixel bị chuyển sang lớp nào. Đọc theo cột Big Rock sẽ trả lời câu hỏi ngược lại, lớp nào thường bị nhận nhầm thành đá lớn.
+
+IoU của Big Rock bằng số pixel cả hai bên cùng xác định là đá lớn chia cho số pixel ít nhất một bên xác định là đá lớn. Một ảnh có nhiều đất vẫn có thể đạt pixel accuracy cao dù bỏ sót đá. Vì vậy, khi đọc mIoU cần xem thêm IoU và số pixel có nhãn của từng lớp.
+
 ### Kết quả
 
 Đã có danh sách kiểm tra dữ liệu và chỉ số cần thống nhất trước khi train. Các quy ước cụ thể của nguồn AI4MARS được đối chiếu với [Tài liệu AI4MARS](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/data/README.md) ở giai đoạn dự án sau đó; tuần này chưa có kết quả thí nghiệm để báo cáo.

@@ -18,6 +18,16 @@ Công việc chuyển từ bước chuẩn bị sang kiểm tra dữ liệu AI4M
 
 Trên máy cá nhân, đã chạy thử SmallUNet với ảnh 256×256, seed 42 trong 10 epoch. File `runs/baseline-unet/history.json` lưu best validation mIoU **0,4891** ở epoch 9 trên tập con. Đã lưu checkpoint tốt nhất theo validation; dữ liệu và trọng số được giữ ngoài Git.
 
+### Vì sao giữ checkpoint ở epoch 9?
+
+| Epoch | Train loss | Validation loss | mIoU validation | IoU Sand |
+|---:|---:|---:|---:|---:|
+| 5 | 0,7801 | 0,6724 | 39,84% | 42,48% |
+| 9 | 0,5610 | 0,4433 | 48,91% | 46,60% |
+| 10 | 0,5304 | 0,5138 | 42,03% | 29,09% |
+
+Theo lịch sử SmallUNet trên máy cá nhân, từ epoch 9 sang 10, train loss tiếp tục giảm trong khi validation loss tăng. Lớp Sand giảm hơn 17 điểm phần trăm IoU. Nếu lấy trọng số ở lần lưu cuối, mIoU validation sẽ thấp hơn gần 7 điểm phần trăm. Ngay cả ở epoch 9, IoU Big Rock chỉ khoảng 0,18%, nên đây là lớp cần theo dõi riêng ở lần train tiếp theo.
+
 ### Kết quả
 
 Đã có baseline local để kiểm tra vòng train/validation. Con số này thuộc một tập con riêng, không phải kết quả TinyUNet 63,68% trong bảng so sánh của nhóm. Nguồn đối chiếu: [Tài liệu AI4MARS](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/data/README.md) và [commit loader 11/11](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/ba490880390752e7060b55bbfac5c921c3481aab).

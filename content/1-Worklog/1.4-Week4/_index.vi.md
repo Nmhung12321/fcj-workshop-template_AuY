@@ -18,6 +18,14 @@ Trọng tâm là chuẩn bị cách tổ chức thí nghiệm để khi bắt đ
 
 Mục tiêu đặt ra cho hàm suy luận: nhận một ảnh chưa thấy lúc train, trả mask có đúng kích thước và logits hoặc xác suất từng pixel. Giao diện này sẽ được dùng tiếp cho phần độ bất định của dự án.
 
+### Quy tắc kiểm tra một dòng manifest
+
+Đối chiếu với manifest AI4MARS được dùng về sau, có thể kiểm tra một mẫu theo ba bước.
+
+1. Dùng `sample_id` để đối chiếu tên ảnh JPG trong `image_path` với tên mask PNG trong `mask_path`. Hai tệp cùng kích thước vẫn có thể bị ghép nhầm.
+2. Kiểm tra `split` và tra thêm `group_id` khi rà soát các ảnh cùng nhóm. Trước khi so sánh hai lần train, cần xác nhận cả hai dùng cùng danh sách mẫu.
+3. Giữ lại `source_release`, `image_sha256` và `mask_sha256` để có thể kiểm tra phiên bản dữ liệu khi kết quả giữa hai máy khác nhau.
+
 ### Kết quả
 
 Đã có khung yêu cầu để trao đổi với Trí trước khi triển khai baseline. Đây là nội dung chuẩn bị được dựng lại theo [Phân công nhóm](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/team.md) và [Tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md); không có run hoặc commit cá nhân trong tuần 4 để ghi nhận một kết quả đã hoàn thành.

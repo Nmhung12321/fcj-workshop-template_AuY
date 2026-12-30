@@ -18,6 +18,16 @@ The team comparison was reviewed: validation mIoU of 63.68% for TinyUNet, 80.56%
 
 For inference, the meanings of mask IDs, overlays, entropy and `result.json` were checked among the seven E0 outputs. Model version, image size and uncertainty data needed to be aligned with Long and Khoa so the backend and UI would interpret results correctly. Warm model execution time was separated from whole-job latency.
 
+### Comparing the team’s models on the same split
+
+| Model | Validation mIoU | test_min3 mIoU | test_min3 Big Rock IoU |
+|---|---:|---:|---:|
+| TinyUNet | 63.68% | 72.34% | 19.18% |
+| DeepLabV3+ | 80.56% | 83.35% | 47.22% |
+| SegFormer-B0 E0 | 83.04% | 81.61% | 40.27% |
+
+E0 led these three models on validation. On `test_min3`, DeepLabV3+ exceeded E0 by 1.74 percentage points in mIoU and 6.95 points in Big Rock IoU. The ranking changed across splits. These test results describe generalisation after checkpoint selection.
+
 ### Result
 
 The team committed the E0 integration on 30 November. The CV focus was model quality and output semantics; Long and Khoa owned AWS infrastructure and UI. Evidence: [Tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md), the [comparison notebook](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/notebooks/06_compare_models.ipynb) and the [E0 commit](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/37d01566a6c90ab70e6598415fbea9839dc07951).

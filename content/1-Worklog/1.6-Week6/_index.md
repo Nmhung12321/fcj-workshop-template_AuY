@@ -18,6 +18,12 @@ The review covered class mapping, ignore value 255, image dimensions and augment
 
 Building on the baseline, candidates included TinyUNet, DeepLabV3+ and SegFormer-B0. A useful comparison needs compatible splits, preprocessing and checkpoints selected on validation. Otherwise, a higher score may only reflect a different experiment setup.
 
+### Checks before a full run
+
+One local AI4MARS sample had a 1024 × 1024 image and mask, both in mode `L`. Its mask contained `0, 1, 3, 255`. The missing ID 2 means that no pixel in this sample was labelled Sand. Requiring every class in every frame would discard valid samples.
+
+A horizontal flip must use the same decision for the image and its mask. Tracking a rock in the overlay before and after the flip provides a quick alignment check. Consistent validation preprocessing keeps comparisons across epochs meaningful.
+
 ### Result
 
 A checklist was available for training and model comparison. The team’s results were documented later in [Tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md) and the [comparison notebook](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/notebooks/06_compare_models.ipynb); the repository does not establish a personal run date for each model this week.

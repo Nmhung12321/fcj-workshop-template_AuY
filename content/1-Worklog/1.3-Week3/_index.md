@@ -18,6 +18,12 @@ The work covered the distinction between input images and label masks. For each 
 
 For deployment, inference was expected to run on CPU and return both a mask and per-pixel scores. These outputs would support uncertainty scoring and human review of difficult images.
 
+### Reading the confusion matrix
+
+The project uses rows for ground truth and columns for predictions. The Big Rock row shows which classes absorb missed rock pixels. Reading down the Big Rock column reveals which surfaces the model incorrectly calls large rocks.
+
+Big Rock IoU divides the number of pixels both masks identify as large rocks by the number identified by either mask. A frame dominated by soil can have high pixel accuracy even when the model misses rocks. Per-class IoU and labelled pixel counts help interpret the mean.
+
 ### Result
 
 A data and metric checklist was formed for the first experiment. The specific AI4MARS conventions were checked against [Tài liệu AI4MARS](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/data/README.md) later in the project; there is no experiment result to report for this week.

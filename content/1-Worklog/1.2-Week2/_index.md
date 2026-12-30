@@ -16,6 +16,14 @@ The first week focused on reviewing MARSTRIAGE-AI and defining the CV contributi
 
 At this introductory stage, the work covered pixel-level segmentation and mask-based output. The initial questions to resolve before implementing a model included: image source, terrain classes, mask labels and evaluation methods.
 
+### Following one image through the project
+
+- **Data:** A shared image identifier lets Trí and the vision team retrieve the matching annotation and verify the split.
+- **Inference:** Each pixel has a score for each class. The highest score determines its mask colour. Two close scores can look identical to a clear winner on a colour mask.
+- **Interface:** Long and Khoa need to associate the image, mask and uncertainty output from the same run. The model version helps trace a prediction back to its checkpoint.
+
+These coordination requirements follow from the team’s division of responsibilities.
+
 ### Result
 
 The Computer Vision scope and its interfaces with Trí for data and metrics, and with Long and Khoa for inference and deployment, were established. This is a retrospective orientation based on [Phân công nhóm](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/team.md), not a daily attendance record.

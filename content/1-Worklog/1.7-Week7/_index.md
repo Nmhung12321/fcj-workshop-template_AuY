@@ -18,6 +18,18 @@ DeepLabV3 MobileNetV3 was run on labeled AI4MARS data with 256×256 inputs, seed
 
 The best checkpoint was kept by validation. Run provenance was also checked before comparing it with the local SmallUNet: the two models used different manifests, so the change from 0.4891 to 0.7069 cannot be attributed to architecture alone.
 
+### Validation across epochs
+
+| Epoch | mIoU | Mean Dice | Pixel accuracy | Big Rock IoU |
+|---:|---:|---:|---:|---:|
+| 1 | 59.87% | 66.33% | 91.40% | 0.00% |
+| 5 | 64.98% | 73.04% | 91.91% | 11.52% |
+| 10 | 70.69% | 79.55% | 93.48% | 26.85% |
+
+Pixel accuracy exceeded 91% in the first epoch while Big Rock IoU was near zero. At epoch 10, Soil, Bedrock and Sand reached 87.59%, 91.29% and 77.03% IoU respectively. Big Rock still trailed all three.
+
+The Big Rock row of the epoch 10 confusion matrix shows 576,653 rock pixels classified as Bedrock, exceeding the 415,344 correctly identified pixels. Frames where large rocks meet bedrock are a useful starting point for visual review.
+
 ### Result
 
 A local DeepLabV3 MobileNetV3 checkpoint and training history are available outside Git. The next step is inference on unseen images, checking mask/probability output and measuring CPU time for the team handoff. The project-level model table is in [Tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md).

@@ -18,6 +18,17 @@ Trọng tâm là rà soát cách đóng gói mô hình E1 và hợp đồng đ�
 
 Đã ghi lại những điều nhóm cần kiểm tra khi chạy trên AWS: file trọng số đúng phiên bản, ảnh đầu vào hợp lệ, mask có đúng ID, xác suất hợp lệ, thời gian và bộ nhớ CPU, cùng sự khớp giữa kết quả local và môi trường Linux ARM64. Các thay đổi về hạ tầng, IAM, CI và Lambda trong tuần này là công việc chung của nhóm; không được ghi nhận là phần triển khai riêng.
 
+### Kiểm tra đầu ra khi tích hợp
+
+| Tệp | Cách kiểm tra |
+|---|---|
+| `input_resized.png`, `overlay.png` | Đặt cạnh nhau để phát hiện mask bị lệch hoặc ảnh bị lật. |
+| `mask_ids.png`, `mask_color.png` | Đọc ID từ mask gốc để tính chỉ số. Dùng bản màu để đối chiếu vùng hiển thị trên giao diện. |
+| `entropy.npy`, `calibrated_entropy.npy` | Kiểm tra tệp mà backend dùng để tính điểm review. Đổi sang entropy đã hiệu chuẩn sẽ làm thay đổi ý nghĩa của ngưỡng đã chọn. |
+| `result.json` | Đối chiếu thông tin lần suy luận với phiên bản mô hình cần bàn giao. |
+
+Nếu giao diện hiển thị đúng màu nhưng điểm review khác giữa hai môi trường, bước đầu tiên là đối chiếu mảng entropy đầu vào và cách chọn 10% pixel có điểm cao nhất.
+
 ### Kết quả
 
 Đã có danh sách kiểm tra để bàn giao mô hình cho Long/Khoa. Repo có đặc tả 13 đầu ra, nhưng chưa có bằng chứng đầy đủ về worker E1 chạy với trọng số riêng trên AWS hoặc benchmark tải thật. Nguồn: [Model card E1](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/services/research_v1/inference/bundle/MODEL_CARD.md), [Hợp đồng đầu ra E1](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/services/research_v1/inference/bundle/README.md) và [commit đóng gói 17/12](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/375e0fa7fc2147201a22c3ac693ea35934b98a05).

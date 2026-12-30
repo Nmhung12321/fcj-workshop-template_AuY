@@ -16,6 +16,14 @@ Giai đoạn này bắt đầu bằng việc tìm hiểu đề tài MARSTRIAGE-A
 
 Ở giai đoạn khởi đầu, công việc tập trung vào bài toán phân đoạn theo pixel và cách biểu diễn kết quả bằng mask. Đồng thời ghi lại những vấn đề cần làm rõ trước khi viết mô hình, gồm nguồn ảnh, số lớp địa hình, nhãn trong mask và cách nhóm sẽ đánh giá kết quả.
 
+### Một ảnh đi qua các phần của dự án như thế nào?
+
+- **Dữ liệu:** Trí và phần Computer Vision cần dùng chung mã ảnh để tìm đúng mask gốc và biết ảnh thuộc tập nào.
+- **Suy luận:** Mỗi pixel có điểm số cho từng lớp. Lớp có điểm cao nhất quyết định màu hiển thị trên mask. Nếu hai lớp có điểm gần nhau, chỉ nhìn màu sẽ khó nhận ra vị trí mà mô hình còn phân vân.
+- **Giao diện:** Long và Khoa cần ghép đúng ảnh, mask và thông tin độ bất định của cùng một lần chạy. Khi xem lại một dự đoán, phiên bản mô hình giúp xác định kết quả đến từ checkpoint nào.
+
+Đây là các yêu cầu phối hợp rút ra từ phạm vi công việc của nhóm.
+
 ### Kết quả
 
 Đã xác định được hướng làm việc cho vai trò Computer Vision và các đầu mối phối hợp: Trí về dữ liệu, chỉ số đánh giá; Long và Khoa về giao diện suy luận, triển khai. Đây là phần tổng hợp định hướng từ [Phân công nhóm](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/team.md), không phải nhật ký chấm công theo ngày.

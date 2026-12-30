@@ -18,6 +18,14 @@ The data contract was outlined: class ID order, ignore label, image/mask format 
 
 For inference, the target interface was defined to accept an unseen image and returns a correctly sized mask plus per-pixel logits or probabilities. This would feed the uncertainty stage of the project.
 
+### Checking a manifest entry
+
+The AI4MARS manifest used later in the project illustrates three checks for the proposed data contract.
+
+1. Compare `sample_id` with the JPG and PNG filenames in `image_path` and `mask_path`. Two unrelated files can have identical dimensions.
+2. Check `split` and use `group_id` to inspect related frames. Confirm that two training runs use the same sample list before comparing them.
+3. Retain `source_release`, `image_sha256` and `mask_sha256` to trace data differences across machines.
+
 ### Result
 
 A requirements outline was available to discuss with Trí before a baseline run. This preparation is reconstructed from [Phân công nhóm](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/team.md) and [Tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md); no personal run or commit establishes a completed experiment in Week 4.

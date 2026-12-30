@@ -18,6 +18,16 @@ The four classes were checked: Soil, Bedrock, Sand and Big Rock (IDs 0–3); val
 
 A local SmallUNet run used 256×256 inputs, seed 42 and ten epochs. `runs/baseline-unet/history.json` records a best validation mIoU of **0.4891** at epoch 9 on a subset. The best checkpoint was selected using validation; data and weights were kept outside Git.
 
+### Why keep epoch 9?
+
+| Epoch | Train loss | Validation loss | Validation mIoU | Sand IoU |
+|---:|---:|---:|---:|---:|
+| 5 | 0.7801 | 0.6724 | 39.84% | 42.48% |
+| 9 | 0.5610 | 0.4433 | 48.91% | 46.60% |
+| 10 | 0.5304 | 0.5138 | 42.03% | 29.09% |
+
+The local SmallUNet history shows training loss falling from epoch 9 to 10 while validation loss rose. Sand IoU dropped by over 17 percentage points. Keeping the last weights would have cost nearly seven points of validation mIoU. Even at epoch 9, Big Rock IoU was only about 0.18%, making it a priority for the next run.
+
 ### Result
 
 The result was a local baseline to exercise the training/validation loop. This figure belongs to a separate subset and is not the team’s 63.68% TinyUNet result. References: [Tài liệu AI4MARS](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/data/README.md) and the [11 November loader commit](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/ba490880390752e7060b55bbfac5c921c3481aab).
