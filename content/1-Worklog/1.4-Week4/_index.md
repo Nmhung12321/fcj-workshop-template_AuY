@@ -1,27 +1,28 @@
 ---
 title: "Week 4 Worklog"
-date: 2026-11-09
+date: 2026-11-02
 weight: 4
 chapter: false
 pre: " <b> 1.4. </b> "
 ---
 
-**Period:** 09/11/2026 – 13/11/2026
+**Period:** 02/11/2026 – 06/11/2026
 
 ### Objective
 
-The work moved from preparation to inspecting AI4MARS data and running a basic segmentation model.
+The focus was an experiment structure that would make training results verifiable and ready for handoff to Trí.
 
 ### Work carried out
 
-The four classes were checked: Soil, Bedrock, Sand and Big Rock (IDs 0–3); value 255 marks unlabeled pixels to ignore in loss and metrics. Project documentation also records images decoded in grayscale `L`, so the loader needs to follow the actual data rather than assume RGB. Coordination with Trí covered preserving splits and checking image–mask pairs before training.
+The data contract was outlined: class ID order, ignore label, image/mask format and train/validation/test manifests. Images may use interpolation when resized, but masks need nearest-neighbor resizing to avoid introducing new class IDs. The requirements also included a fixed seed, training configuration stored with the checkpoint and validation-only model selection.
 
-A local SmallUNet run used 256×256 inputs, seed 42 and ten epochs. `runs/baseline-unet/history.json` records a best validation mIoU of **0.4891** at epoch 9 on a subset. The best checkpoint was selected using validation; data and weights were kept outside Git.
+For inference, the target interface was defined to accept an unseen image and returns a correctly sized mask plus per-pixel logits or probabilities. This would feed the uncertainty stage of the project.
 
 ### Result
 
-The result was a local baseline to exercise the training/validation loop. This figure belongs to a separate subset and is not the team’s 63.68% TinyUNet result. References: [Tài liệu AI4MARS](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/data/README.md) and the [11 November loader commit](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/ba490880390752e7060b55bbfac5c921c3481aab).
+A requirements outline was available to discuss with Trí before a baseline run. This preparation is reconstructed from [Phân công nhóm](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/team.md) and [Tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md); no personal run or commit establishes a completed experiment in Week 4.
 
 ### AWS learning materials
 
-- [Resources for using PyTorch with Amazon SageMaker AI](https://docs.aws.amazon.com/sagemaker/latest/dg/pytorch.html) — Compare the structure of a PyTorch training script with the local SmallUNet run, from loading data to saving a checkpoint.
+- [Labeling job output data](https://docs.aws.amazon.com/sagemaker/latest/dg/sms-data-output.html) — Trace how a manifest record links an image to its labels. For AI4MARS, also check which pixels have the ignore value 255 before scoring.
+- [AWS video · Get Started with Amazon SageMaker Ground Truth](https://www.youtube.com/watch?v=_FPI6KjDlCI)

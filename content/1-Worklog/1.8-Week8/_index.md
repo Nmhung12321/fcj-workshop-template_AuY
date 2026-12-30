@@ -1,27 +1,27 @@
 ---
 title: "Week 8 Worklog"
-date: 2026-12-07
+date: 2026-11-30
 weight: 8
 chapter: false
 pre: " <b> 1.8. </b> "
 ---
 
-**Period:** 07/12/2026 – 11/12/2026
+**Period:** 30/11/2026 – 04/12/2026
 
 ### Objective
 
-The focus was the Computer Vision part of E1: SegFormer-B0 evaluation, probability calibration and uncertainty-based prioritization for human review.
+The focus was aligning segmentation results with the E0 inference interface as the team integrated the model into the AWS and web workflow.
 
 ### Work carried out
 
-The SegFormer-B0 E1 model card was reviewed for 256×256 inputs. Team documentation reports validation mIoU **83.11%** and `test_min3` mIoU **76.97%**. Checkpoint selection used validation; test remained the final evaluation. E1 did not improve held-out generalization over E0 despite a slightly higher validation score, so a single mIoU figure was not treated as evidence of superiority in every setting.
+The team comparison was reviewed: validation mIoU of 63.68% for TinyUNet, 80.56% for DeepLabV3+ and 83.04% for SegFormer-B0 E0. Per-class IoU was considered, particularly Big Rock, rather than relying on aggregate mIoU alone. These project figures come from a different research workflow than the local runs in Weeks 5 and 7.
 
-The review covered temperature scaling and entropy scoring for difficult images. Development ECE decreased from 2.55% to 0.57%, while the review rule still uses raw, uncalibrated entropy. Confident errors and Big Rock limitations were also inspected. `terrain_concern` is an illustrative indicator, not a navigation-safety assessment.
+For inference, the meanings of mask IDs, overlays, entropy and `result.json` were checked among the seven E0 outputs. Model version, image size and uncertainty data needed to be aligned with Long and Khoa so the backend and UI would interpret results correctly. Warm model execution time was separated from whole-job latency.
 
 ### Result
 
-The CV components needed for E1 handoff were identified: model, per-class metrics, calibration, entropy and failure cases. These are team results; no independent test of the combined calibration and human-review workflow is reported. Sources: [Model card E1](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/services/research_v1/inference/bundle/MODEL_CARD.md), [Tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md), the [calibration notebook](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/notebooks/21_uncertainty_calibration.ipynb) and [failure-case notebook](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/notebooks/23_failure_case_analysis.ipynb).
+The team committed the E0 integration on 30 November. The CV focus was model quality and output semantics; Long and Khoa owned AWS infrastructure and UI. Evidence: [Tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md), the [comparison notebook](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/notebooks/06_compare_models.ipynb) and the [E0 commit](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/37d01566a6c90ab70e6598415fbea9839dc07951).
 
 ### AWS learning materials
 
-- [Introducing Fortuna: A library for uncertainty quantification](https://aws.amazon.com/blogs/machine-learning/introducing-fortuna-a-library-for-uncertainty-quantification/) — Explore why a confident prediction can still be wrong. Relate calibration to the E1 decision to keep using raw entropy for review prioritization.
+- [Custom Inference Code with Hosting Services](https://docs.aws.amazon.com/sagemaker/latest/dg/your-algorithms-inference-code.html) — Examine how an inference container handles a request and returns a prediction. Compare this with the E0 image input, output mask and version metadata.

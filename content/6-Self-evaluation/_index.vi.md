@@ -7,7 +7,7 @@ pre: " <b> 6. </b> "
 
 # Tự đánh giá theo vai trò Computer Vision
 
-Trong giai đoạn được ghi trong Worklog (23/10–25/12/2026), phần việc của Hùng trong **MARSTRIAGE-AI** tập trung vào dữ liệu ảnh AI4MARS, mô hình phân vùng địa hình, đánh giá chất lượng và đầu ra suy luận phục vụ tính độ bất định. Công việc cần phối hợp với Trí về dữ liệu và phương pháp đánh giá, với Long và Khoa về hợp đồng đầu ra và môi trường triển khai.
+Trong giai đoạn được ghi trong Worklog (13/10/2026 – 31/12/2026), phần việc của Hùng trong **MARSTRIAGE-AI** tập trung vào dữ liệu ảnh AI4MARS, mô hình phân vùng địa hình, đánh giá chất lượng và đầu ra suy luận phục vụ tính độ bất định. Công việc cần phối hợp với Trí về dữ liệu và phương pháp đánh giá, với Long và Khoa về hợp đồng đầu ra và môi trường triển khai.
 
 ## Kết quả đạt được
 

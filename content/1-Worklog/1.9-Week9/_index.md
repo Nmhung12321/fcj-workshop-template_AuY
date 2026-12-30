@@ -1,27 +1,27 @@
 ---
 title: "Week 9 Worklog"
-date: 2026-12-14
+date: 2026-12-07
 weight: 9
 chapter: false
 pre: " <b> 1.9. </b> "
 ---
 
-**Period:** 14/12/2026 – 18/12/2026
+**Period:** 07/12/2026 – 11/12/2026
 
 ### Objective
 
-E1 model packaging and output contracts were reviewed so the team could test them in the target runtime.
+The focus was the Computer Vision part of E1: SegFormer-B0 evaluation, probability calibration and uncertainty-based prioritization for human review.
 
 ### Work carried out
 
-The review covered version `segformer-b0-e1-20261201`, checkpoint SHA-256, input size and model-card content against the inference package metadata. E1 retains the seven E0 outputs and adds six confidence, calibrated-entropy and `terrain_concern` files. The legacy meaning of uncalibrated entropy was kept explicit to avoid silently changing downstream behavior.
+The SegFormer-B0 E1 model card was reviewed for 256×256 inputs. Team documentation reports validation mIoU **83.11%** and `test_min3` mIoU **76.97%**. Checkpoint selection used validation; test remained the final evaluation. E1 did not improve held-out generalization over E0 despite a slightly higher validation score, so a single mIoU figure was not treated as evidence of superiority in every setting.
 
-The AWS execution checklist covered: correct private weights, valid input image, correct mask IDs, normalized probabilities, CPU time and memory, and parity between local results and Linux ARM64. Infrastructure, IAM, CI and Lambda changes this week were team work, not individual CV deployment deliverables.
+The review covered temperature scaling and entropy scoring for difficult images. Development ECE decreased from 2.55% to 0.57%, while the review rule still uses raw, uncalibrated entropy. Confident errors and Big Rock limitations were also inspected. `terrain_concern` is an illustrative indicator, not a navigation-safety assessment.
 
 ### Result
 
-A model handoff checklist was prepared for Long and Khoa. The repository specifies 13 outputs, but it does not establish a full AWS run with the private E1 weights or a real load benchmark. Sources: [Model card E1](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/services/research_v1/inference/bundle/MODEL_CARD.md), [Hợp đồng đầu ra E1](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/services/research_v1/inference/bundle/README.md) and the [17 December packaging commit](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/375e0fa7fc2147201a22c3ac693ea35934b98a05).
+The CV components needed for E1 handoff were identified: model, per-class metrics, calibration, entropy and failure cases. These are team results; no independent test of the combined calibration and human-review workflow is reported. Sources: [Model card E1](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/services/research_v1/inference/bundle/MODEL_CARD.md), [Tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md), the [calibration notebook](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/notebooks/21_uncertainty_calibration.ipynb) and [failure-case notebook](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/notebooks/23_failure_case_analysis.ipynb).
 
 ### AWS learning materials
 
-- [Model Registry Models, Model Versions, and Model Groups](https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry-models.html) — Study how model versions are grouped. Match the E1 version to its checkpoint, preprocessing settings and handoff notes.
+- [Introducing Fortuna: A library for uncertainty quantification](https://aws.amazon.com/blogs/machine-learning/introducing-fortuna-a-library-for-uncertainty-quantification/) — Explore why a confident prediction can still be wrong. Relate calibration to the E1 decision to keep using raw entropy for review prioritization.

@@ -1,18 +1,15 @@
 ---
 title: "Báo cáo thực tập"
-date: 2026-10-23
+date: 2026-10-13
 weight: 1
 chapter: false
 ---
 
 # Báo cáo thực tập
-### Nguyễn Mạnh Hùng
 
-Greenwich Việt Nam · Công nghệ thông tin · First Cloud AI Journey
+{{< student-profile >}}
 
 Trong dự án **MarsTriage AI**, phần việc Computer Vision và Machine Learning tập trung vào phân vùng địa hình từ ảnh rover, đánh giá mô hình và xác định những vùng dự đoán cần kiểm tra lại.
-
-**Thời gian ghi nhật ký** từ 23/10 đến 25/12/2026.
 
 ### Nội dung báo cáo
 

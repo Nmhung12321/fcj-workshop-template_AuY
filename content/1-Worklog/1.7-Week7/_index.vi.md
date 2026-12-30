@@ -1,27 +1,27 @@
 ---
 title: "Nhật ký công việc tuần 7"
-date: 2026-11-30
+date: 2026-11-23
 weight: 7
 chapter: false
 pre: " <b> 1.7. </b> "
 ---
 
-**Thời gian:** 30/11/2026 – 04/12/2026
+**Thời gian:** 23/11/2026 – 27/11/2026
 
 ### Mục tiêu
 
-Trọng tâm là đối chiếu kết quả phân đoạn với giao diện suy luận E0 khi nhóm tích hợp mô hình vào luồng xử lý AWS và web.
+Trọng tâm là thử một kiến trúc mạnh hơn SmallUNet, theo dõi chỉ số validation trong suốt quá trình train và lưu lại checkpoint tốt nhất.
 
 ### Nội dung công việc
 
-Đã xem lại bảng so sánh của nhóm: TinyUNet đạt validation mIoU 63,68%, DeepLabV3+ 80,56% và SegFormer-B0 E0 83,04%. Cần chú ý IoU từng lớp, nhất là Big Rock, thay vì chỉ nhìn mIoU chung. Các con số trong bảng này là kết quả của quy trình nghiên cứu chung, khác với hai run local cá nhân ở tuần 4 và 6.
+Đã chạy DeepLabV3 MobileNetV3 trên dữ liệu AI4MARS có nhãn với ảnh đầu vào 256×256, seed 42 và 10 epoch. Lịch sử local `runs/deeplabv3-mobilenetv3-20261125-093327-3119d7/history.json` ghi best validation mIoU **0,7069** ở epoch 10. Trong quá trình theo dõi, đã quan sát train/validation loss, mIoU, Dice, pixel accuracy và IoU của từng lớp, nhất là Big Rock vì lớp này chiếm ít pixel.
 
-Với phần suy luận, đã kiểm tra ý nghĩa của mask ID, ảnh overlay, entropy và `result.json` trong bộ bảy đầu ra E0. Cần thống nhất với Long và Khoa cách truyền phiên bản mô hình, kích thước ảnh và dữ liệu độ bất định để backend và giao diện không hiểu sai kết quả. Đồng thời tách thời gian model chạy khi đã khởi động khỏi độ trễ toàn bộ job.
+Đã giữ checkpoint tốt nhất theo validation. Đồng thời kiểm tra provenance của run để tránh so sánh trực tiếp với SmallUNet local: hai mô hình dùng manifest khác nhau, nên mức tăng từ 0,4891 lên 0,7069 không thể diễn giải thành cải thiện thuần do kiến trúc.
 
 ### Kết quả
 
-Nhóm có bản tích hợp E0 được đưa lên Git ngày 30/11. Phần Computer Vision tập trung vào chất lượng mô hình và hợp đồng đầu ra, còn hạ tầng AWS và giao diện thuộc phần việc của Long/Khoa. Minh chứng: [Tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md), [notebook so sánh](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/notebooks/06_compare_models.ipynb) và [commit E0](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/37d01566a6c90ab70e6598415fbea9839dc07951).
+Đã có checkpoint và lịch sử huấn luyện DeepLabV3 MobileNetV3 trên máy cá nhân, được lưu ngoài Git. Bước tiếp theo là chạy suy luận trên ảnh chưa dùng để train, kiểm tra mask/xác suất đầu ra và đo thời gian CPU trước khi bàn giao cho nhóm. Bảng mô hình chung của dự án nằm ở [Tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md).
 
 ### Tài liệu học tập từ AWS
 
-- [Custom Inference Code with Hosting Services](https://docs.aws.amazon.com/sagemaker/latest/dg/your-algorithms-inference-code.html) — Tìm hiểu cách container nhận yêu cầu suy luận và trả kết quả. Đối chiếu với cách E0 nhận ảnh, xuất mask và ghi thông tin phiên bản.
+- [Amazon CloudWatch Metrics for Monitoring and Analyzing Training Jobs](https://docs.aws.amazon.com/sagemaker/latest/dg/training-metrics.html) — Tìm hiểu cách trích chỉ số từ log huấn luyện. Dùng lịch sử DeepLabV3 để xác định những giá trị cần theo dõi theo epoch, như loss và mIoU.

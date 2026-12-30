@@ -1,28 +1,27 @@
 ---
 title: "Week 3 Worklog"
-date: 2026-11-02
+date: 2026-10-26
 weight: 3
 chapter: false
 pre: " <b> 1.3. </b> "
 ---
 
-**Period:** 02/11/2026 – 06/11/2026
+**Period:** 26/10/2026 – 30/10/2026
 
 ### Objective
 
-The focus was an experiment structure that would make training results verifiable and ready for handoff to Trí.
+The week focused on preparing the concepts needed to inspect image data and evaluate a four-class segmentation model.
 
 ### Work carried out
 
-The data contract was outlined: class ID order, ignore label, image/mask format and train/validation/test manifests. Images may use interpolation when resized, but masks need nearest-neighbor resizing to avoid introducing new class IDs. The requirements also included a fixed seed, training configuration stored with the checkpoint and validation-only model selection.
+The work covered the distinction between input images and label masks. For each image–mask pair, the checks covered dimensions, mask values and the treatment of unlabeled pixels. The review also covered per-class IoU, mIoU and pixel accuracy so model progress would be assessed beyond loss alone.
 
-For inference, the target interface was defined to accept an unseen image and returns a correctly sized mask plus per-pixel logits or probabilities. This would feed the uncertainty stage of the project.
+For deployment, inference was expected to run on CPU and return both a mask and per-pixel scores. These outputs would support uncertainty scoring and human review of difficult images.
 
 ### Result
 
-A requirements outline was available to discuss with Trí before a baseline run. This preparation is reconstructed from [Phân công nhóm](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/team.md) and [Tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md); no personal run or commit establishes a completed experiment in Week 3.
+A data and metric checklist was formed for the first experiment. The specific AI4MARS conventions were checked against [Tài liệu AI4MARS](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/data/README.md) later in the project; there is no experiment result to report for this week.
 
 ### AWS learning materials
 
-- [Labeling job output data](https://docs.aws.amazon.com/sagemaker/latest/dg/sms-data-output.html) — Trace how a manifest record links an image to its labels. For AI4MARS, also check which pixels have the ignore value 255 before scoring.
-- [AWS video · Get Started with Amazon SageMaker Ground Truth](https://www.youtube.com/watch?v=_FPI6KjDlCI)
+- [Semantic Segmentation Algorithm](https://docs.aws.amazon.com/sagemaker/latest/dg/semantic-segmentation.html) — Compare the segmentation mask format with the four AI4MARS terrain classes.

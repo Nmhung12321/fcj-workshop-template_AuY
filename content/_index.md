@@ -1,19 +1,15 @@
 ---
 title: "Internship Report"
-date: 2026-10-23
+date: 2026-10-13
 weight: 1
 chapter: false
 ---
 
 # Internship Report
 
-### Nguyễn Mạnh Hùng
-
-Greenwich Vietnam · Information Technology · First Cloud AI Journey
+{{< student-profile >}}
 
 The Computer Vision and Machine Learning work on **MarsTriage AI** covers terrain segmentation in rover images, model evaluation and identifying predictions that need human review.
-
-**Worklog period** 23 October to 25 December 2026.
 
 ### Report Content
 

@@ -1,0 +1,12 @@
+{{ $vi := eq .Page.Language.Lang "vi" }}
+<div style="display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;margin:1.5rem 0">
+  <img src="{{ "images/nguyen-manh-hung.png" | relURL }}" alt="Nguyễn Mạnh Hùng" width="168" height="210" style="width:168px;height:210px;object-fit:cover;object-position:50% 54%;border-radius:12px;margin:0;cursor:default" class="nozoom">
+  <div style="flex:1 1 240px;min-width:0;overflow-wrap:anywhere">
+    <h3 style="margin:0 0 .5rem">Nguyễn Mạnh Hùng</h3>
+    {{ if $vi }}Greenwich Việt Nam · Công nghệ thông tin{{ else }}Greenwich Vietnam · Information Technology{{ end }}<br>
+    First Cloud AI Journey
+    <div style="margin-top:.8rem"><strong>{{ if $vi }}Điện thoại{{ else }}Phone{{ end }}</strong> <a href="tel:+84368006168">0368006168</a></div>
+    <div><strong>Email</strong> <a href="mailto:poisiedon14@gmail.com">poisiedon14@gmail.com</a></div>
+    <div><strong>{{ if $vi }}Thời gian ghi nhật ký{{ else }}Worklog period{{ end }}</strong> 13/10/2026 – 31/12/2026</div>
+  </div>
+</div>

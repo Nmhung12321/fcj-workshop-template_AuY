@@ -1,27 +1,27 @@
 ---
 title: "Nhật ký công việc tuần 10"
-date: 2026-12-21
+date: 2026-12-14
 weight: 10
 chapter: false
 pre: " <b> 1.10. </b> "
 ---
 
-**Thời gian:** 21/12/2026 – 25/12/2026
+**Thời gian:** 14/12/2026 – 18/12/2026
 
 ### Mục tiêu
 
-Nội dung tuần này tổng hợp phần việc Computer Vision đã thực hiện và các kết quả nghiên cứu để hoàn thiện Worklog, đồng thời xác định những việc còn cần kiểm chứng trước khi bàn giao.
+Trọng tâm là rà soát cách đóng gói mô hình E1 và hợp đồng đầu ra để nhóm có thể kiểm thử trong môi trường chạy mục tiêu.
 
 ### Nội dung công việc
 
-Đã đối chiếu hai run local cá nhân với bảng so sánh trong repo, tách rõ kết quả trên tập con, tập full và `test_min3`. Đã xem lại model card E1, quy tắc chọn checkpoint theo validation, chỉ số hiệu chuẩn và đầu ra suy luận để phần báo cáo không nhầm kết quả của nhóm với một phép đo mới. Ngày 24/12, đã biên soạn lại Worklog 10 tuần bằng tiếng Việt và tiếng Anh theo vai trò cá nhân.
+Đã đối chiếu phiên bản `segformer-b0-e1-20261201`, mã SHA-256 của checkpoint, kích thước đầu vào và nội dung model card với metadata của gói inference. E1 vẫn giữ bảy tệp đầu ra E0 và bổ sung sáu tệp về confidence, entropy đã hiệu chuẩn và `terrain_concern`. Cần chú ý giữ ý nghĩa cũ của entropy chưa hiệu chuẩn để các phần tiêu thụ kết quả không bị đổi ngầm.
 
-Đã ghi lại các phần cần phối hợp tiếp: Trí xác nhận split, nhãn và chỉ số; Long/Khoa xác nhận schema, đóng gói và môi trường chạy; nhóm xác minh quyền phân phối dữ liệu/model và thử nghiệm thực tế trên AWS. Những việc dự kiến trao đổi ngày 25/12 chưa được ghi là hoàn thành.
+Đã ghi lại những điều nhóm cần kiểm tra khi chạy trên AWS: file trọng số đúng phiên bản, ảnh đầu vào hợp lệ, mask có đúng ID, xác suất hợp lệ, thời gian và bộ nhớ CPU, cùng sự khớp giữa kết quả local và môi trường Linux ARM64. Các thay đổi về hạ tầng, IAM, CI và Lambda trong tuần này là công việc chung của nhóm; không được ghi nhận là phần triển khai riêng.
 
 ### Kết quả
 
-Tính đến 24/12, đã có bản Worklog nêu rõ quá trình từ chuẩn bị dữ liệu, baseline, DeepLabV3 local đến E0/E1 và độ bất định, kèm nguồn cho các con số quan trọng. Phần mô hình E1 vẫn cần kiểm chứng ở môi trường triển khai mục tiêu. Nguồn tổng hợp: [Tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md) và [Model card E1](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/services/research_v1/inference/bundle/MODEL_CARD.md).
+Đã có danh sách kiểm tra để bàn giao mô hình cho Long/Khoa. Repo có đặc tả 13 đầu ra, nhưng chưa có bằng chứng đầy đủ về worker E1 chạy với trọng số riêng trên AWS hoặc benchmark tải thật. Nguồn: [Model card E1](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/services/research_v1/inference/bundle/MODEL_CARD.md), [Hợp đồng đầu ra E1](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/services/research_v1/inference/bundle/README.md) và [commit đóng gói 17/12](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/375e0fa7fc2147201a22c3ac693ea35934b98a05).
 
 ### Tài liệu học tập từ AWS
 
-- [Inference Recommender – Recommendation results](https://docs.aws.amazon.com/sagemaker/latest/dg/inference-recommender-interpret-results.html) — Đọc kết quả đo độ trễ và mức sử dụng tài nguyên để chuẩn bị benchmark. Tách thời gian chạy mô hình khỏi thời gian tải ảnh và lưu kết quả.
+- [Model Registry Models, Model Versions, and Model Groups](https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry-models.html) — Xem cách quản lý nhiều phiên bản của một mô hình. Đối chiếu phiên bản E1 với checkpoint, cấu hình tiền xử lý và tài liệu bàn giao.

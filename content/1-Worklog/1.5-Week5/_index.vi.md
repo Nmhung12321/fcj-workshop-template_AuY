@@ -1,27 +1,27 @@
 ---
 title: "Nhật ký công việc tuần 5"
-date: 2026-11-16
+date: 2026-11-09
 weight: 5
 chapter: false
 pre: " <b> 1.5. </b> "
 ---
 
-**Thời gian:** 16/11/2026 – 20/11/2026
+**Thời gian:** 09/11/2026 – 13/11/2026
 
 ### Mục tiêu
 
-Trọng tâm là chuẩn bị thí nghiệm trên dữ liệu có nhãn và xác định cách chọn mô hình phù hợp hơn baseline ban đầu.
+Công việc chuyển từ bước chuẩn bị sang kiểm tra dữ liệu AI4MARS và chạy thử một mô hình phân đoạn cơ bản.
 
 ### Nội dung công việc
 
-Đã rà lại class mapping, nhãn ignore 255, kích thước ảnh và quy trình augment áp dụng đồng bộ cho ảnh–mask. Trước khi train full, cần đảm bảo chỉ lấy ảnh có `has_labels=True`, giữ manifest nhất quán và không trộn các biến thể test vào tập train hay validation. Đồng thời xác định các chỉ số phải xem sau mỗi epoch: train loss, validation loss, mIoU, IoU theo lớp, Dice, pixel accuracy và learning rate.
+Đã đối chiếu dữ liệu với bốn lớp Soil, Bedrock, Sand và Big Rock, tương ứng các ID 0–3; giá trị 255 là pixel chưa có nhãn và cần bỏ qua khi tính loss, metric. Tài liệu dự án cũng ghi nhận có ảnh giải mã ở chế độ grayscale `L`, vì vậy loader phải dựa vào dữ liệu thực tế thay vì giả định mọi ảnh đều RGB. Đã trao đổi với Trí về việc giữ nguyên split và kiểm tra ảnh–mask trước khi train.
 
-Từ kết quả baseline, các lựa chọn được xem xét gồm TinyUNet, DeepLabV3+ và SegFormer-B0. Khi so sánh, cần ưu tiên cùng split, cùng quy tắc tiền xử lý và checkpoint được chọn bằng validation. Các yêu cầu này giúp tránh hiểu nhầm rằng một mô hình mạnh hơn chỉ vì được train trên một tập khác.
+Trên máy cá nhân, đã chạy thử SmallUNet với ảnh 256×256, seed 42 trong 10 epoch. File `runs/baseline-unet/history.json` lưu best validation mIoU **0,4891** ở epoch 9 trên tập con. Đã lưu checkpoint tốt nhất theo validation; dữ liệu và trọng số được giữ ngoài Git.
 
 ### Kết quả
 
-Đã có checklist cho việc huấn luyện và so sánh mô hình. Bảng kết quả của nhóm được đưa vào [Tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md) và [notebook so sánh](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/notebooks/06_compare_models.ipynb) về sau; không gán ngày chạy chính xác cho từng mô hình khi repo không ghi nhật ký cá nhân theo ngày.
+Đã có baseline local để kiểm tra vòng train/validation. Con số này thuộc một tập con riêng, không phải kết quả TinyUNet 63,68% trong bảng so sánh của nhóm. Nguồn đối chiếu: [Tài liệu AI4MARS](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/data/README.md) và [commit loader 11/11](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/ba490880390752e7060b55bbfac5c921c3481aab).
 
 ### Tài liệu học tập từ AWS
 
-- [Tuning a Semantic Segmentation Model](https://docs.aws.amazon.com/sagemaker/latest/dg/semantic-segmentation-tuning.html) — Xem cách chọn mIoU trên tập validation làm mục tiêu khi điều chỉnh siêu tham số. Giữ nguyên tập test để đánh giá cuối cùng.
+- [Resources for using PyTorch with Amazon SageMaker AI](https://docs.aws.amazon.com/sagemaker/latest/dg/pytorch.html) — Đối chiếu cách tổ chức mã huấn luyện PyTorch với lần chạy SmallUNet trên máy, từ đọc dữ liệu đến lưu checkpoint.

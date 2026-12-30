@@ -1,27 +1,28 @@
 ---
 title: "Nhật ký công việc tuần 4"
-date: 2026-11-09
+date: 2026-11-02
 weight: 4
 chapter: false
 pre: " <b> 1.4. </b> "
 ---
 
-**Thời gian:** 09/11/2026 – 13/11/2026
+**Thời gian:** 02/11/2026 – 06/11/2026
 
 ### Mục tiêu
 
-Công việc chuyển từ bước chuẩn bị sang kiểm tra dữ liệu AI4MARS và chạy thử một mô hình phân đoạn cơ bản.
+Trọng tâm là chuẩn bị cách tổ chức thí nghiệm để khi bắt đầu train, kết quả có thể kiểm chứng và bàn giao cho Trí.
 
 ### Nội dung công việc
 
-Đã đối chiếu dữ liệu với bốn lớp Soil, Bedrock, Sand và Big Rock, tương ứng các ID 0–3; giá trị 255 là pixel chưa có nhãn và cần bỏ qua khi tính loss, metric. Tài liệu dự án cũng ghi nhận có ảnh giải mã ở chế độ grayscale `L`, vì vậy loader phải dựa vào dữ liệu thực tế thay vì giả định mọi ảnh đều RGB. Đã trao đổi với Trí về việc giữ nguyên split và kiểm tra ảnh–mask trước khi train.
+Đã phác thảo hợp đồng dữ liệu gồm thứ tự class ID, nhãn ignore, định dạng ảnh–mask và manifest cho train/validation/test. Ảnh có thể được nội suy khi đổi kích thước, nhưng mask phải dùng nearest-neighbor để không tạo ra ID lớp mới. Đồng thời đưa ra yêu cầu cố định seed, lưu cấu hình cùng checkpoint và chỉ dựa vào validation để chọn mô hình.
 
-Trên máy cá nhân, đã chạy thử SmallUNet với ảnh 256×256, seed 42 trong 10 epoch. File `runs/baseline-unet/history.json` lưu best validation mIoU **0,4891** ở epoch 9 trên tập con. Đã lưu checkpoint tốt nhất theo validation; dữ liệu và trọng số được giữ ngoài Git.
+Mục tiêu đặt ra cho hàm suy luận: nhận một ảnh chưa thấy lúc train, trả mask có đúng kích thước và logits hoặc xác suất từng pixel. Giao diện này sẽ được dùng tiếp cho phần độ bất định của dự án.
 
 ### Kết quả
 
-Đã có baseline local để kiểm tra vòng train/validation. Con số này thuộc một tập con riêng, không phải kết quả TinyUNet 63,68% trong bảng so sánh của nhóm. Nguồn đối chiếu: [Tài liệu AI4MARS](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/data/README.md) và [commit loader 11/11](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/ba490880390752e7060b55bbfac5c921c3481aab).
+Đã có khung yêu cầu để trao đổi với Trí trước khi triển khai baseline. Đây là nội dung chuẩn bị được dựng lại theo [Phân công nhóm](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/team.md) và [Tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md); không có run hoặc commit cá nhân trong tuần 4 để ghi nhận một kết quả đã hoàn thành.
 
 ### Tài liệu học tập từ AWS
 
-- [Resources for using PyTorch with Amazon SageMaker AI](https://docs.aws.amazon.com/sagemaker/latest/dg/pytorch.html) — Đối chiếu cách tổ chức mã huấn luyện PyTorch với lần chạy SmallUNet trên máy, từ đọc dữ liệu đến lưu checkpoint.
+- [Labeling job output data](https://docs.aws.amazon.com/sagemaker/latest/dg/sms-data-output.html) — Theo dõi cách một dòng manifest liên kết ảnh gốc với kết quả gán nhãn. Với AI4MARS, kiểm tra thêm pixel mang giá trị 255 trước khi tính chỉ số.
+- [Video AWS · Get Started with Amazon SageMaker Ground Truth](https://www.youtube.com/watch?v=_FPI6KjDlCI)

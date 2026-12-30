@@ -7,7 +7,7 @@ pre: " <b> 6. </b> "
 
 # Self-evaluation for the Computer Vision role
 
-During the period covered by the Worklog (23 October–25 December 2026), Hùng's work in **MARSTRIAGE-AI** focused on AI4MARS image data, terrain segmentation models, quality evaluation and inference outputs for uncertainty estimation. This work required coordination with Trí on data and evaluation methods, and with Long and Khoa on output contracts and the deployment environment.
+During the period covered by the Worklog (13 October–31 December 2026), Hùng's work in **MARSTRIAGE-AI** focused on AI4MARS image data, terrain segmentation models, quality evaluation and inference outputs for uncertainty estimation. This work required coordination with Trí on data and evaluation methods, and with Long and Khoa on output contracts and the deployment environment.
 
 ## Results achieved
 

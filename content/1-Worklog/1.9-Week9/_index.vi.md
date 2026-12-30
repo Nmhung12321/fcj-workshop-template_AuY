@@ -1,27 +1,27 @@
 ---
 title: "Nhật ký công việc tuần 9"
-date: 2026-12-14
+date: 2026-12-07
 weight: 9
 chapter: false
 pre: " <b> 1.9. </b> "
 ---
 
-**Thời gian:** 14/12/2026 – 18/12/2026
+**Thời gian:** 07/12/2026 – 11/12/2026
 
 ### Mục tiêu
 
-Trọng tâm là rà soát cách đóng gói mô hình E1 và hợp đồng đầu ra để nhóm có thể kiểm thử trong môi trường chạy mục tiêu.
+Trọng tâm là tìm hiểu phần Computer Vision của bản nghiên cứu E1: đánh giá SegFormer-B0, hiệu chuẩn xác suất và chọn ảnh cần người đánh giá dựa trên độ bất định.
 
 ### Nội dung công việc
 
-Đã đối chiếu phiên bản `segformer-b0-e1-20261201`, mã SHA-256 của checkpoint, kích thước đầu vào và nội dung model card với metadata của gói inference. E1 vẫn giữ bảy tệp đầu ra E0 và bổ sung sáu tệp về confidence, entropy đã hiệu chuẩn và `terrain_concern`. Cần chú ý giữ ý nghĩa cũ của entropy chưa hiệu chuẩn để các phần tiêu thụ kết quả không bị đổi ngầm.
+Đã đọc model card của SegFormer-B0 E1, đầu vào 256×256. Tài liệu nhóm ghi validation mIoU **83,11%** và `test_min3` mIoU **76,97%**. Việc chọn checkpoint dựa trên validation; test được giữ để đánh giá sau cùng. Cần chú ý rằng E1 không cải thiện khả năng tổng quát hóa trên test so với E0 dù validation nhỉnh hơn, nên không dùng một con số mIoU để khẳng định mô hình tốt ở mọi trường hợp.
 
-Đã ghi lại những điều nhóm cần kiểm tra khi chạy trên AWS: file trọng số đúng phiên bản, ảnh đầu vào hợp lệ, mask có đúng ID, xác suất hợp lệ, thời gian và bộ nhớ CPU, cùng sự khớp giữa kết quả local và môi trường Linux ARM64. Các thay đổi về hạ tầng, IAM, CI và Lambda trong tuần này là công việc chung của nhóm; không được ghi nhận là phần triển khai riêng.
+Đã xem phần hiệu chuẩn bằng temperature scaling và điểm entropy để ưu tiên ảnh khó. Trong đánh giá phát triển, ECE giảm từ 2,55% xuống 0,57%, nhưng quy tắc yêu cầu review vẫn dùng entropy gốc chưa hiệu chuẩn. Đồng thời xem các trường hợp dự đoán sai nhưng có độ tin cậy cao và giới hạn của lớp Big Rock. Điểm `terrain_concern` là chỉ báo minh họa, không phải đánh giá an toàn di chuyển.
 
 ### Kết quả
 
-Đã có danh sách kiểm tra để bàn giao mô hình cho Long/Khoa. Repo có đặc tả 13 đầu ra, nhưng chưa có bằng chứng đầy đủ về worker E1 chạy với trọng số riêng trên AWS hoặc benchmark tải thật. Nguồn: [Model card E1](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/services/research_v1/inference/bundle/MODEL_CARD.md), [Hợp đồng đầu ra E1](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/services/research_v1/inference/bundle/README.md) và [commit đóng gói 17/12](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/375e0fa7fc2147201a22c3ac693ea35934b98a05).
+Đã nắm được các thành phần CV cần bàn giao cho E1: model, chỉ số theo lớp, hiệu chuẩn, entropy và lỗi điển hình. Kết quả này là minh chứng của nhóm, chưa có phép thử độc lập cho toàn bộ quy trình hiệu chuẩn + người đánh giá. Nguồn: [Model card E1](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/services/research_v1/inference/bundle/MODEL_CARD.md), [Tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md), [notebook hiệu chuẩn](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/notebooks/21_uncertainty_calibration.ipynb) và [notebook lỗi điển hình](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/notebooks/23_failure_case_analysis.ipynb).
 
 ### Tài liệu học tập từ AWS
 
-- [Model Registry Models, Model Versions, and Model Groups](https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry-models.html) — Xem cách quản lý nhiều phiên bản của một mô hình. Đối chiếu phiên bản E1 với checkpoint, cấu hình tiền xử lý và tài liệu bàn giao.
+- [Introducing Fortuna: A library for uncertainty quantification](https://aws.amazon.com/blogs/machine-learning/introducing-fortuna-a-library-for-uncertainty-quantification/) — Tìm hiểu vì sao mô hình vẫn có thể dự đoán sai với độ tin cậy cao. Liên hệ với việc E1 hiệu chuẩn xác suất nhưng vẫn dùng entropy gốc để ưu tiên ảnh cần kiểm tra.

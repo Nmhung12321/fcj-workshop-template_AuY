@@ -1,27 +1,27 @@
 ---
 title: "Nhật ký công việc tuần 8"
-date: 2026-12-07
+date: 2026-11-30
 weight: 8
 chapter: false
 pre: " <b> 1.8. </b> "
 ---
 
-**Thời gian:** 07/12/2026 – 11/12/2026
+**Thời gian:** 30/11/2026 – 04/12/2026
 
 ### Mục tiêu
 
-Trọng tâm là tìm hiểu phần Computer Vision của bản nghiên cứu E1: đánh giá SegFormer-B0, hiệu chuẩn xác suất và chọn ảnh cần người đánh giá dựa trên độ bất định.
+Trọng tâm là đối chiếu kết quả phân đoạn với giao diện suy luận E0 khi nhóm tích hợp mô hình vào luồng xử lý AWS và web.
 
 ### Nội dung công việc
 
-Đã đọc model card của SegFormer-B0 E1, đầu vào 256×256. Tài liệu nhóm ghi validation mIoU **83,11%** và `test_min3` mIoU **76,97%**. Việc chọn checkpoint dựa trên validation; test được giữ để đánh giá sau cùng. Cần chú ý rằng E1 không cải thiện khả năng tổng quát hóa trên test so với E0 dù validation nhỉnh hơn, nên không dùng một con số mIoU để khẳng định mô hình tốt ở mọi trường hợp.
+Đã xem lại bảng so sánh của nhóm: TinyUNet đạt validation mIoU 63,68%, DeepLabV3+ 80,56% và SegFormer-B0 E0 83,04%. Cần chú ý IoU từng lớp, nhất là Big Rock, thay vì chỉ nhìn mIoU chung. Các con số trong bảng này là kết quả của quy trình nghiên cứu chung, khác với hai run local cá nhân ở tuần 5 và 7.
 
-Đã xem phần hiệu chuẩn bằng temperature scaling và điểm entropy để ưu tiên ảnh khó. Trong đánh giá phát triển, ECE giảm từ 2,55% xuống 0,57%, nhưng quy tắc yêu cầu review vẫn dùng entropy gốc chưa hiệu chuẩn. Đồng thời xem các trường hợp dự đoán sai nhưng có độ tin cậy cao và giới hạn của lớp Big Rock. Điểm `terrain_concern` là chỉ báo minh họa, không phải đánh giá an toàn di chuyển.
+Với phần suy luận, đã kiểm tra ý nghĩa của mask ID, ảnh overlay, entropy và `result.json` trong bộ bảy đầu ra E0. Cần thống nhất với Long và Khoa cách truyền phiên bản mô hình, kích thước ảnh và dữ liệu độ bất định để backend và giao diện không hiểu sai kết quả. Đồng thời tách thời gian model chạy khi đã khởi động khỏi độ trễ toàn bộ job.
 
 ### Kết quả
 
-Đã nắm được các thành phần CV cần bàn giao cho E1: model, chỉ số theo lớp, hiệu chuẩn, entropy và lỗi điển hình. Kết quả này là minh chứng của nhóm, chưa có phép thử độc lập cho toàn bộ quy trình hiệu chuẩn + người đánh giá. Nguồn: [Model card E1](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/services/research_v1/inference/bundle/MODEL_CARD.md), [Tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md), [notebook hiệu chuẩn](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/notebooks/21_uncertainty_calibration.ipynb) và [notebook lỗi điển hình](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/notebooks/23_failure_case_analysis.ipynb).
+Nhóm có bản tích hợp E0 được đưa lên Git ngày 30/11. Phần Computer Vision tập trung vào chất lượng mô hình và hợp đồng đầu ra, còn hạ tầng AWS và giao diện thuộc phần việc của Long/Khoa. Minh chứng: [Tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md), [notebook so sánh](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/notebooks/06_compare_models.ipynb) và [commit E0](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/37d01566a6c90ab70e6598415fbea9839dc07951).
 
 ### Tài liệu học tập từ AWS
 
-- [Introducing Fortuna: A library for uncertainty quantification](https://aws.amazon.com/blogs/machine-learning/introducing-fortuna-a-library-for-uncertainty-quantification/) — Tìm hiểu vì sao mô hình vẫn có thể dự đoán sai với độ tin cậy cao. Liên hệ với việc E1 hiệu chuẩn xác suất nhưng vẫn dùng entropy gốc để ưu tiên ảnh cần kiểm tra.
+- [Custom Inference Code with Hosting Services](https://docs.aws.amazon.com/sagemaker/latest/dg/your-algorithms-inference-code.html) — Tìm hiểu cách container nhận yêu cầu suy luận và trả kết quả. Đối chiếu với cách E0 nhận ảnh, xuất mask và ghi thông tin phiên bản.

@@ -1,27 +1,27 @@
 ---
 title: "Week 7 Worklog"
-date: 2026-11-30
+date: 2026-11-23
 weight: 7
 chapter: false
 pre: " <b> 1.7. </b> "
 ---
 
-**Period:** 30/11/2026 – 04/12/2026
+**Period:** 23/11/2026 – 27/11/2026
 
 ### Objective
 
-The focus was aligning segmentation results with the E0 inference interface as the team integrated the model into the AWS and web workflow.
+The focus was testing a stronger architecture than SmallUNet, monitoring validation throughout training and retaining the best checkpoint.
 
 ### Work carried out
 
-The team comparison was reviewed: validation mIoU of 63.68% for TinyUNet, 80.56% for DeepLabV3+ and 83.04% for SegFormer-B0 E0. Per-class IoU was considered, particularly Big Rock, rather than relying on aggregate mIoU alone. These project figures come from a different research workflow than the local runs in Weeks 4 and 6.
+DeepLabV3 MobileNetV3 was run on labeled AI4MARS data with 256×256 inputs, seed 42 and ten epochs. The local `runs/deeplabv3-mobilenetv3-20261125-093327-3119d7/history.json` records best validation mIoU **0.7069** at epoch 10. Monitoring covered train/validation loss, mIoU, Dice, pixel accuracy and per-class IoU, especially Big Rock because it occupies relatively few pixels.
 
-For inference, the meanings of mask IDs, overlays, entropy and `result.json` were checked among the seven E0 outputs. Model version, image size and uncertainty data needed to be aligned with Long and Khoa so the backend and UI would interpret results correctly. Warm model execution time was separated from whole-job latency.
+The best checkpoint was kept by validation. Run provenance was also checked before comparing it with the local SmallUNet: the two models used different manifests, so the change from 0.4891 to 0.7069 cannot be attributed to architecture alone.
 
 ### Result
 
-The team committed the E0 integration on 30 November. The CV focus was model quality and output semantics; Long and Khoa owned AWS infrastructure and UI. Evidence: [Tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md), the [comparison notebook](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/notebooks/06_compare_models.ipynb) and the [E0 commit](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/37d01566a6c90ab70e6598415fbea9839dc07951).
+A local DeepLabV3 MobileNetV3 checkpoint and training history are available outside Git. The next step is inference on unseen images, checking mask/probability output and measuring CPU time for the team handoff. The project-level model table is in [Tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md).
 
 ### AWS learning materials
 
-- [Custom Inference Code with Hosting Services](https://docs.aws.amazon.com/sagemaker/latest/dg/your-algorithms-inference-code.html) — Examine how an inference container handles a request and returns a prediction. Compare this with the E0 image input, output mask and version metadata.
+- [Amazon CloudWatch Metrics for Monitoring and Analyzing Training Jobs](https://docs.aws.amazon.com/sagemaker/latest/dg/training-metrics.html) — Learn how to extract metrics from training logs. Use the DeepLabV3 history to identify values to track per epoch, including loss and mIoU.

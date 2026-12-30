@@ -1,27 +1,26 @@
 ---
 title: "Nhật ký công việc tuần 2"
-date: 2026-10-26
+date: 2026-10-19
 weight: 2
 chapter: false
 pre: " <b> 1.2. </b> "
 ---
 
-**Thời gian:** 26/10/2026 – 30/10/2026
+**Thời gian:** 19/10/2026 – 23/10/2026
 
 ### Mục tiêu
 
-Trọng tâm là chuẩn bị kiến thức cần thiết để đọc dữ liệu ảnh và đánh giá một mô hình phân đoạn bốn lớp.
+Giai đoạn này bắt đầu bằng việc tìm hiểu đề tài MARSTRIAGE-AI và xác định phần việc cá nhân trong nhóm: xây dựng mô hình phân đoạn địa hình từ ảnh rover, chuẩn bị đầu ra suy luận và hỗ trợ đánh giá độ bất định.
 
 ### Nội dung công việc
 
-Nội dung tìm hiểu gồm sự khác nhau giữa ảnh đầu vào và mask nhãn. Với mỗi cặp ảnh–mask, cần kiểm tra kích thước có khớp, mask chứa những giá trị nào và pixel chưa gán nhãn phải được xử lý ra sao. Đồng thời xem lại các chỉ số IoU từng lớp, mIoU và pixel accuracy để sau này theo dõi mô hình mà không chỉ nhìn vào loss.
-
-Từ góc độ triển khai, cần ghi nhận rằng mô hình cần chạy suy luận trên CPU và trả về cả mask lẫn điểm số theo pixel. Đầu ra này sẽ giúp nhóm tính độ bất định và chuyển các ảnh khó cho người đánh giá.
+Ở giai đoạn khởi đầu, công việc tập trung vào bài toán phân đoạn theo pixel và cách biểu diễn kết quả bằng mask. Đồng thời ghi lại những vấn đề cần làm rõ trước khi viết mô hình, gồm nguồn ảnh, số lớp địa hình, nhãn trong mask và cách nhóm sẽ đánh giá kết quả.
 
 ### Kết quả
 
-Đã có danh sách kiểm tra dữ liệu và chỉ số cần thống nhất trước khi train. Các quy ước cụ thể của nguồn AI4MARS được đối chiếu với [Tài liệu AI4MARS](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/data/README.md) ở giai đoạn dự án sau đó; tuần này chưa có kết quả thí nghiệm để báo cáo.
+Đã xác định được hướng làm việc cho vai trò Computer Vision và các đầu mối phối hợp: Trí về dữ liệu, chỉ số đánh giá; Long và Khoa về giao diện suy luận, triển khai. Đây là phần tổng hợp định hướng từ [Phân công nhóm](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/team.md), không phải nhật ký chấm công theo ngày.
 
 ### Tài liệu học tập từ AWS
 
-- [Semantic Segmentation Algorithm](https://docs.aws.amazon.com/sagemaker/latest/dg/semantic-segmentation.html) — Đối chiếu cách biểu diễn vùng phân đoạn trong mask với bốn lớp địa hình của AI4MARS.
+- [What is Computer Vision?](https://aws.amazon.com/what-is/computer-vision/) — Phân biệt việc gán nhãn cho cả ảnh với việc xác định loại địa hình ở từng pixel trên ảnh rover.
+- [Video AWS · Build, Train, and Deploy Machine Learning Models using Amazon SageMaker](https://www.youtube.com/watch?v=Z6Y9VIc6nkk)

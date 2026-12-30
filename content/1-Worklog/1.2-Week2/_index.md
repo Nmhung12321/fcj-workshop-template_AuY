@@ -1,27 +1,26 @@
 ---
 title: "Week 2 Worklog"
-date: 2026-10-26
+date: 2026-10-19
 weight: 2
 chapter: false
 pre: " <b> 1.2. </b> "
 ---
 
-**Period:** 26/10/2026 – 30/10/2026
+**Period:** 19/10/2026 – 23/10/2026
 
 ### Objective
 
-The week focused on preparing the concepts needed to inspect image data and evaluate a four-class segmentation model.
+The first week focused on reviewing MARSTRIAGE-AI and defining the CV contribution to the team project: terrain segmentation from rover images, inference outputs and uncertainty evaluation.
 
 ### Work carried out
 
-The work covered the distinction between input images and label masks. For each image–mask pair, the checks covered dimensions, mask values and the treatment of unlabeled pixels. The review also covered per-class IoU, mIoU and pixel accuracy so model progress would be assessed beyond loss alone.
-
-For deployment, inference was expected to run on CPU and return both a mask and per-pixel scores. These outputs would support uncertainty scoring and human review of difficult images.
+At this introductory stage, the work covered pixel-level segmentation and mask-based output. The initial questions to resolve before implementing a model included: image source, terrain classes, mask labels and evaluation methods.
 
 ### Result
 
-A data and metric checklist was formed for the first experiment. The specific AI4MARS conventions were checked against [Tài liệu AI4MARS](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/data/README.md) later in the project; there is no experiment result to report for this week.
+The Computer Vision scope and its interfaces with Trí for data and metrics, and with Long and Khoa for inference and deployment, were established. This is a retrospective orientation based on [Phân công nhóm](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/team.md), not a daily attendance record.
 
 ### AWS learning materials
 
-- [Semantic Segmentation Algorithm](https://docs.aws.amazon.com/sagemaker/latest/dg/semantic-segmentation.html) — Compare the segmentation mask format with the four AI4MARS terrain classes.
+- [What is Computer Vision?](https://aws.amazon.com/what-is/computer-vision/) — Compare assigning one label to a rover image with predicting terrain at each pixel.
+- [AWS video · Build, Train, and Deploy Machine Learning Models using Amazon SageMaker](https://www.youtube.com/watch?v=Z6Y9VIc6nkk)

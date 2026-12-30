@@ -1,27 +1,27 @@
 ---
 title: "Week 5 Worklog"
-date: 2026-11-16
+date: 2026-11-09
 weight: 5
 chapter: false
 pre: " <b> 1.5. </b> "
 ---
 
-**Period:** 16/11/2026 – 20/11/2026
+**Period:** 09/11/2026 – 13/11/2026
 
 ### Objective
 
-The focus was preparing experiments on labeled data and considering stronger candidates beyond the initial baseline.
+The work moved from preparation to inspecting AI4MARS data and running a basic segmentation model.
 
 ### Work carried out
 
-The review covered class mapping, ignore value 255, image dimensions and augmentation that must stay synchronized between images and masks. Before full training, the workflow required labeled samples (`has_labels=True`), a stable manifest and no test-variant images mixed into training or validation. The metric list included: train loss, validation loss, mIoU, per-class IoU, Dice, pixel accuracy and learning rate.
+The four classes were checked: Soil, Bedrock, Sand and Big Rock (IDs 0–3); value 255 marks unlabeled pixels to ignore in loss and metrics. Project documentation also records images decoded in grayscale `L`, so the loader needs to follow the actual data rather than assume RGB. Coordination with Trí covered preserving splits and checking image–mask pairs before training.
 
-Building on the baseline, candidates included TinyUNet, DeepLabV3+ and SegFormer-B0. A useful comparison needs compatible splits, preprocessing and checkpoints selected on validation. Otherwise, a higher score may only reflect a different experiment setup.
+A local SmallUNet run used 256×256 inputs, seed 42 and ten epochs. `runs/baseline-unet/history.json` records a best validation mIoU of **0.4891** at epoch 9 on a subset. The best checkpoint was selected using validation; data and weights were kept outside Git.
 
 ### Result
 
-A checklist was available for training and model comparison. The team’s results were documented later in [Tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md) and the [comparison notebook](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/notebooks/06_compare_models.ipynb); the repository does not establish a personal run date for each model this week.
+The result was a local baseline to exercise the training/validation loop. This figure belongs to a separate subset and is not the team’s 63.68% TinyUNet result. References: [Tài liệu AI4MARS](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/data/README.md) and the [11 November loader commit](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/ba490880390752e7060b55bbfac5c921c3481aab).
 
 ### AWS learning materials
 
-- [Tuning a Semantic Segmentation Model](https://docs.aws.amazon.com/sagemaker/latest/dg/semantic-segmentation-tuning.html) — Review how to use validation mIoU as the tuning objective while reserving the test set for final evaluation.
+- [Resources for using PyTorch with Amazon SageMaker AI](https://docs.aws.amazon.com/sagemaker/latest/dg/pytorch.html) — Compare the structure of a PyTorch training script with the local SmallUNet run, from loading data to saving a checkpoint.

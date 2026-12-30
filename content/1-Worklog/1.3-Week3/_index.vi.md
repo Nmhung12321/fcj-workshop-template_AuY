@@ -1,28 +1,27 @@
 ---
 title: "Nhật ký công việc tuần 3"
-date: 2026-11-02
+date: 2026-10-26
 weight: 3
 chapter: false
 pre: " <b> 1.3. </b> "
 ---
 
-**Thời gian:** 02/11/2026 – 06/11/2026
+**Thời gian:** 26/10/2026 – 30/10/2026
 
 ### Mục tiêu
 
-Trọng tâm là chuẩn bị cách tổ chức thí nghiệm để khi bắt đầu train, kết quả có thể kiểm chứng và bàn giao cho Trí.
+Trọng tâm là chuẩn bị kiến thức cần thiết để đọc dữ liệu ảnh và đánh giá một mô hình phân đoạn bốn lớp.
 
 ### Nội dung công việc
 
-Đã phác thảo hợp đồng dữ liệu gồm thứ tự class ID, nhãn ignore, định dạng ảnh–mask và manifest cho train/validation/test. Ảnh có thể được nội suy khi đổi kích thước, nhưng mask phải dùng nearest-neighbor để không tạo ra ID lớp mới. Đồng thời đưa ra yêu cầu cố định seed, lưu cấu hình cùng checkpoint và chỉ dựa vào validation để chọn mô hình.
+Nội dung tìm hiểu gồm sự khác nhau giữa ảnh đầu vào và mask nhãn. Với mỗi cặp ảnh–mask, cần kiểm tra kích thước có khớp, mask chứa những giá trị nào và pixel chưa gán nhãn phải được xử lý ra sao. Đồng thời xem lại các chỉ số IoU từng lớp, mIoU và pixel accuracy để sau này theo dõi mô hình mà không chỉ nhìn vào loss.
 
-Mục tiêu đặt ra cho hàm suy luận: nhận một ảnh chưa thấy lúc train, trả mask có đúng kích thước và logits hoặc xác suất từng pixel. Giao diện này sẽ được dùng tiếp cho phần độ bất định của dự án.
+Từ góc độ triển khai, cần ghi nhận rằng mô hình cần chạy suy luận trên CPU và trả về cả mask lẫn điểm số theo pixel. Đầu ra này sẽ giúp nhóm tính độ bất định và chuyển các ảnh khó cho người đánh giá.
 
 ### Kết quả
 
-Đã có khung yêu cầu để trao đổi với Trí trước khi triển khai baseline. Đây là nội dung chuẩn bị được dựng lại theo [Phân công nhóm](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/team.md) và [Tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md); không có run hoặc commit cá nhân trong tuần 3 để ghi nhận một kết quả đã hoàn thành.
+Đã có danh sách kiểm tra dữ liệu và chỉ số cần thống nhất trước khi train. Các quy ước cụ thể của nguồn AI4MARS được đối chiếu với [Tài liệu AI4MARS](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/data/README.md) ở giai đoạn dự án sau đó; tuần này chưa có kết quả thí nghiệm để báo cáo.
 
 ### Tài liệu học tập từ AWS
 
-- [Labeling job output data](https://docs.aws.amazon.com/sagemaker/latest/dg/sms-data-output.html) — Theo dõi cách một dòng manifest liên kết ảnh gốc với kết quả gán nhãn. Với AI4MARS, kiểm tra thêm pixel mang giá trị 255 trước khi tính chỉ số.
-- [Video AWS · Get Started with Amazon SageMaker Ground Truth](https://www.youtube.com/watch?v=_FPI6KjDlCI)
+- [Semantic Segmentation Algorithm](https://docs.aws.amazon.com/sagemaker/latest/dg/semantic-segmentation.html) — Đối chiếu cách biểu diễn vùng phân đoạn trong mask với bốn lớp địa hình của AI4MARS.
