@@ -5,11 +5,11 @@ chapter: false
 pre: " <b> 6. </b> "
 ---
 
-Trong giai đoạn được ghi trong Worklog (13/10/2026 – 31/12/2026), phần việc của Hùng trong **MarsTriage AI** tập trung vào dữ liệu ảnh AI4MARS, mô hình phân vùng địa hình, đánh giá chất lượng và đầu ra suy luận phục vụ tính độ bất định. Công việc cần phối hợp với Trí về dữ liệu và phương pháp đánh giá, với Long và Khoa về hợp đồng đầu ra và môi trường triển khai.
+Trong kỳ thực tập từ 13/10 đến 31/12/2026, tôi phụ trách phần Computer Vision của dự án **MarsTriage AI**. Công việc gồm chuẩn bị dữ liệu AI4MARS, huấn luyện và đánh giá mô hình phân vùng địa hình, sau đó xem xét cách dùng kết quả dự đoán để ước lượng độ bất định. Phần việc này cần sự phối hợp với Trí về dữ liệu và phương pháp đánh giá, với Long và Khoa về định dạng đầu ra và môi trường triển khai.
 
 ## Kết quả đạt được
 
-Đã nắm được quy ước bốn lớp Soil, Bedrock, Sand, Big Rock với ID 0–3 và nhãn `255` cần bỏ qua khi tính hàm mất mát và các chỉ số đánh giá. Phần chuẩn bị dữ liệu chú trọng việc kiểm tra cặp ảnh–mask, giữ đúng manifest ba tập huấn luyện, xác thực và kiểm thử và áp dụng phép biến đổi đồng bộ cho ảnh và mask. Đây là nền tảng để kết quả huấn luyện có thể kiểm chứng, thay vì chỉ dựa vào một ảnh mẫu hoặc một chỉ số tổng hợp.
+Bốn lớp Soil, Bedrock, Sand và Big Rock lần lượt có mã từ 0 đến 3. Các pixel mang nhãn `255` được bỏ qua khi tính hàm mất mát và các chỉ số đánh giá. Ba bước quan trọng khi chuẩn bị dữ liệu là ghép đúng ảnh với mặt nạ, giữ nguyên cách chia tập huấn luyện, xác thực và kiểm thử, đồng thời áp dụng cùng phép biến đổi hình học cho ảnh và mặt nạ.
 
 Phần theo dõi huấn luyện tập trung vào cách chọn checkpoint theo mIoU trên tập xác thực. Trong kết quả của nhóm, [TinyUNet](../1-worklog/1.5-week5/) đạt 63,68% ở epoch 8 và [DeepLabV3+](../1-worklog/1.7-week7/) đạt 80,56% ở epoch 9. Việc đối chiếu đường học và ma trận nhầm lẫn giúp giải thích vì sao cần xem thêm kết quả của từng lớp, đặc biệt là Big Rock.
 
@@ -33,6 +33,6 @@ Lần chạy E1.73 của nhóm đã xác nhận tính toàn vẹn của 13 tệp
 
 ## Kết luận
 
-Mức tự đánh giá chung là **Khá**. Bài học quan trọng nhất là xác định rõ câu hỏi mà mỗi phép đo trả lời. mIoU phản ánh mức độ trùng khớp với nhãn, còn kiểm tra mã băm xác nhận các tệp nhận được đúng với bản kê khai.
+Tôi tự đánh giá kết quả thực tập ở mức **Khá**. Bài học quan trọng nhất là xác định rõ câu hỏi mà mỗi phép đo trả lời. mIoU phản ánh mức độ trùng khớp với nhãn, còn kiểm tra mã băm xác nhận các tệp nhận được đúng với bản kê khai.
 
 **Tài liệu đối chiếu** — [Worklog](../1-worklog/), [GitHub · MarsTriage AI](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/223d8c50004d4fdb76756ee4eecc410f853a0e3f/README.md), [Workshop 5.7](../5-workshop/5.7-system-integration-and-testing/).
