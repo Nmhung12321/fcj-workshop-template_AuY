@@ -17,8 +17,10 @@ On my MacBook Air M1, I could run the tests in the VS Code terminal, yet the fir
 
 Training progress was also difficult to interpret at first. The log kept printing loss and progress percentages, but there was no mIoU yet. The progress bar covered the entire run, while validation mIoU became available only after the validation stage of each epoch. Understanding when each metric appeared made it easier to read the training history and choose a checkpoint.
 
-## Suggestions for First Cloud AI Journey
+## Feedback and suggestions for First Cloud AI Journey
 
-- **Start with a short exercise on a few image and mask pairs.** Check the environment, run one epoch, inspect the results file and reload the saved checkpoint. This would help participants catch setup issues before committing to a full training run.
-- **Have the team review one prediction together.** For MarsTriage AI, the data, model and interface teams could compare the reference mask, predicted mask and high-uncertainty regions on the same image. This would help everyone agree on how to display unlabelled regions.
-- **Include a practical session on moving a local model to AWS.** Use the same image and checkpoint in both environments, compare the outputs and measure CPU inference time and memory usage. This comparison remains an outstanding part of the individual Computer Vision work.
+Based on my experience with MarsTriage AI, I suggest setting aside part of the first practical session for each team to run a model on a few image and mask pairs. One epoch is enough to inspect the results and reload the saved checkpoint. This short exercise would help participants catch setup issues before training on the full dataset.
+
+**Review one prediction together.** The team could choose an image where the model confused a large rock with bedrock. The person preparing the data could explain which regions have labels, the model developer could point out the errors, and the interface developer could suggest how to display them. The team could then agree on how to distinguish unlabelled regions from incorrect predictions.
+
+**Compare local and AWS results.** Using the same image and checkpoint in both environments would let participants check whether the predicted masks match. Recording model loading time, inference time and memory usage separately would make it easier to identify where improvements are needed.

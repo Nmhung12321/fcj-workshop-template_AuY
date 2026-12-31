@@ -17,8 +17,10 @@ Có lần tôi chạy được các bài kiểm thử trong Terminal của VS Co
 
 Một khó khăn khác là theo dõi quá trình huấn luyện. Ban đầu, màn hình liên tục in loss và phần trăm tiến độ nhưng chưa có mIoU. Thanh tiến độ tính cho cả lượt huấn luyện, còn mIoU trên tập xác thực chỉ có sau khi mô hình chạy xong phần đánh giá của từng epoch. Khi hiểu được thời điểm xuất hiện của từng chỉ số, việc đọc lịch sử huấn luyện và chọn checkpoint dễ hơn nhiều.
 
-## Góp ý cho chương trình First Cloud AI Journey
+## Chia sẻ và đóng góp ý kiến cho chương trình First Cloud AI Journey
 
-- **Có một bài thực hành ngắn trước khi chạy trên toàn bộ dữ liệu.** Chỉ cần vài cặp ảnh và mask để kiểm tra môi trường, chạy một epoch, mở tệp kết quả và thử lại với checkpoint vừa lưu. Cách này giúp người mới phát hiện lỗi sớm trên máy cá nhân.
-- **Dành thời gian để các thành viên cùng đọc một kết quả.** Với MarsTriage AI, có thể dùng chung một ảnh để đối chiếu nhãn gốc, mask dự đoán và vùng có độ bất định cao. Qua đó, người phụ trách dữ liệu, mô hình và giao diện có thể thống nhất cách hiển thị những vùng chưa có nhãn.
-- **Bổ sung một buổi thực hành đưa mô hình từ máy cá nhân lên AWS.** Nội dung mong muốn là dùng cùng một ảnh và checkpoint, đối chiếu kết quả ở hai môi trường rồi đo thời gian suy luận và bộ nhớ CPU. Đây cũng là phần còn cần kiểm chứng trong phạm vi công việc cá nhân.
+Từ trải nghiệm với MarsTriage AI, tôi đề xuất dành một phần buổi thực hành đầu tiên để mỗi nhóm chạy thử mô hình với vài cặp ảnh và mặt nạ. Chỉ cần chạy một epoch, đọc kết quả rồi nạp lại checkpoint vừa lưu. Bài tập ngắn này giúp người mới phát hiện sớm các lỗi môi trường trước khi huấn luyện trên toàn bộ dữ liệu.
+
+**Cùng phân tích một dự đoán.** Nhóm có thể chọn một ảnh mà mô hình nhầm đá lớn với nền đá. Người phụ trách dữ liệu giải thích vùng nào đã có nhãn, người làm mô hình chỉ ra vị trí dự đoán sai, còn người làm giao diện đề xuất cách hiển thị. Qua đó, cả nhóm có thể thống nhất cách phân biệt vùng chưa có nhãn với vùng mô hình dự đoán sai.
+
+**So sánh kết quả trên máy cá nhân và AWS.** Một buổi thực hành dùng cùng ảnh và checkpoint ở cả hai môi trường sẽ giúp người học kiểm tra xem hai mặt nạ dự đoán có khớp nhau hay không. Khi đo hiệu năng, nên ghi riêng thời gian nạp mô hình, thời gian suy luận và mức sử dụng bộ nhớ để dễ xác định bước nào cần cải thiện.
