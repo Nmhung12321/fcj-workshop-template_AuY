@@ -28,7 +28,7 @@ Các sự kiện dưới đây bổ sung góc nhìn về môi trường công ng
 ### [Sự kiện 3](4.3-event3/)
 &emsp;**Tên sự kiện:** From Coding Agents towards the Software Factory
 
-&emsp;**Thời gian:** 19/12/2026 (buổi sáng, 3 giờ)
+&emsp;**Thời gian:** 19/12/2026
 
 &emsp;**Địa điểm:** Văn phòng AWS tại TP. Hồ Chí Minh
 

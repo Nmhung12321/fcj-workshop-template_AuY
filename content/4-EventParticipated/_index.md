@@ -32,7 +32,7 @@ The following events provided additional perspectives on technology workplaces, 
 ### [Event 3](4.3-event3/)
 &emsp;**Event Name:** From Coding Agents towards the Software Factory
 
-&emsp;**Date:** 19 December 2026 (three-hour morning workshop)
+&emsp;**Date:** 19 December 2026
 
 &emsp;**Location:** AWS office in Ho Chi Minh City
 
