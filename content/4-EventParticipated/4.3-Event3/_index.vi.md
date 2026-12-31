@@ -7,7 +7,7 @@ pre: " <b> 4.3. </b> "
 ---
 
 - **Tên sự kiện:** From Coding Agents towards the Software Factory
-- **Thời gian:** 19/12/2026 (buổi sáng, 3 giờ)
+- **Thời gian:** 19/12/2026 
 - **Địa điểm:** Văn phòng AWS tại TP. Hồ Chí Minh
 - **Diễn giả:** Mr. Anurag (Anu), CEO DurrowJones; Mr. Nguyễn Hoài Nhân, AI Engineering Lead.
 - **Vai trò:** Người tham dự

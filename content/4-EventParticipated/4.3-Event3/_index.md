@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 4.3. </b> "
 ---
 
-- **Date:** 19 December 2026 (three-hour morning workshop)
+- **Date:** 19 December 2026 
 - **Location:** AWS office in Ho Chi Minh City
 - **Speakers:** Mr. Anurag (Anu), CEO of DurrowJones; Mr. Nguyễn Hoài Nhân, AI Engineering Lead.
 - **Role:** Attendee
