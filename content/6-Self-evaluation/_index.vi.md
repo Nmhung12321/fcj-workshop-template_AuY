@@ -7,13 +7,13 @@ pre: " <b> 6. </b> "
 
 # Tự đánh giá theo vai trò Computer Vision
 
-Trong giai đoạn được ghi trong Worklog (13/10/2026 – 31/12/2026), phần việc của Hùng trong **MARSTRIAGE-AI** tập trung vào dữ liệu ảnh AI4MARS, mô hình phân vùng địa hình, đánh giá chất lượng và đầu ra suy luận phục vụ tính độ bất định. Công việc cần phối hợp với Trí về dữ liệu và phương pháp đánh giá, với Long và Khoa về hợp đồng đầu ra và môi trường triển khai.
+Trong giai đoạn được ghi trong Worklog (13/10/2026 – 31/12/2026), phần việc của Hùng trong **MarsTriage AI** tập trung vào dữ liệu ảnh AI4MARS, mô hình phân vùng địa hình, đánh giá chất lượng và đầu ra suy luận phục vụ tính độ bất định. Công việc cần phối hợp với Trí về dữ liệu và phương pháp đánh giá, với Long và Khoa về hợp đồng đầu ra và môi trường triển khai.
 
 ## Kết quả đạt được
 
-Đã nắm được quy ước bốn lớp Soil, Bedrock, Sand, Big Rock với ID 0–3 và nhãn `255` cần bỏ qua khi tính loss, metric. Phần chuẩn bị dữ liệu chú trọng việc kiểm tra cặp ảnh–mask, giữ đúng manifest train/validation/test và áp dụng phép biến đổi đồng bộ cho ảnh và mask. Đây là nền tảng để kết quả huấn luyện có thể kiểm chứng, thay vì chỉ dựa vào một ảnh mẫu hoặc một chỉ số tổng hợp.
+Đã nắm được quy ước bốn lớp Soil, Bedrock, Sand, Big Rock với ID 0–3 và nhãn `255` cần bỏ qua khi tính hàm mất mát và các chỉ số đánh giá. Phần chuẩn bị dữ liệu chú trọng việc kiểm tra cặp ảnh–mask, giữ đúng manifest ba tập huấn luyện, xác thực và kiểm thử và áp dụng phép biến đổi đồng bộ cho ảnh và mask. Đây là nền tảng để kết quả huấn luyện có thể kiểm chứng, thay vì chỉ dựa vào một ảnh mẫu hoặc một chỉ số tổng hợp.
 
-Trên máy cá nhân, đã chạy baseline SmallUNet và DeepLabV3 MobileNetV3, theo dõi loss cùng mIoU, IoU từng lớp và lưu checkpoint tốt nhất theo validation. Worklog ghi best validation mIoU lần lượt **0,4891** trên tập con SmallUNet và **0,7069** cho run DeepLabV3. Hai run dùng manifest khác nhau, nên không xem chênh lệch này là bằng chứng riêng về ưu thế của kiến trúc. Dữ liệu huấn luyện, lịch sử run và trọng số được giữ ngoài Git.
+Phần theo dõi huấn luyện tập trung vào cách chọn checkpoint theo mIoU trên tập xác thực. Trong kết quả của nhóm, [TinyUNet](../1-worklog/1.5-week5/) đạt 63,68% ở epoch 8 và [DeepLabV3+](../1-worklog/1.7-week7/) đạt 80,56% ở epoch 9. Việc đối chiếu đường học và ma trận nhầm lẫn giúp giải thích vì sao cần xem thêm kết quả của từng lớp, đặc biệt là Big Rock.
 
 Đã rà soát kết quả nghiên cứu chung của nhóm về E0/E1, gồm mask, xác suất/entropy, hiệu chuẩn và thông tin phiên bản model để chuẩn bị bàn giao cho backend và AWS. Các chỉ số SegFormer-B0 E1 trong tài liệu là **kết quả của nhóm**, không phải phép đo độc lập của cá nhân.
 
@@ -21,20 +21,20 @@ Trên máy cá nhân, đã chạy baseline SmallUNet và DeepLabV3 MobileNetV3, 
 
 | Nội dung | Tự đánh giá | Căn cứ |
 | --- | --- | --- |
-| Hiểu dữ liệu và quy ước nhãn | Tốt | Xác định class mapping, ignore label và kiểm tra ảnh–mask trước khi train. |
-| Huấn luyện và theo dõi mô hình | Khá | Có hai run local, checkpoint chọn theo validation; so sánh công bằng trên cùng manifest còn cần hoàn thiện. |
-| Đánh giá và diễn giải kết quả | Khá | Theo dõi mIoU, IoU từng lớp và phân biệt kết quả cá nhân với kết quả nhóm, validation với test. |
-| Hợp đồng suy luận và phối hợp nhóm | Khá | Đã rà soát đầu ra E0/E1 và yêu cầu bàn giao; chưa xác minh đầy đủ trên môi trường AWS mục tiêu. |
-| Mức độ hoàn thành chung | Khá | Hoàn thành phần chuẩn bị và thí nghiệm local, còn các bước kiểm chứng trước triển khai. |
+| Hiểu dữ liệu và quy ước nhãn | Tốt | Xác định mã lớp, nhãn cần bỏ qua và kiểm tra cặp ảnh–mặt nạ trước khi huấn luyện. |
+| Huấn luyện và theo dõi mô hình | Khá | Đối chiếu loss và mIoU theo epoch, giải thích tiêu chí chọn checkpoint. |
+| Đánh giá và diễn giải kết quả | Khá | Theo dõi mIoU, IoU từng lớp và phân biệt kết quả cá nhân với kết quả nhóm, tập xác thực với tập kiểm thử. |
+| Đầu ra suy luận và phối hợp nhóm | Khá | Rà soát mặt nạ, bản đồ độ bất định và kết quả kiểm tra 13 tệp của nhóm. |
+| Mức độ hoàn thành chung | Khá | Đã tổng hợp kết quả phân vùng và các giới hạn còn cần kiểm tra trên AWS. |
 
 ## Hạn chế và hướng cải thiện
 
-Kết quả local chưa đủ để kết luận mô hình nào tốt hơn khi hai run không dùng cùng manifest. Cần chạy so sánh trên cùng split, kiểm tra lỗi điển hình và chú ý lớp Big Rock vốn khó dự đoán hơn. Tập test cần tiếp tục được giữ riêng cho đánh giá cuối cùng, không dùng để chọn hyperparameter.
+Trên `test_min3`, IoU Big Rock của SegFormer-B0 E1 đạt 22,88%, thấp hơn mức 47,22% của DeepLabV3+. Hướng cải thiện là phân loại các trường hợp bỏ sót đá lớn và nhầm đá lớn với nền đá trên tập xác thực. Tập kiểm thử tiếp tục được giữ riêng cho đánh giá cuối cùng.
 
-Phần inference cần được kiểm tra thêm trên ảnh chưa thấy trong train, bao gồm kích thước mask, điểm số từng pixel và khả năng xử lý đầu vào lỗi. Benchmark thời gian, bộ nhớ CPU và tính tương thích với gói E1 trên môi trường triển khai mục tiêu vẫn là việc cần phối hợp với Long/Khoa. Đồng thời cần trao đổi sớm hơn với Trí về split và metric, ghi rõ version, seed, cấu hình và giới hạn của mỗi run để việc bàn giao không phụ thuộc vào giải thích miệng.
+Lần chạy E1.73 của nhóm đã xác nhận tính toàn vẹn của 13 tệp đầu ra. Bước tiếp theo cần phối hợp với Long và Khoa để đo thời gian xử lý trên AWS và kiểm tra cách giao diện hiển thị vùng có độ bất định cao.
 
 ## Kết luận
 
-Giai đoạn này giúp hình thành quy trình làm việc có căn cứ cho phần Computer Vision: hiểu dữ liệu trước khi train, chọn checkpoint bằng validation và báo cáo trung thực phạm vi của từng kết quả. Mức tự đánh giá chung là **Khá**. Bước tiếp theo là biến các thí nghiệm local và hợp đồng đầu ra thành kết quả inference, benchmark và tích hợp có thể lặp lại trong môi trường chạy thực tế.
+Mức tự đánh giá chung là **Khá**. Bài học quan trọng nhất là xác định rõ câu hỏi mà mỗi phép đo trả lời. mIoU phản ánh mức độ trùng khớp với nhãn, còn kiểm tra mã băm xác nhận các tệp nhận được đúng với bản kê khai.
 
-**Tài liệu đối chiếu:** [Worklog](../1-worklog/), [phân công nhóm](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/team.md) và [tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md).
+**Tài liệu đối chiếu** — [Worklog](../1-worklog/), [GitHub · MarsTriage AI](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/223d8c50004d4fdb76756ee4eecc410f853a0e3f/README.md), [Workshop 5.7](../5-workshop/5.7-system-integration-and-testing/).

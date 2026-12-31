@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 1. </b> "
 ---
 
-**Hùng** is responsible for Computer Vision and Machine Learning in MARSTRIAGE-AI. The role covers AI4MARS images, four-class segmentation, model evaluation, inference outputs and uncertainty methods. The worklog covers 12 working weeks from 13 October to 31 December 2026.
+**Hùng** is responsible for Computer Vision and Machine Learning in MarsTriage AI. The role covers AI4MARS images, four-class segmentation, model evaluation, inference outputs and uncertainty methods. The worklog covers 12 working weeks from 13 October to 31 December 2026.
 
 Weeks 1–4 reconstruct the orientation and data preparation stages from the assigned tasks. Weeks 5 and 7 use the team’s TinyUNet and DeepLabV3+ training notebooks.
 
@@ -27,9 +27,9 @@ Weeks 1–4 reconstruct the orientation and data preparation stages from the ass
 
 ### References
 
-- [Phân công nhóm](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/team.md)
+- [Team responsibilities](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/team.md)
 - [Tài liệu AI4MARS](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/data/README.md)
-- [Tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md)
+- [Research overview](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md)
 
 ### AWS learning materials
 

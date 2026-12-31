@@ -10,23 +10,21 @@ pre: " <b> 1.12. </b> "
 
 ### Objective
 
-Complete the internship report and review the model handoff requirements.
+Summarise terrain segmentation results and compare the model output contract with the team’s recorded AWS run.
 
-### Work carried out
+### AWS results
 
-Summarised the local SmallUNet and DeepLabV3 runs, identified the dataset behind each result and checked the team’s E0/E1 documentation. Added weekly AWS learning materials, completed the self-evaluation and checked the Vietnamese and English pages in Hugo.
+On 30 December 2026, the E1.73 run in Sydney returned all 13 files, comprising four images, four NumPy arrays, four previews and one JSON file. All hashes matched. This verifies output completeness and integrity. Assessing boundary accuracy still requires comparison with a reference mask.
 
-### Details to preserve at handover
+### Performance measurement scope
 
-- **Reproducing a run:** Match each checkpoint to its training configuration, seed, dataset version and resize settings. Both local runs record provenance in their respective `history.json` files.
-- **Checking quality:** Report the split alongside mIoU and retain per-class scores. Week 7 showed how pixel accuracy can conceal confusion between Big Rock and Bedrock.
-- **Benchmarking on AWS:** Use the same image and checkpoint in both environments. Record model loading time, warm inference latency and peak memory separately, together with the instance type and number of repetitions.
+The team benchmarked synthetic inputs on macOS ARM64 using two CPU threads. With the model loaded, prediction averaged 246.54 ms across 60 runs. Peak process memory reached 267.25 MiB. These figures apply to that benchmark environment. AWS latency from image upload through result delivery requires a separate measurement.
 
-The AWS benchmark remains a planned check. MacBook training duration cannot establish service inference latency.
+### Computer Vision summary
 
-### Result
+The [Week 11 results](../1.11-week11/) highlight Big Rock as a class requiring careful review for E1. The backend and interface should keep the same job ID for the input, mask and uncertainty map so reviewers can inspect the corresponding terrain regions.
 
-The report covers all 12 weeks. The handoff checklist pairs each checkpoint version with its preprocessing configuration and mask format. Measuring inference latency and memory usage on the target AWS runtime remains a joint task with Long and Khoa.
+[Workshop 5.7](../../5-workshop/5.7-system-integration-and-testing/) · [GitHub · E1.73](https://github.com/TheGoldenD/fcj-workshop-template_AuY/blob/ae872ff/content/5-Workshop/_index.md) · [GitHub · CPU benchmark](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/223d8c50004d4fdb76756ee4eecc410f853a0e3f/README.md)
 
 ### AWS learning materials
 

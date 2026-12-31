@@ -22,13 +22,13 @@ Screenshot of the team’s ten `[FULL]` epoch summaries from [Notebook 03](https
 
 | Epoch | Train loss | Validation loss | Validation mIoU |
 |---:|---:|---:|---:|
-| 1 | 0.7580 | 0.6098 | 0.4455 |
-| 5 | 0.3052 | 0.3067 | 0.5788 |
-| 8 | 0.2545 | 0.2310 | 0.6368 |
-| 10 | 0.2263 | 0.2634 | 0.6194 |
+| 1 | 0.7580 | 0.6098 | 44.55% |
+| 5 | 0.3052 | 0.3067 | 57.88% |
+| 8 | 0.2545 | 0.2310 | 63.68% |
+| 10 | 0.2263 | 0.2634 | 61.94% |
 
 TinyUNet reached **63.68% validation mIoU at epoch 8**. By epoch 10, training loss had fallen to 0.2263 while validation mIoU dropped to 61.94%. Epoch 8 was retained.
 
 ### AWS learning materials
 
-- [Resources for using PyTorch with Amazon SageMaker AI](https://docs.aws.amazon.com/sagemaker/latest/dg/pytorch.html) — Compare the structure of a PyTorch training script with the local SmallUNet run, from loading data to saving a checkpoint.
+- [Resources for using PyTorch with Amazon SageMaker AI](https://docs.aws.amazon.com/sagemaker/latest/dg/pytorch.html) — Compare data loading and checkpoint saving with TinyUNet in Notebook 03.

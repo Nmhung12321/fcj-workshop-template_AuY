@@ -10,7 +10,7 @@ pre: " <b> 1.2. </b> "
 
 ### Objective
 
-The first week focused on reviewing MARSTRIAGE-AI and defining the CV contribution to the team project: terrain segmentation from rover images, inference outputs and uncertainty evaluation.
+This week focused on reviewing MarsTriage AI and defining the CV contribution to the team project: terrain segmentation from rover images, inference outputs and uncertainty evaluation.
 
 ### Work carried out
 
@@ -26,7 +26,9 @@ These coordination requirements follow from the team’s division of responsibil
 
 ### Result
 
-The Computer Vision scope and its interfaces with Trí for data and metrics, and with Long and Khoa for inference and deployment, were established. This is a retrospective orientation based on [Phân công nhóm](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/team.md), not a daily attendance record.
+The Computer Vision role covers terrain segmentation and uncertainty estimation. Coordination with Trí focuses on data splits and metrics. Long and Khoa need a consistent output format so reviewers can inspect the same prediction in the interface.
+
+[Team responsibilities](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/team.md)
 
 ### AWS learning materials
 

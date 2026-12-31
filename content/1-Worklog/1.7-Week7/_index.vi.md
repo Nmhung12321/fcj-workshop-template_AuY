@@ -10,24 +10,25 @@ pre: " <b> 1.7. </b> "
 
 ### Mục tiêu
 
-Theo dõi quá trình huấn luyện trên AI4MARS và chọn checkpoint theo mIoU validation.
+Theo dõi quá trình huấn luyện trên AI4MARS và chọn checkpoint theo mIoU trên tập xác thực.
 
-### DeepLabV3+ · 10 epochs
+### DeepLabV3+ qua 10 epoch
 
 ![DeepLabV3+ — full training log](../../../images/worklog-cv/deeplabplus-epochs.png)
 
 Ảnh chụp 10 dòng kết quả `[FULL]` của nhóm trong [Notebook 10](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/223d8c50004d4fdb76756ee4eecc410f853a0e3f/notebooks/10_train_deeplabv3plus.ipynb).
 
-| Epoch | Train loss | Validation loss | Validation mIoU |
+| Epoch | Loss huấn luyện | Loss xác thực | mIoU xác thực |
 |---:|---:|---:|---:|
-| 1 | 0.4371 | 0.2264 | 0.6556 |
-| 5 | 0.1133 | 0.1418 | 0.7867 |
-| 9 | 0.0581 | 0.1301 | 0.8056 |
-| 10 | 0.0500 | 0.1350 | 0.8034 |
+| 1 | 0,4371 | 0,2264 | 65,56% |
+| 5 | 0,1133 | 0,1418 | 78,67% |
+| 6 | 0,0983 | 0,1246 | 79,56% |
+| 9 | 0,0581 | 0,1301 | 80,56% |
+| 10 | 0,0500 | 0,1350 | 80,34% |
 
-DeepLabV3+ đạt **mIoU validation 80,56% ở epoch 9**. Validation loss ở epoch 6 thấp hơn (0,1246 so với 0,1301), nhưng mIoU chỉ đạt 79,56%.
+DeepLabV3+ đạt **mIoU trên tập xác thực 80,56% ở epoch 9**. Loss trên tập xác thực ở epoch 6 thấp hơn (0,1246 so với 0,1301), nhưng mIoU chỉ đạt 79,56%.
 
-### Ma trận nhầm lẫn của nhóm
+### Ma trận nhầm lẫn trên tập xác thực
 
 ![DeepLabV3+ — confusion matrix](../../../images/worklog-cv/deeplabplus-matrix.png)
 
@@ -35,4 +36,4 @@ Trong hàng Big Rock, mô hình nhận diện đúng 63,4% số pixel đá lớn
 
 ### Tài liệu học tập từ AWS
 
-- [Amazon CloudWatch Metrics for Monitoring and Analyzing Training Jobs](https://docs.aws.amazon.com/sagemaker/latest/dg/training-metrics.html) — Tìm hiểu cách trích chỉ số từ log huấn luyện. Dùng lịch sử DeepLabV3 để xác định những giá trị cần theo dõi theo epoch, như loss và mIoU.
+- [Amazon CloudWatch Metrics for Monitoring and Analyzing Training Jobs](https://docs.aws.amazon.com/sagemaker/latest/dg/training-metrics.html) — Theo dõi loss và mIoU theo từng epoch của DeepLabV3+ trong Notebook 10.

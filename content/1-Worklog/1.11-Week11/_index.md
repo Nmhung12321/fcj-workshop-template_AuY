@@ -10,23 +10,28 @@ pre: " <b> 1.11. </b> "
 
 ### Objective
 
-The week summarized Computer Vision work and the project’s research results for the worklog, while identifying checks still needed before handoff.
+Review how the team selected its model and interpreted segmentation results before preparing the Computer Vision report.
 
-### Work carried out
+### Team results
 
-The two local runs were reconciled with the repository comparison, keeping subset, full-dataset and `test_min3` results separate. The review also covered the E1 model card, validation-based checkpoint selection, calibration metrics and inference outputs so the report would not present team results as a new measurement. On 24 December, the initial worklog was rewritten in Vietnamese and English around the CV role.
+| Model | Validation mIoU | `test_min3` mIoU | `test_min3` Big Rock IoU |
+|---|---:|---:|---:|
+| TinyUNet | 63.68% | 72.34% | 19.18% |
+| DeepLabV3+ | 80.56% | 83.35% | 47.22% |
+| SegFormer-B0 E0 | 83.04% | 81.61% | 40.27% |
+| SegFormer-B0 E1 | 83.11% | 76.97% | 22.88% |
 
-Remaining coordination was recorded: Trí to confirm splits, labels and metrics; Long and Khoa to confirm schema, packaging and runtime; the team to verify data/model distribution rights and run actual AWS tests. Work planned for 25 December is not recorded as complete.
+E1 led on validation. DeepLabV3+ achieved the highest test mIoU and test Big Rock IoU. The team selected checkpoints using validation. The test results describe how the selected models generalised.
 
-### A single validation image on 24 December
+### Error analysis
 
-The local run used `deeplabv3-mobilenetv3-v1` on the 1024 × 1024 frame `NLB_444289841EDR_F0260000NCAM00252M1.JPG`. The model predicted Soil across 78.98% of the image. Only 218,203 pixels had valid reference labels, covering about 20.81% of the frame.
-
-Pixel accuracy reached 99.37% on those pixels, yet mIoU was 49.69%. Soil IoU was 99.37%, Big Rock IoU was 0%, and Bedrock and Sand returned `null`. Averaging the two defined IoUs explains the gap. These figures come from the local log for this single frame and cannot describe the full validation set.
+In the [Week 8 examples](../1.8-week8/), TinyUNet missed every Big Rock pixel in four selected frames. These examples illustrate a failure mode. The confusion matrix across the full validation set shows how often it occurred.
 
 ### Result
 
-As of 24 December, a worklog is available covering data preparation, the baseline, local DeepLabV3, E0/E1 and uncertainty, with references for key figures. The E1 model still needs verification in the target deployment environment. Sources: [Tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md) and [Model card E1](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/services/research_v1/inference/bundle/MODEL_CARD.md).
+The comparison identifies the split and metric for each column. The handover should distinguish Big Rock IoU from the recall shown in the Big Rock row of the confusion matrix.
+
+[GitHub · MarsTriage AI](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/223d8c50004d4fdb76756ee4eecc410f853a0e3f/README.md) · [Model card E1](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/223d8c50004d4fdb76756ee4eecc410f853a0e3f/services/research_v1/inference/bundle/MODEL_CARD.md)
 
 ### AWS learning materials
 

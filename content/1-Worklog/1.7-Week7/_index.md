@@ -20,10 +20,11 @@ Screenshot of the team’s ten `[FULL]` epoch summaries from [Notebook 10](https
 
 | Epoch | Train loss | Validation loss | Validation mIoU |
 |---:|---:|---:|---:|
-| 1 | 0.4371 | 0.2264 | 0.6556 |
-| 5 | 0.1133 | 0.1418 | 0.7867 |
-| 9 | 0.0581 | 0.1301 | 0.8056 |
-| 10 | 0.0500 | 0.1350 | 0.8034 |
+| 1 | 0.4371 | 0.2264 | 65.56% |
+| 5 | 0.1133 | 0.1418 | 78.67% |
+| 6 | 0.0983 | 0.1246 | 79.56% |
+| 9 | 0.0581 | 0.1301 | 80.56% |
+| 10 | 0.0500 | 0.1350 | 80.34% |
 
 DeepLabV3+ reached **80.56% validation mIoU at epoch 9**. Epoch 6 had a lower validation loss (0.1246 versus 0.1301), but its mIoU was 79.56%.
 
@@ -35,4 +36,4 @@ The Big Rock row shows 63.4% recall, with 30.8% of actual Big Rock pixels classi
 
 ### AWS learning materials
 
-- [Amazon CloudWatch Metrics for Monitoring and Analyzing Training Jobs](https://docs.aws.amazon.com/sagemaker/latest/dg/training-metrics.html) — Learn how to extract metrics from training logs. Use the DeepLabV3 history to identify values to track per epoch, including loss and mIoU.
+- [Amazon CloudWatch Metrics for Monitoring and Analyzing Training Jobs](https://docs.aws.amazon.com/sagemaker/latest/dg/training-metrics.html) — Track loss and mIoU across DeepLabV3+ epochs in Notebook 10.

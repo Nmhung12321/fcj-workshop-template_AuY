@@ -10,7 +10,7 @@ pre: " <b> 1.2. </b> "
 
 ### Mục tiêu
 
-Giai đoạn này bắt đầu bằng việc tìm hiểu đề tài MARSTRIAGE-AI và xác định phần việc cá nhân trong nhóm: xây dựng mô hình phân đoạn địa hình từ ảnh rover, chuẩn bị đầu ra suy luận và hỗ trợ đánh giá độ bất định.
+Giai đoạn này bắt đầu bằng việc tìm hiểu đề tài MarsTriage AI và xác định phần việc cá nhân trong nhóm: xây dựng mô hình phân đoạn địa hình từ ảnh rover, chuẩn bị đầu ra suy luận và hỗ trợ đánh giá độ bất định.
 
 ### Nội dung công việc
 
@@ -26,7 +26,9 @@ Giai đoạn này bắt đầu bằng việc tìm hiểu đề tài MARSTRIAGE-A
 
 ### Kết quả
 
-Đã xác định được hướng làm việc cho vai trò Computer Vision và các đầu mối phối hợp: Trí về dữ liệu, chỉ số đánh giá; Long và Khoa về giao diện suy luận, triển khai. Đây là phần tổng hợp định hướng từ [Phân công nhóm](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/team.md), không phải nhật ký chấm công theo ngày.
+Phạm vi Computer Vision gồm phân vùng địa hình và ước lượng độ bất định. Hai nội dung cần thống nhất với Trí là cách chia dữ liệu và cách tính chỉ số. Với Long và Khoa, trọng tâm là định dạng đầu ra để cùng một dự đoán có thể được kiểm tra trên giao diện.
+
+[Phân công nhóm](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/team.md)
 
 ### Tài liệu học tập từ AWS
 

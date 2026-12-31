@@ -9,7 +9,7 @@ pre: " <b> 7. </b> "
 
 One of the first questions in the Computer Vision role was whether the Mars images needed to be labelled again. Opening the AI4MARS image and mask pairs made the task clearer. The labels were already available, but each image still needed to match its mask. Pixels marked 255 represented unlabelled areas and had to be excluded from evaluation.
 
-The most useful part of the project was being able to check a metric against the image that produced it. In [a single validation example from Week 11](../1-worklog/1.11-week11/), pixel accuracy reached 99.37% while mIoU was only 49.69%. Soil IoU was 99.37% and Big Rock IoU was zero. That example changed the questions worth asking when reading a result. Which surfaces did the model recognise, what did it miss, and how many pixels actually counted towards the score?
+The most useful exercise was relating a metric to a prediction. TinyUNet missed every large rock pixel in the [four examples in Week 8](../1-worklog/1.8-week8/). Across the validation set, the confusion matrix showed that 76.2% of Big Rock pixels were classified as Bedrock. That finding gave the visual review a specific focus, such as the boundary between a rock and the surrounding bedrock.
 
 ## Practical challenges
 

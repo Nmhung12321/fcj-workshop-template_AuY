@@ -10,23 +10,21 @@ pre: " <b> 1.12. </b> "
 
 ### Mục tiêu
 
-Hoàn thiện báo cáo thực tập và rà soát những thông tin cần bàn giao cho nhóm triển khai.
+Tổng hợp kết quả phân vùng địa hình và đối chiếu đầu ra của mô hình với lần chạy AWS được nhóm ghi nhận.
 
-### Nội dung công việc
+### Kết quả trên AWS
 
-Đã tổng hợp các lần huấn luyện SmallUNet và DeepLabV3, ghi rõ tập dữ liệu dùng cho từng kết quả và đối chiếu với tài liệu E0/E1 của nhóm. Đã bổ sung tài liệu AWS theo từng tuần, hoàn thiện phần tự đánh giá và kiểm tra các trang tiếng Việt, tiếng Anh trên Hugo.
+Ngày 30/12/2026, lần chạy E1.73 tại Sydney trả về đủ 13 tệp, gồm bốn ảnh, bốn mảng NumPy, bốn ảnh xem trước và một tệp JSON. Các mã băm đều khớp. Phép kiểm tra này xác nhận bộ tệp đầy đủ và toàn vẹn. Để đánh giá chất lượng đường biên, vẫn cần đối chiếu dự đoán với mặt nạ tham chiếu.
 
-### Những thông tin cần giữ khi bàn giao
+### Phạm vi đo hiệu năng
 
-- **Để chạy lại:** Ghép đúng checkpoint với cấu hình train, seed, phiên bản dữ liệu và cách đổi kích thước ảnh. Với hai lần train local, có thể tra lại các thông tin này trong phần `provenance` của từng `history.json`.
-- **Để kiểm tra kết quả:** Ghi rõ tên split bên cạnh mIoU và giữ bảng IoU từng lớp. Trường hợp Big Rock ở tuần 7 cho thấy chỉ nhìn pixel accuracy sẽ khó nhận ra lỗi nhầm với Bedrock.
-- **Để đo trên AWS:** Dùng cùng ảnh và checkpoint cho hai môi trường. Ghi riêng thời gian nạp mô hình, thời gian dự đoán khi mô hình đã sẵn sàng và bộ nhớ cao nhất. Kèm loại máy và số lần chạy để nhóm có thể đối chiếu.
+Nhóm đo trên macOS ARM64 với hai luồng CPU và ảnh tổng hợp. Khi mô hình đã được nạp, thời gian dự đoán trung bình là 246,54 ms qua 60 lần chạy. Bộ nhớ đỉnh của tiến trình đạt 267,25 MiB. Các số đo này chỉ áp dụng cho môi trường thử nghiệm đó. Độ trễ từ lúc tải ảnh lên đến khi nhận kết quả trên AWS cần được đo riêng.
 
-Phần đo trên AWS vẫn là kế hoạch kiểm thử. Thời gian train trên MacBook không dùng để ước tính độ trễ suy luận của dịch vụ.
+### Tổng kết Computer Vision
 
-### Kết quả
+Kết quả ở [tuần 11](../1.11-week11/) cho thấy lớp Big Rock vẫn cần được kiểm tra kỹ khi đánh giá E1. Khi bàn giao cho backend và giao diện, cần giữ cùng mã tác vụ cho ảnh, mặt nạ và bản đồ độ bất định để người đánh giá có thể đối chiếu đúng vùng dự đoán.
 
-Báo cáo đã có đủ 12 tuần. Khi bàn giao mô hình, cần đối chiếu phiên bản checkpoint với cấu hình tiền xử lý và định dạng mask. Việc đo thời gian suy luận và bộ nhớ trên môi trường AWS mục tiêu vẫn cần phối hợp với Long và Khoa.
+[Workshop 5.7](../../5-workshop/5.7-system-integration-and-testing/) · [GitHub · E1.73](https://github.com/TheGoldenD/fcj-workshop-template_AuY/blob/ae872ff/content/5-Workshop/_index.vi.md) · [GitHub · CPU benchmark](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/223d8c50004d4fdb76756ee4eecc410f853a0e3f/README.md)
 
 ### Tài liệu học tập từ AWS
 

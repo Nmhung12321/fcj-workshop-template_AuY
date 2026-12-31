@@ -10,23 +10,28 @@ pre: " <b> 1.11. </b> "
 
 ### Mục tiêu
 
-Nội dung tuần này tổng hợp phần việc Computer Vision đã thực hiện và các kết quả nghiên cứu để hoàn thiện Worklog, đồng thời xác định những việc còn cần kiểm chứng trước khi bàn giao.
+Rà soát cách chọn mô hình và cách diễn giải kết quả trước khi tổng hợp báo cáo Computer Vision.
 
-### Nội dung công việc
+### Đối chiếu kết quả của nhóm
 
-Đã đối chiếu hai run local cá nhân với bảng so sánh trong repo, tách rõ kết quả trên tập con, tập full và `test_min3`. Đã xem lại model card E1, quy tắc chọn checkpoint theo validation, chỉ số hiệu chuẩn và đầu ra suy luận để phần báo cáo không nhầm kết quả của nhóm với một phép đo mới. Ngày 24/12, đã biên soạn lại bản Worklog ban đầu bằng tiếng Việt và tiếng Anh theo vai trò cá nhân.
+| Mô hình | mIoU xác thực | mIoU trên `test_min3` | IoU Big Rock trên `test_min3` |
+|---|---:|---:|---:|
+| TinyUNet | 63,68% | 72,34% | 19,18% |
+| DeepLabV3+ | 80,56% | 83,35% | 47,22% |
+| SegFormer-B0 E0 | 83,04% | 81,61% | 40,27% |
+| SegFormer-B0 E1 | 83,11% | 76,97% | 22,88% |
 
-Đã ghi lại các phần cần phối hợp tiếp: Trí xác nhận split, nhãn và chỉ số; Long/Khoa xác nhận schema, đóng gói và môi trường chạy; nhóm xác minh quyền phân phối dữ liệu/model và thử nghiệm thực tế trên AWS. Những việc dự kiến trao đổi ngày 25/12 chưa được ghi là hoàn thành.
+E1 đạt mIoU cao nhất trên tập xác thực. Trên tập kiểm thử, DeepLabV3+ đạt kết quả cao nhất cả về mIoU và IoU của lớp Big Rock. Vì checkpoint được chọn bằng tập xác thực, kết quả kiểm thử dùng để mô tả khả năng tổng quát hóa của mô hình đã chọn.
 
-### Chạy thử một ảnh validation ngày 24/12
+### Phân tích lỗi
 
-Ảnh `NLB_444289841EDR_F0260000NCAM00252M1.JPG` có kích thước 1024 × 1024. Khi chạy local bằng `deeplabv3-mobilenetv3-v1`, mô hình dự đoán Soil trên 78,98% diện tích ảnh. Phần đối chiếu với mask chỉ tính trên 218.203 pixel có nhãn hợp lệ, tương đương khoảng 20,81% diện tích ảnh.
-
-Kết quả trên vùng có nhãn cho thấy pixel accuracy đạt 99,37% nhưng mIoU chỉ đạt 49,69%. IoU Soil đạt 99,37%, Big Rock bằng 0%, còn Bedrock và Sand trả về `null`. Trung bình hai lớp có IoU xác định giải thích vì sao mIoU chỉ bằng khoảng một nửa pixel accuracy. Đây là kết quả của một ảnh trong log chạy local, không đại diện cho toàn bộ tập validation.
+Trong [các ảnh minh họa ở tuần 8](../1.8-week8/), TinyUNet bỏ sót toàn bộ pixel Big Rock ở bốn mẫu được chọn. Những ảnh này giúp nhận biết dạng lỗi. Để xác định mức độ phổ biến của lỗi, cần đọc ma trận nhầm lẫn trên cả tập xác thực.
 
 ### Kết quả
 
-Tính đến 24/12, đã có bản Worklog nêu rõ quá trình từ chuẩn bị dữ liệu, baseline, DeepLabV3 local đến E0/E1 và độ bất định, kèm nguồn cho các con số quan trọng. Phần mô hình E1 vẫn cần kiểm chứng ở môi trường triển khai mục tiêu. Nguồn tổng hợp: [Tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md) và [Model card E1](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/services/research_v1/inference/bundle/MODEL_CARD.md).
+Bảng tổng hợp ghi rõ tập dữ liệu và loại chỉ số cho từng cột. Khi bàn giao, cần phân biệt IoU của lớp Big Rock với tỷ lệ nhận diện đúng trên hàng Big Rock của ma trận nhầm lẫn.
+
+[GitHub · MarsTriage AI](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/223d8c50004d4fdb76756ee4eecc410f853a0e3f/README.md) · [Model card E1](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/223d8c50004d4fdb76756ee4eecc410f853a0e3f/services/research_v1/inference/bundle/MODEL_CARD.md)
 
 ### Tài liệu học tập từ AWS
 

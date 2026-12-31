@@ -28,7 +28,9 @@ The AI4MARS manifest used later in the project illustrates three checks for the 
 
 ### Result
 
-A requirements outline was available to discuss with Trí before a baseline run. This preparation is reconstructed from [Phân công nhóm](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/team.md) and [Tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md); no personal run or commit establishes a completed experiment in Week 4.
+The proposed checks cover image and mask pairing, class ID preservation during resizing and exclusion of pixels labelled 255. These criteria provide a starting point for discussion with Trí before training.
+
+[Team responsibilities](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/team.md) · [Research overview](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md)
 
 ### AWS learning materials
 

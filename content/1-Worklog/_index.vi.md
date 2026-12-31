@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 1. </b> "
 ---
 
-**Hùng** phụ trách Computer Vision và Machine Learning trong dự án MARSTRIAGE-AI. Công việc tập trung vào dữ liệu ảnh AI4MARS, mô hình phân đoạn bốn lớp, đánh giá chất lượng, giao diện suy luận và phương pháp đo độ bất định. Nhật ký gồm 12 tuần làm việc từ 13/10/2026 đến 31/12/2026.
+**Hùng** phụ trách Computer Vision và Machine Learning trong dự án MarsTriage AI. Công việc tập trung vào dữ liệu ảnh AI4MARS, mô hình phân đoạn bốn lớp, đánh giá chất lượng, giao diện suy luận và phương pháp đo độ bất định. Nhật ký gồm 12 tuần làm việc từ 13/10/2026 đến 31/12/2026.
 
 Tuần 1–4 tổng hợp giai đoạn định hướng và chuẩn bị dữ liệu theo nhiệm vụ được phân công. Minh chứng tuần 5 và 7 lấy từ notebook huấn luyện TinyUNet và DeepLabV3+ trong kho mã của nhóm.
 
