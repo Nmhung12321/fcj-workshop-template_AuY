@@ -14,7 +14,7 @@ The focus was aligning segmentation results with the E0 inference interface as t
 
 ### Work carried out
 
-The team comparison was reviewed: validation mIoU of 63.68% for TinyUNet, 80.56% for DeepLabV3+ and 83.04% for SegFormer-B0 E0. Per-class IoU was considered, particularly Big Rock, rather than relying on aggregate mIoU alone. These project figures come from a different research workflow than the local runs in Weeks 5 and 7.
+The team comparison was reviewed: validation mIoU of 63.68% for TinyUNet, 80.56% for DeepLabV3+ and 83.04% for SegFormer-B0 E0. Per-class IoU was considered, particularly Big Rock, rather than relying on aggregate mIoU alone.
 
 For inference, the meanings of mask IDs, overlays, entropy and `result.json` were checked among the seven E0 outputs. Model version, image size and uncertainty data needed to be aligned with Long and Khoa so the backend and UI would interpret results correctly. Warm model execution time was separated from whole-job latency.
 
@@ -30,7 +30,7 @@ E0 led these three models on validation. On `test_min3`, DeepLabV3+ exceeded E0 
 
 ### Reviewing the team’s TinyUNet baseline
 
-The following four figures come from the team’s AI4MARS validation notebooks. This TinyUNet run is separate from the local SmallUNet experiment in Week 5.
+The following four figures come from the team’s AI4MARS validation notebooks.
 
 ![TinyUNet loss and validation mIoU](../../images/worklog-cv/tinyunet-training.png)
 

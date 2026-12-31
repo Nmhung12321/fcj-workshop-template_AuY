@@ -10,41 +10,28 @@ pre: " <b> 1.7. </b> "
 
 ### Objective
 
-The focus was testing a stronger architecture than SmallUNet, monitoring validation throughout training and retaining the best checkpoint.
+Track training on AI4MARS and select a checkpoint using validation mIoU.
 
-### Work carried out
+### DeepLabV3+ · 10 epochs
 
-DeepLabV3 MobileNetV3 was run on labeled AI4MARS data with 256×256 inputs, seed 42 and ten epochs. The local `runs/deeplabv3-mobilenetv3-20261125-093327-3119d7/history.json` records best validation mIoU **0.7069** at epoch 10. Monitoring covered train/validation loss, mIoU, Dice, pixel accuracy and per-class IoU, especially Big Rock because it occupies relatively few pixels.
+![DeepLabV3+ — full training log](../../images/worklog-cv/deeplabplus-epochs.png)
 
-The best checkpoint was kept by validation. Run provenance was also checked before comparing it with the local SmallUNet: the two models used different manifests, so the change from 0.4891 to 0.7069 cannot be attributed to architecture alone.
+Screenshot of the team’s ten `[FULL]` epoch summaries from [Notebook 10](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/223d8c50004d4fdb76756ee4eecc410f853a0e3f/notebooks/10_train_deeplabv3plus.ipynb).
 
-### DeepLabV3 MobileNetV3 · 10 epochs
+| Epoch | Train loss | Validation loss | Validation mIoU |
+|---:|---:|---:|---:|
+| 1 | 0.4371 | 0.2264 | 0.6556 |
+| 5 | 0.1133 | 0.1418 | 0.7867 |
+| 9 | 0.0581 | 0.1301 | 0.8056 |
+| 10 | 0.0500 | 0.1350 | 0.8034 |
 
-![DeepLabV3 MobileNetV3 · 10 epochs](../../images/worklog-cv/deeplab-log.png)
+DeepLabV3+ reached **80.56% validation mIoU at epoch 9**. Epoch 6 had a lower validation loss (0.1246 versus 0.1301), but its mIoU was 79.56%.
 
-Screenshot of the ten epoch summaries in `train.log`. The confusion matrix below uses `history.json` from the same run.
+### Team confusion matrix
 
-### Validation across epochs
+![DeepLabV3+ — confusion matrix](../../images/worklog-cv/deeplabplus-matrix.png)
 
-| Epoch | mIoU | Mean Dice | Pixel accuracy | Big Rock IoU |
-|---:|---:|---:|---:|---:|
-| 1 | 59.87% | 66.33% | 91.40% | 0.00% |
-| 5 | 64.98% | 73.04% | 91.91% | 11.52% |
-| 10 | 70.69% | 79.55% | 93.48% | 26.85% |
-
-Pixel accuracy exceeded 91% in the first epoch while Big Rock IoU was near zero. At epoch 10, Soil, Bedrock and Sand reached 87.59%, 91.29% and 77.03% IoU respectively. Big Rock still trailed all three.
-
-The Big Rock row of the epoch 10 confusion matrix shows 576,653 rock pixels classified as Bedrock, exceeding the 415,344 correctly identified pixels. Frames where large rocks meet bedrock are a useful starting point for visual review.
-
-### Confusion matrix at epoch 10
-
-![DeepLabV3 validation predictions as percentages of each row](../../images/worklog-cv/deeplab-matrix.png)
-
-Each row groups pixels by their reference label. The last row shows how the model classified Big Rock pixels. Its last cell gives Big Rock recall. IoU also accounts for pixels from other classes incorrectly predicted as Big Rock.
-
-### Result
-
-A local DeepLabV3 MobileNetV3 checkpoint and training history are available outside Git. The next step is inference on unseen images, checking mask/probability output and measuring CPU time for the team handoff. The project-level model table is in [Tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md).
+The Big Rock row shows 63.4% recall, with 30.8% of actual Big Rock pixels classified as Bedrock. [Notebook 06](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/223d8c50004d4fdb76756ee4eecc410f853a0e3f/notebooks/06_compare_models.ipynb).
 
 ### AWS learning materials
 

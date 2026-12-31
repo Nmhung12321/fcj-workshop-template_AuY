@@ -14,7 +14,7 @@ Trọng tâm là đối chiếu kết quả phân đoạn với giao diện suy 
 
 ### Nội dung công việc
 
-Đã xem lại bảng so sánh của nhóm: TinyUNet đạt validation mIoU 63,68%, DeepLabV3+ 80,56% và SegFormer-B0 E0 83,04%. Cần chú ý IoU từng lớp, nhất là Big Rock, thay vì chỉ nhìn mIoU chung. Các con số trong bảng này là kết quả của quy trình nghiên cứu chung, khác với hai run local cá nhân ở tuần 5 và 7.
+Đã xem lại bảng so sánh của nhóm: TinyUNet đạt validation mIoU 63,68%, DeepLabV3+ 80,56% và SegFormer-B0 E0 83,04%. Cần chú ý IoU từng lớp, nhất là Big Rock, thay vì chỉ nhìn mIoU chung.
 
 Với phần suy luận, đã kiểm tra ý nghĩa của mask ID, ảnh overlay, entropy và `result.json` trong bộ bảy đầu ra E0. Cần thống nhất với Long và Khoa cách truyền phiên bản mô hình, kích thước ảnh và dữ liệu độ bất định để backend và giao diện không hiểu sai kết quả. Đồng thời tách thời gian model chạy khi đã khởi động khỏi độ trễ toàn bộ job.
 
@@ -30,7 +30,7 @@ Trong ba mô hình, E0 dẫn đầu trên validation. Trên `test_min3`, DeepLab
 
 ### Đối chiếu với TinyUNet của nhóm
 
-Bốn hình dưới đây lấy từ hai notebook của nhóm trên tập validation AI4MARS. TinyUNet dùng trong thí nghiệm này khác với SmallUNet chạy trên máy cá nhân ở tuần 5.
+Bốn hình dưới đây lấy từ hai notebook của nhóm trên tập validation AI4MARS.
 
 ![Loss và mIoU validation của TinyUNet](../../../images/worklog-cv/tinyunet-training.png)
 

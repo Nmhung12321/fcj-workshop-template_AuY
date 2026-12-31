@@ -10,33 +10,24 @@ pre: " <b> 1.5. </b> "
 
 ### Objective
 
-The work moved from preparation to inspecting AI4MARS data and running a basic segmentation model.
-
-### Work carried out
+Track training on AI4MARS and select a checkpoint using validation mIoU.
 
 The four classes were checked: Soil, Bedrock, Sand and Big Rock (IDs 0–3); value 255 marks unlabeled pixels to ignore in loss and metrics. Project documentation also records images decoded in grayscale `L`, so the loader needs to follow the actual data rather than assume RGB. Coordination with Trí covered preserving splits and checking image–mask pairs before training.
 
-A local SmallUNet run used 256×256 inputs, seed 42 and ten epochs. `runs/baseline-unet/history.json` records a best validation mIoU of **0.4891** at epoch 9 on a subset. The best checkpoint was selected using validation; data and weights were kept outside Git.
+### TinyUNet · 10 epochs
 
-### SmallUNet · Epoch 9
+![TinyUNet — full training log](../../images/worklog-cv/tinyunet-epochs.png)
 
-![SmallUNet · Epoch 9](../../images/worklog-cv/smallunet-epoch9.png)
+Screenshot of the team’s ten `[FULL]` epoch summaries from [Notebook 03](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/223d8c50004d4fdb76756ee4eecc410f853a0e3f/notebooks/03_train_baseline.ipynb).
 
-Screenshot of selected lines from `runs/baseline-unet/history.json`. Line 817 records a validation mIoU of 48.91%.
+| Epoch | Train loss | Validation loss | Validation mIoU |
+|---:|---:|---:|---:|
+| 1 | 0.7580 | 0.6098 | 0.4455 |
+| 5 | 0.3052 | 0.3067 | 0.5788 |
+| 8 | 0.2545 | 0.2310 | 0.6368 |
+| 10 | 0.2263 | 0.2634 | 0.6194 |
 
-### Why keep epoch 9?
-
-| Epoch | Train loss | Validation loss | Validation mIoU | Sand IoU |
-|---:|---:|---:|---:|---:|
-| 5 | 0.7801 | 0.6724 | 39.84% | 42.48% |
-| 9 | 0.5610 | 0.4433 | 48.91% | 46.60% |
-| 10 | 0.5304 | 0.5138 | 42.03% | 29.09% |
-
-The local SmallUNet history shows training loss falling from epoch 9 to 10 while validation loss rose. Sand IoU dropped by over 17 percentage points. Keeping the last weights would have cost nearly seven points of validation mIoU. Even at epoch 9, Big Rock IoU was only about 0.18%, making it a priority for the next run.
-
-### Result
-
-The result was a local baseline to exercise the training/validation loop. This figure belongs to a separate subset and is not the team’s 63.68% TinyUNet result. References: [Tài liệu AI4MARS](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/data/README.md) and the [11 November loader commit](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/ba490880390752e7060b55bbfac5c921c3481aab).
+TinyUNet reached **63.68% validation mIoU at epoch 8**. By epoch 10, training loss had fallen to 0.2263 while validation mIoU dropped to 61.94%. Epoch 8 was retained.
 
 ### AWS learning materials
 

@@ -10,33 +10,24 @@ pre: " <b> 1.5. </b> "
 
 ### Mục tiêu
 
-Công việc chuyển từ bước chuẩn bị sang kiểm tra dữ liệu AI4MARS và chạy thử một mô hình phân đoạn cơ bản.
-
-### Nội dung công việc
+Theo dõi quá trình huấn luyện trên AI4MARS và chọn checkpoint theo mIoU validation.
 
 Đã đối chiếu dữ liệu với bốn lớp Soil, Bedrock, Sand và Big Rock, tương ứng các ID 0–3; giá trị 255 là pixel chưa có nhãn và cần bỏ qua khi tính loss, metric. Tài liệu dự án cũng ghi nhận có ảnh giải mã ở chế độ grayscale `L`, vì vậy loader phải dựa vào dữ liệu thực tế thay vì giả định mọi ảnh đều RGB. Đã trao đổi với Trí về việc giữ nguyên split và kiểm tra ảnh–mask trước khi train.
 
-Trên máy cá nhân, đã chạy thử SmallUNet với ảnh 256×256, seed 42 trong 10 epoch. File `runs/baseline-unet/history.json` lưu best validation mIoU **0,4891** ở epoch 9 trên tập con. Đã lưu checkpoint tốt nhất theo validation; dữ liệu và trọng số được giữ ngoài Git.
+### TinyUNet · 10 epochs
 
-### SmallUNet · Epoch 9
+![TinyUNet — full training log](../../../images/worklog-cv/tinyunet-epochs.png)
 
-![SmallUNet · Epoch 9](../../../images/worklog-cv/smallunet-epoch9.png)
+Ảnh chụp 10 dòng kết quả `[FULL]` của nhóm trong [Notebook 03](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/223d8c50004d4fdb76756ee4eecc410f853a0e3f/notebooks/03_train_baseline.ipynb).
 
-Ảnh chụp các dòng kết quả trong `runs/baseline-unet/history.json`. Dòng 817 ghi mIoU validation đạt 48,91%.
+| Epoch | Train loss | Validation loss | Validation mIoU |
+|---:|---:|---:|---:|
+| 1 | 0.7580 | 0.6098 | 0.4455 |
+| 5 | 0.3052 | 0.3067 | 0.5788 |
+| 8 | 0.2545 | 0.2310 | 0.6368 |
+| 10 | 0.2263 | 0.2634 | 0.6194 |
 
-### Vì sao giữ checkpoint ở epoch 9?
-
-| Epoch | Train loss | Validation loss | mIoU validation | IoU Sand |
-|---:|---:|---:|---:|---:|
-| 5 | 0,7801 | 0,6724 | 39,84% | 42,48% |
-| 9 | 0,5610 | 0,4433 | 48,91% | 46,60% |
-| 10 | 0,5304 | 0,5138 | 42,03% | 29,09% |
-
-Theo lịch sử SmallUNet trên máy cá nhân, từ epoch 9 sang 10, train loss tiếp tục giảm trong khi validation loss tăng. Lớp Sand giảm hơn 17 điểm phần trăm IoU. Nếu lấy trọng số ở lần lưu cuối, mIoU validation sẽ thấp hơn gần 7 điểm phần trăm. Ngay cả ở epoch 9, IoU Big Rock chỉ khoảng 0,18%, nên đây là lớp cần theo dõi riêng ở lần train tiếp theo.
-
-### Kết quả
-
-Đã có baseline local để kiểm tra vòng train/validation. Con số này thuộc một tập con riêng, không phải kết quả TinyUNet 63,68% trong bảng so sánh của nhóm. Nguồn đối chiếu: [Tài liệu AI4MARS](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/docs/data/README.md) và [commit loader 11/11](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/ba490880390752e7060b55bbfac5c921c3481aab).
+TinyUNet đạt **mIoU validation 63,68% ở epoch 8**. Đến epoch 10, train loss giảm còn 0,2263 nhưng mIoU validation giảm xuống 61,94%. Vì vậy, checkpoint ở epoch 8 được giữ lại.
 
 ### Tài liệu học tập từ AWS
 
