@@ -10,8 +10,6 @@ pre: " <b> 1. </b> "
 
 Weeks 1–4 reconstruct the orientation and data preparation stages from the assigned tasks. The SmallUNet and DeepLabV3 results in weeks 5 and 7 come from local runs on different datasets. E0 and E1 results come from the team’s research.
 
-### Weekly worklog
-
 | Week | Period | Focus |
 | --- | --- | --- |
 | 1 | 13/10/2026 – 16/10/2026 | [Introduction to computer vision and AWS](1.1-week1/) |

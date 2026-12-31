@@ -6,7 +6,7 @@
     {{ hugo.Generator }}
     {{ partial "meta.html" . }}
     {{ partial "favicon.html" . }}
-    <title>{{ .Title }} :: {{ .Site.Title }}</title>
+    <title>{{ .Title }}{{ if ne .Title .Site.Title }} :: {{ .Site.Title }}{{ end }}</title>
 
     {{ $assetBusting := not .Site.Params.disableAssetsBusting }}
     <link href="{{"css/nucleus.css" | relURL}}{{ if $assetBusting }}?{{ now.Unix }}{{ end }}" rel="stylesheet">
@@ -91,7 +91,7 @@
           <div id="chapter">
         {{ end }}
         <div id="body-inner">
-          {{if and (not .IsHome) (not .Params.chapter) }}
+          {{ if and (not .IsHome) (not .Params.chapter) (not (hasPrefix (trim .RawContent " \n\r\t") "# ")) }}
             <h1>
               {{ if eq .Kind "taxonomy" }}
                 {{.Kind}} ::

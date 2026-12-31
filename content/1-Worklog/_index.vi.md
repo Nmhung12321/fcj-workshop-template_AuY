@@ -10,8 +10,6 @@ pre: " <b> 1. </b> "
 
 Tuần 1–4 tổng hợp giai đoạn định hướng và chuẩn bị dữ liệu theo nhiệm vụ được phân công. Kết quả SmallUNet ở tuần 5 và DeepLabV3 ở tuần 7 đến từ hai lần huấn luyện trên máy cá nhân với các tập dữ liệu khác nhau. Các kết quả E0 và E1 thuộc nghiên cứu chung của nhóm.
 
-### Nhật ký theo tuần
-
 | Tuần | Thời gian | Nội dung chính |
 | --- | --- | --- |
 | 1 | 13/10/2026 – 16/10/2026 | [Làm quen với Computer Vision và AWS](1.1-week1/) |
