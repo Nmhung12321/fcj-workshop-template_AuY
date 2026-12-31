@@ -18,13 +18,11 @@ DeepLabV3 MobileNetV3 was run on labeled AI4MARS data with 256×256 inputs, seed
 
 The best checkpoint was kept by validation. Run provenance was also checked before comparing it with the local SmallUNet: the two models used different manifests, so the change from 0.4891 to 0.7069 cannot be attributed to architecture alone.
 
-### Ten epochs on the local machine
+### DeepLabV3 MobileNetV3 · 10 epochs
 
-![DeepLabV3 MobileNetV3 — loss and mIoU over ten epochs](../../images/worklog-cv/deeplab-training.png)
+![DeepLabV3 MobileNetV3 · 10 epochs](../../images/worklog-cv/deeplab-log.png)
 
-The left panel compares training and validation loss. The orange point on the right marks the checkpoint with the highest validation mIoU.
-
-*Local data source* — `runs/deeplabv3-mobilenetv3-20261125-093327-3119d7/history.json`.
+Screenshot of the ten epoch summaries in `train.log`. The confusion matrix below uses `history.json` from the same run.
 
 ### Validation across epochs
 

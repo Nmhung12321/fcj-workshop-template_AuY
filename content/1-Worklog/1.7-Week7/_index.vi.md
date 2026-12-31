@@ -18,13 +18,11 @@ Trọng tâm là thử một kiến trúc mạnh hơn SmallUNet, theo dõi chỉ
 
 Đã giữ checkpoint tốt nhất theo validation. Đồng thời kiểm tra provenance của run để tránh so sánh trực tiếp với SmallUNet local: hai mô hình dùng manifest khác nhau, nên mức tăng từ 0,4891 lên 0,7069 không thể diễn giải thành cải thiện thuần do kiến trúc.
 
-### Theo dõi 10 epoch trên máy cá nhân
+### DeepLabV3 MobileNetV3 · 10 epochs
 
-![DeepLabV3 MobileNetV3 — loss và mIoU qua 10 epoch](../../../images/worklog-cv/deeplab-training.png)
+![DeepLabV3 MobileNetV3 · 10 epochs](../../../images/worklog-cv/deeplab-log.png)
 
-Biểu đồ bên trái so sánh loss trên tập train và validation. Chấm cam bên phải đánh dấu checkpoint có mIoU validation cao nhất.
-
-*Nguồn dữ liệu cá nhân* — `runs/deeplabv3-mobilenetv3-20261125-093327-3119d7/history.json`.
+Ảnh chụp 10 dòng tổng kết trong `train.log`. Ma trận nhầm lẫn bên dưới dùng dữ liệu từ `history.json` của cùng lần chạy.
 
 ### Diễn biến trên tập validation
 
