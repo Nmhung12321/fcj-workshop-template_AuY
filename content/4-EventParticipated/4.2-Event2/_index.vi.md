@@ -1,16 +1,16 @@
 ---
 title: "Cloud Mastery tại AWS"
+date: 2026-11-14
 weight: 2
 chapter: false
 pre: " <b> 4.2. </b> "
 ---
 
-# Cloud Mastery tại AWS
-
 - **Thời gian:** 14/11/2026
-- **Địa điểm:** Văn phòng Amazon Web Services (AWS) tại TP. Hồ Chí Minh; bài đăng không nêu địa chỉ chi tiết.
-- **Vai trò:** Người tham dự.
-**Diễn giả:** Khang,Huyen,Bao,Khuong,Hieu...
+- **Địa điểm:** Văn phòng AWS tại TP. Hồ Chí Minh
+- **Vai trò:** Người tham dự
+- **Diễn giả:** Khang, Huyen, Bao, Khuong, Hieu
+
 ## Nội dung sự kiện
 
 **Cloud Mastery** là buổi gặp gỡ và chia sẻ về điện toán đám mây dành cho sinh viên tại văn phòng AWS. Theo bài tổng kết của AWS Study Group VN, chương trình thu hút nhiều bạn trẻ ở Sài Gòn. Phần trao đổi hỏi đáp là điểm nổi bật của buổi gặp: người tham dự đặt các câu hỏi từ định hướng học tập, nghề nghiệp đến những vấn đề chuyên môn về Cloud. Cuối chương trình có trò chơi Quiz với sự tham gia sôi nổi của sinh viên.

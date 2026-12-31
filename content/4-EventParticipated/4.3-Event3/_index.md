@@ -1,17 +1,15 @@
 ---
-title: "From Coding Agents to the Software Factory"
+title: "From Coding Agents towards the Software Factory"
+date: 2026-12-19
 weight: 3
 chapter: false
 pre: " <b> 4.3. </b> "
 ---
 
-# From Coding Agents to the Software Factory
-
-- **Event:** From Coding Agents towards the Software Factory
-- **Time:** 19/12/2026
-- **Location:** AWS Vietnam in Ho Chi Minh city.
+- **Date:** 19 December 2026 (three-hour morning workshop)
+- **Location:** AWS office in Ho Chi Minh City
 - **Speakers:** Mr. Anurag (Anu), CEO of DurrowJones; Mr. Nguyễn Hoài Nhân, AI Engineering Lead.
-- **Role:** Attendee.
+- **Role:** Attendee
 
 ## Event overview
 

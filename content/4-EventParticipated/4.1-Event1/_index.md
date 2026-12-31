@@ -6,11 +6,9 @@ chapter: false
 pre: " <b> 4.1. </b> "
 ---
 
-# Workshop & Company Visit at AWS
-
 - **Date:** 26 October 2026
-- **Location:** Amazon Web Services (AWS) office in Ho Chi Minh City
-- **Role:** Attendee.
+- **Location:** AWS office in Ho Chi Minh City
+- **Role:** Attendee
 
 ## Event overview
 
@@ -24,7 +22,7 @@ The event provided a broader view of an AI solution as part of a practical workf
 
 The alumnus's talk and company visit also offered a clearer picture of a technology workplace. Continuous learning and connecting theory with practice are useful when refining the model, preparing handoff documentation and presenting project results.
 
-## Event photos
+## Event photo
 
 <figure style="max-width:540px;margin:1.5rem auto;text-align:center">
   <img src="../../images/event1-aws.png" alt="Group photo during the AWS office visit" loading="lazy" style="display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center;margin:0 auto">

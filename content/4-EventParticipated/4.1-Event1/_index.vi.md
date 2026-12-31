@@ -6,11 +6,9 @@ chapter: false
 pre: " <b> 4.1. </b> "
 ---
 
-# Workshop & Company Visit tại AWS
-
-- **Thời gian:** Ngày 26/10/2026
-- **Địa điểm:** Văn phòng Amazon Web Services (AWS) tại TP. Hồ Chí Minh; bài đăng không nêu địa chỉ cụ thể.
-- **Vai trò:** Sinh viên tham dự.
+- **Thời gian:** 26/10/2026
+- **Địa điểm:** Văn phòng AWS tại TP. Hồ Chí Minh
+- **Vai trò:** Người tham dự
 
 ## Nội dung sự kiện
 

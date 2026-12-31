@@ -1,5 +1,5 @@
 ---
-title: "Events Participated"
+title: "Events Attended"
 weight: 4
 chapter: false
 pre: " <b> 4. </b> "
@@ -7,7 +7,7 @@ pre: " <b> 4. </b> "
 
 The following events provided additional perspectives on technology workplaces, software development and applying knowledge to the project.
 
-### [Event 1](4.1-Event1/)
+### [Event 1](4.1-event1/)
 &emsp;**Event Name:** Workshop & Company Visit at AWS
 
 &emsp;**Date:** 26 October 2026
@@ -18,7 +18,7 @@ The following events provided additional perspectives on technology workplaces, 
 
 ---
 
-### [Event 2](4.2-Event2/)
+### [Event 2](4.2-event2/)
 &emsp;**Event Name:** Cloud Mastery at AWS
 
 &emsp;**Date:** 14 November 2026
@@ -29,7 +29,7 @@ The following events provided additional perspectives on technology workplaces, 
 
 ---
 
-### [Event 3](4.3-Event3/)
+### [Event 3](4.3-event3/)
 &emsp;**Event Name:** From Coding Agents towards the Software Factory
 
 &emsp;**Date:** 19 December 2026 (three-hour morning workshop)
