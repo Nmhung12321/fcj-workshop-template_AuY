@@ -18,6 +18,14 @@ Trọng tâm là thử một kiến trúc mạnh hơn SmallUNet, theo dõi chỉ
 
 Đã giữ checkpoint tốt nhất theo validation. Đồng thời kiểm tra provenance của run để tránh so sánh trực tiếp với SmallUNet local: hai mô hình dùng manifest khác nhau, nên mức tăng từ 0,4891 lên 0,7069 không thể diễn giải thành cải thiện thuần do kiến trúc.
 
+### Theo dõi 10 epoch trên máy cá nhân
+
+![DeepLabV3 MobileNetV3 — loss và mIoU qua 10 epoch](../../../images/worklog-cv/deeplab-training.png)
+
+Biểu đồ bên trái so sánh loss trên tập train và validation. Chấm cam bên phải đánh dấu checkpoint có mIoU validation cao nhất.
+
+*Nguồn dữ liệu cá nhân* — `runs/deeplabv3-mobilenetv3-20261125-093327-3119d7/history.json`.
+
 ### Diễn biến trên tập validation
 
 | Epoch | mIoU | Dice trung bình | Pixel accuracy | IoU Big Rock |
@@ -29,6 +37,12 @@ Trọng tâm là thử một kiến trúc mạnh hơn SmallUNet, theo dõi chỉ
 Ngay epoch đầu, pixel accuracy đã vượt 91% trong khi IoU Big Rock gần bằng 0. Đến epoch 10, IoU của Soil, Bedrock và Sand lần lượt đạt 87,59%, 91,29% và 77,03%. Big Rock vẫn cách khá xa ba lớp còn lại.
 
 Đọc hàng Big Rock trong ma trận nhầm lẫn ở epoch 10 cho thấy 576.653 pixel đá lớn bị dự đoán thành Bedrock, nhiều hơn cả 415.344 pixel được nhận diện đúng. Khi chọn ảnh để xem lại, nên ưu tiên những vùng đá lớn nằm sát nền đá.
+
+### Ma trận nhầm lẫn ở epoch 10
+
+![DeepLabV3 trên tập validation, tỷ lệ theo từng hàng](../../../images/worklog-cv/deeplab-matrix.png)
+
+Mỗi hàng gồm các pixel cùng nhãn gốc. Đọc hàng cuối từ trái sang phải để thấy mô hình đã gán các pixel Big Rock cho những lớp nào. Ô cuối hàng là tỷ lệ nhận diện đúng Big Rock (recall). IoU còn tính cả những pixel thuộc lớp khác bị dự đoán nhầm thành Big Rock.
 
 ### Kết quả
 

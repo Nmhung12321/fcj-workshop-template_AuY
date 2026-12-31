@@ -18,6 +18,14 @@ Công việc chuyển từ bước chuẩn bị sang kiểm tra dữ liệu AI4M
 
 Trên máy cá nhân, đã chạy thử SmallUNet với ảnh 256×256, seed 42 trong 10 epoch. File `runs/baseline-unet/history.json` lưu best validation mIoU **0,4891** ở epoch 9 trên tập con. Đã lưu checkpoint tốt nhất theo validation; dữ liệu và trọng số được giữ ngoài Git.
 
+### Theo dõi 10 epoch trên máy cá nhân
+
+![SmallUNet — loss và mIoU qua 10 epoch](../../../images/worklog-cv/smallunet-training.png)
+
+Biểu đồ bên trái so sánh loss trên tập train và validation. Chấm cam bên phải đánh dấu checkpoint có mIoU validation cao nhất.
+
+*Nguồn dữ liệu cá nhân* — `runs/baseline-unet/history.json`.
+
 ### Vì sao giữ checkpoint ở epoch 9?
 
 | Epoch | Train loss | Validation loss | mIoU validation | IoU Sand |

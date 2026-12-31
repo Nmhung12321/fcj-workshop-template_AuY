@@ -28,6 +28,32 @@ Với phần suy luận, đã kiểm tra ý nghĩa của mask ID, ảnh overlay,
 
 Trong ba mô hình, E0 dẫn đầu trên validation. Trên `test_min3`, DeepLabV3+ lại cao hơn E0 1,74 điểm phần trăm mIoU và 6,95 điểm phần trăm IoU Big Rock. Chênh lệch này cho thấy thứ hạng thay đổi theo tập đánh giá. Các số liệu test trong bảng dùng để mô tả khả năng tổng quát hóa sau khi chọn checkpoint.
 
+### Đối chiếu với TinyUNet của nhóm
+
+Bốn hình dưới đây lấy từ hai notebook của nhóm trên tập validation AI4MARS. TinyUNet dùng trong thí nghiệm này khác với SmallUNet chạy trên máy cá nhân ở tuần 5.
+
+![Loss và mIoU validation của TinyUNet](../../../images/worklog-cv/tinyunet-training.png)
+
+Train loss tiếp tục giảm ở hai epoch cuối, trong khi mIoU validation không vượt được mức đã đạt ở epoch 7–8. [Notebook 03](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/223d8c50004d4fdb76756ee4eecc410f853a0e3f/notebooks/03_train_baseline.ipynb)
+
+![Ma trận nhầm lẫn TinyUNet trên tập validation](../../../images/worklog-cv/tinyunet-matrix.png)
+
+Trong số pixel được gán nhãn Big Rock, **76,2% bị dự đoán thành Bedrock** và chỉ 7,8% được nhận diện đúng. Các tỷ lệ này được tính theo hàng.
+
+#### Đối chiếu nhãn gốc và dự đoán
+
+Bốn cột từ trái sang phải lần lượt là ảnh rover, nhãn gốc, dự đoán trên toàn ảnh và bản đồ lỗi. Trên nhãn gốc, màu đen đánh dấu vùng bỏ qua. Trên bản đồ lỗi, màu xanh biểu thị dự đoán đúng và màu đỏ biểu thị dự đoán sai.
+
+![Các mẫu validation có dự đoán sát nhãn gốc](../../../images/worklog-cv/tinyunet-comparison.png)
+
+#### Khi mô hình bỏ sót đá lớn
+
+![Bốn ảnh validation có recall Big Rock bằng 0](../../../images/worklog-cv/tinyunet-big-rock.png)
+
+Ở hàng đầu, ảnh `NLB_490189395EDR_F0482200NCAM07752M1.JPG` (mẫu 7751) có 26.612 pixel Big Rock màu đỏ cam trong mask gốc. TinyUNet không nhận diện đúng pixel Big Rock nào. Cả bốn mẫu được chọn để minh họa lỗi này đều có recall Big Rock bằng 0%. Tỷ lệ của toàn tập được thể hiện trong ma trận phía trên.
+
+Nguồn ma trận và hai bộ ảnh — [Notebook 04 · TinyUNet](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/223d8c50004d4fdb76756ee4eecc410f853a0e3f/notebooks/04_evaluate_baseline.ipynb).
+
 ### Kết quả
 
 Nhóm có bản tích hợp E0 được đưa lên Git ngày 30/11. Phần Computer Vision tập trung vào chất lượng mô hình và hợp đồng đầu ra, còn hạ tầng AWS và giao diện thuộc phần việc của Long/Khoa. Minh chứng: [Tổng quan nghiên cứu](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/README.md), [notebook so sánh](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/a2df0815a1fa29bc4d5c0bc010eb24c8bfefb2d3/notebooks/06_compare_models.ipynb) và [commit E0](https://github.com/LUONGDUCTHINH/marstriage-ai/commit/37d01566a6c90ab70e6598415fbea9839dc07951).

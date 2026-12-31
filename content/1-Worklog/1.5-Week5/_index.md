@@ -18,6 +18,14 @@ The four classes were checked: Soil, Bedrock, Sand and Big Rock (IDs 0–3); val
 
 A local SmallUNet run used 256×256 inputs, seed 42 and ten epochs. `runs/baseline-unet/history.json` records a best validation mIoU of **0.4891** at epoch 9 on a subset. The best checkpoint was selected using validation; data and weights were kept outside Git.
 
+### Ten epochs on the local machine
+
+![SmallUNet — loss and mIoU over ten epochs](../../images/worklog-cv/smallunet-training.png)
+
+The left panel compares training and validation loss. The orange point on the right marks the checkpoint with the highest validation mIoU.
+
+*Local data source* — `runs/baseline-unet/history.json`.
+
 ### Why keep epoch 9?
 
 | Epoch | Train loss | Validation loss | Validation mIoU | Sand IoU |
