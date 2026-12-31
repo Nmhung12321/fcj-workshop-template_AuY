@@ -28,4 +28,4 @@ The [Week 11 results](../1.11-week11/) highlight Big Rock as a class requiring c
 
 ### AWS learning materials
 
-- [Model Registry Models, Model Versions, and Model Groups](https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry-models.html)
+- [Model Registry Models, Model Versions, and Model Groups](https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry-models.html) — Explore how to track model versions and link each checkpoint to its training configuration, evaluation results and deployment notes.

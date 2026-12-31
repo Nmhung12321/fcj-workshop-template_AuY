@@ -14,7 +14,7 @@ Trọng tâm là chuẩn bị thí nghiệm trên dữ liệu có nhãn và xác
 
 ### Nội dung công việc
 
-Các bước chuẩn bị gồm đối chiếu mã lớp, kiểm tra nhãn bỏ qua 255 và áp dụng cùng phép biến đổi hình học cho ảnh và mặt nạ. Trước khi huấn luyện trên toàn bộ dữ liệu, cần đảm bảo chỉ lấy ảnh có `has_labels=True`, giữ manifest nhất quán và tách riêng dữ liệu kiểm thử khỏi tập huấn luyện và tập xác thực. Đồng thời xác định các chỉ số phải xem sau mỗi epoch: train loss, validation loss, mIoU, IoU theo lớp, Dice, pixel accuracy và learning rate.
+Các bước chuẩn bị gồm đối chiếu mã lớp, kiểm tra nhãn bỏ qua 255 và áp dụng cùng phép biến đổi hình học cho ảnh và mặt nạ. Trước khi huấn luyện trên toàn bộ dữ liệu, cần đảm bảo chỉ lấy ảnh có `has_labels=True`, giữ manifest nhất quán và tách riêng dữ liệu kiểm thử khỏi tập huấn luyện và tập xác thực. Sau mỗi epoch, cần theo dõi giá trị hàm mất mát trên tập huấn luyện và tập xác thực, mIoU, IoU từng lớp, Dice, độ chính xác theo pixel và tốc độ học.
 
 Từ kết quả baseline, các lựa chọn được xem xét gồm TinyUNet, DeepLabV3+ và SegFormer-B0. Khi so sánh, cần ưu tiên cùng cách chia dữ liệu, cùng quy tắc tiền xử lý và checkpoint được chọn trên tập xác thực. Các yêu cầu này giúp tránh hiểu nhầm rằng một mô hình mạnh hơn chỉ vì được huấn luyện trên một tập khác.
 
@@ -22,7 +22,7 @@ Từ kết quả baseline, các lựa chọn được xem xét gồm TinyUNet, D
 
 Một mặt nạ chỉ chứa các giá trị `0, 1, 3, 255` vẫn hợp lệ. Việc thiếu ID 2 cho biết không có pixel được gán nhãn Sand. Yêu cầu mỗi ảnh có đủ bốn lớp sẽ loại nhầm mẫu hợp lệ.
 
-Khi lật ngang để tăng dữ liệu, ảnh và mask cần dùng chung quyết định lật. Có thể kiểm tra nhanh bằng cách nhìn vị trí một tảng đá trên overlay trước và sau khi lật. Với validation, cần giữ cách xử lý ổn định để so sánh các epoch trên cùng điều kiện.
+Khi tăng cường dữ liệu bằng phép lật ngang, cần lật đồng thời ảnh và mặt nạ phân vùng. Có thể kiểm tra độ khớp bằng cách quan sát vị trí một tảng đá trên ảnh chồng lớp trước và sau khi lật. Đối với tập xác thực, cần giữ nguyên cách tiền xử lý để so sánh các epoch trong cùng điều kiện.
 
 ### Kết quả
 
@@ -32,4 +32,4 @@ Khi so sánh mô hình, cần kiểm tra danh sách ảnh, quy trình tiền x�
 
 ### Tài liệu học tập từ AWS
 
-- [Tuning a Semantic Segmentation Model](https://docs.aws.amazon.com/sagemaker/latest/dg/semantic-segmentation-tuning.html) — Xem cách chọn mIoU trên tập validation làm mục tiêu khi điều chỉnh siêu tham số. Giữ nguyên tập test để đánh giá cuối cùng.
+- [Tuning a Semantic Segmentation Model](https://docs.aws.amazon.com/sagemaker/latest/dg/semantic-segmentation-tuning.html) — Xem cách chọn mIoU trên tập xác thực làm mục tiêu khi điều chỉnh siêu tham số. Giữ nguyên tập kiểm thử để đánh giá cuối cùng.

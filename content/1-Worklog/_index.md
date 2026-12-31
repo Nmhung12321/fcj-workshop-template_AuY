@@ -8,7 +8,7 @@ pre: " <b> 1. </b> "
 
 **Hùng** is responsible for Computer Vision and Machine Learning in MarsTriage AI. The role covers AI4MARS images, four-class segmentation, model evaluation, inference outputs and uncertainty methods. The worklog covers 12 working weeks from 13 October to 31 December 2026.
 
-Weeks 1–4 reconstruct the orientation and data preparation stages from the assigned tasks. Weeks 5 and 7 use the team’s TinyUNet and DeepLabV3+ training notebooks.
+Weeks 1–4 summarise project orientation and data preparation requirements based on the assigned Computer Vision responsibilities. Weeks 5 and 7 use the team’s TinyUNet and DeepLabV3+ training notebooks.
 
 | Week | Period | Focus |
 | --- | --- | --- |

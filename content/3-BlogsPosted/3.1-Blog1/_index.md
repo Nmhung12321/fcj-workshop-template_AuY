@@ -49,6 +49,6 @@ Data Transfer Hub combines serverless services, containers, queues and infrastru
 ### References
 
 - [AWS Solutions Library](https://aws.amazon.com/solutions/)
-- [AWS Data Transfer Hub](https://github.com/awslabs/aws-data-transfer-hub)
+- [AWS Data Transfer Hub](https://github.com/aws-solutions-library-samples/data-transfer-hub)
 
 **Post link:** [AWS Study Group VN](https://www.facebook.com/share/p/1E8KuNfRxf/?)

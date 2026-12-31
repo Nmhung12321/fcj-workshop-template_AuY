@@ -16,7 +16,7 @@ The focus was an experiment structure that would make training results verifiabl
 
 The data contract was outlined: class ID order, ignore label, image/mask format and train/validation/test manifests. Images may use interpolation when resized, but masks need nearest-neighbor resizing to avoid introducing new class IDs. The requirements also included a fixed seed, training configuration stored with the checkpoint and validation-only model selection.
 
-For inference, the target interface was defined to accept an unseen image and returns a correctly sized mask plus per-pixel logits or probabilities. This would feed the uncertainty stage of the project.
+The inference interface was designed to accept an unseen image and return a segmentation mask matching the original image dimensions, along with per-pixel logits or probabilities for uncertainty estimation.
 
 ### Checking a manifest entry
 

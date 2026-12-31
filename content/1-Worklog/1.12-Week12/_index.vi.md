@@ -28,4 +28,4 @@ Kết quả ở [tuần 11](../1.11-week11/) cho thấy lớp Big Rock vẫn c�
 
 ### Tài liệu học tập từ AWS
 
-- [Model Registry Models, Model Versions, and Model Groups](https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry-models.html)
+- [Model Registry Models, Model Versions, and Model Groups](https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry-models.html) — Tìm hiểu cách quản lý phiên bản mô hình và liên kết mỗi checkpoint với cấu hình huấn luyện, kết quả đánh giá và thông tin cần bàn giao cho nhóm triển khai.
